@@ -10308,5 +10308,603 @@
   "source": "Chef Tom Colicchio (scallop method); bases adapted",
   "image": "img/seared-scallops-three-ways.jpg",
   "added": "2026-11-21"
+ },
+ {
+  "id": "up-to-snow-good",
+  "title": "Up to Snow Good",
+  "category": "Cocktails",
+  "description": "A holiday old fashioned: Elijah Craig bourbon stirred with chocolate banana bread syrup and black walnut bitters, finished with a cinnamon stick.",
+  "servings": 1,
+  "servingWord": "drink",
+  "yieldNote": "Makes 1 drink (syrup makes enough for about 15)",
+  "activeTime": 5,
+  "totalTime": 30,
+  "equipment": [
+   "Mixing glass and bar spoon",
+   "Strainer",
+   "Rocks glass",
+   "Small saucepan and fine strainer (for the syrup)"
+  ],
+  "groups": [
+   {
+    "name": "Cocktail",
+    "items": [
+     {
+      "key": "bourbon",
+      "qty": 60,
+      "unit": "ml",
+      "name": "Elijah Craig Small Batch bourbon",
+      "short": "bourbon",
+      "us": {
+       "qty": 2,
+       "unit": "oz"
+      }
+     },
+     {
+      "key": "syrup",
+      "qty": 15,
+      "unit": "ml",
+      "name": "chocolate banana bread syrup (below)",
+      "short": "chocolate banana bread syrup",
+      "us": {
+       "qty": 0.5,
+       "unit": "oz"
+      }
+     },
+     {
+      "key": "bitters",
+      "qty": 2,
+      "name": "dashes black walnut bitters",
+      "short": "dashes black walnut bitters",
+      "note": "Fee Brothers is the common brand"
+     },
+     {
+      "key": "cinnamon",
+      "qty": 1,
+      "name": "cinnamon stick, for garnish",
+      "short": "cinnamon stick"
+     },
+     {
+      "name": "Ice (one large cube for serving)"
+     }
+    ]
+   },
+   {
+    "name": "Chocolate banana bread syrup (makes about 1 cup)",
+    "items": [
+     {
+      "key": "banana",
+      "qty": 1,
+      "name": "very ripe banana, sliced",
+      "short": "banana"
+     },
+     {
+      "key": "water",
+      "qty": 120,
+      "unit": "ml",
+      "name": "water",
+      "short": "water",
+      "us": {
+       "qty": 4,
+       "unit": "oz"
+      }
+     },
+     {
+      "key": "sugar",
+      "qty": 100,
+      "unit": "g",
+      "name": "brown sugar",
+      "short": "brown sugar",
+      "us": {
+       "qty": 0.5,
+       "unit": "cup"
+      }
+     },
+     {
+      "key": "cocoa",
+      "qty": 1,
+      "unit": "tbsp",
+      "name": "unsweetened cocoa powder",
+      "short": "cocoa powder"
+     },
+     {
+      "key": "vanilla",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "vanilla extract",
+      "short": "vanilla"
+     },
+     {
+      "name": "Pinch of cinnamon and nutmeg"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Make the syrup",
+    "text": "Simmer {banana}, {water}, {sugar} and {cocoa} with the cinnamon and nutmeg, stirring until the sugar dissolves and the banana breaks down.",
+    "timer": 10
+   },
+   {
+    "title": "Steep and strain",
+    "text": "Take off the heat, stir in {vanilla} and let it steep, then strain through a fine strainer, pressing on the banana. Cool before using.",
+    "timer": 15
+   },
+   {
+    "title": "Stir",
+    "text": "Add {bourbon}, {syrup} and {bitters} to a mixing glass with ice. Stir until well chilled, about 20 seconds."
+   },
+   {
+    "title": "Serve",
+    "text": "Strain over one large ice cube in a rocks glass and garnish with the {cinnamon}."
+   }
+  ],
+  "tips": [
+   "The menu gives ingredients only, no amounts or syrup recipe. The measures and syrup here are a standard old fashioned build, so adjust the syrup to taste.",
+   "Black walnut bitters taste nutty and earthy, like banana bread with walnuts.",
+   "Light the end of the cinnamon stick for a few seconds before garnishing for a warm, smoky aroma."
+  ],
+  "makeAhead": [
+   {
+    "title": "Syrup",
+    "text": "Keeps in a sealed jar in the fridge for about 2 weeks."
+   }
+  ],
+  "source": "The Naughty List holiday cocktail menu (bar menu photo)",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "naughty-or-nice-marg",
+  "title": "Naughty or Nice Marg",
+  "category": "Cocktails",
+  "description": "A classic margarita (\"marg\") of Lunazul blanco tequila, triple sec and fresh lime with a splash of Sprite, topped with shimmery edible glitter.",
+  "servings": 1,
+  "servingWord": "drink",
+  "yieldNote": "Makes 1 drink",
+  "activeTime": 5,
+  "totalTime": 5,
+  "equipment": [
+   "Cocktail shaker",
+   "Strainer",
+   "Rocks or margarita glass",
+   "Citrus juicer"
+  ],
+  "groups": [
+   {
+    "name": "Cocktail",
+    "items": [
+     {
+      "key": "tequila",
+      "qty": 60,
+      "unit": "ml",
+      "name": "Lunazul blanco tequila",
+      "short": "blanco tequila",
+      "us": {
+       "qty": 2,
+       "unit": "oz"
+      }
+     },
+     {
+      "key": "triplesec",
+      "qty": 30,
+      "unit": "ml",
+      "name": "triple sec (orange liqueur)",
+      "short": "triple sec",
+      "us": {
+       "qty": 1,
+       "unit": "oz"
+      },
+      "note": "Cointreau is a smoother swap"
+     },
+     {
+      "key": "lime",
+      "qty": 30,
+      "unit": "ml",
+      "name": "fresh-squeezed lime juice",
+      "short": "lime juice",
+      "us": {
+       "qty": 1,
+       "unit": "oz"
+      },
+      "note": "about 1 lime"
+     },
+     {
+      "key": "sprite",
+      "qty": 30,
+      "unit": "ml",
+      "name": "Sprite",
+      "short": "Sprite",
+      "us": {
+       "qty": 1,
+       "unit": "oz"
+      }
+     },
+     {
+      "key": "glitter",
+      "qty": 0.25,
+      "unit": "tsp",
+      "name": "edible glitter (the \"glitter bomb\")",
+      "short": "edible glitter",
+      "note": "red or green; look for \"edible\" on the label, not just \"non-toxic\""
+     },
+     {
+      "name": "Ice"
+     },
+     {
+      "name": "Lime wheel, for garnish (optional)"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Shake",
+    "text": "Shake {tequila}, {triplesec} and {lime} hard with ice for about 10 seconds."
+   },
+   {
+    "title": "Pour and top",
+    "text": "Strain into a glass over fresh ice and top with {sprite}."
+   },
+   {
+    "title": "Glitter bomb",
+    "text": "Sprinkle {glitter} over the top and give it a gentle stir so it swirls through the drink."
+   }
+  ],
+  "variations": [
+   "Salt or sugar the rim before pouring.",
+   "Naughty: red glitter. Nice: green or silver glitter."
+  ],
+  "tips": [
+   "\"Marg\" is short for margarita.",
+   "The \"glitter bomb\" is a house garnish. A pinch of edible cocktail glitter (sold as drink glitter or luster dust) gives the same effect; some bars use a glitter-filled sugar cube that fizzes in the drink.",
+   "Lunazul is an affordable 100% agave tequila from Jalisco; any blanco works.",
+   "Measures are a classic margarita build since the menu lists ingredients only."
+  ],
+  "source": "The Naughty List holiday cocktail menu (bar menu photo)",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "espresso-ho-ho-ho",
+  "title": "Espresso Ho Ho Ho",
+  "category": "Cocktails",
+  "description": "A creamy peppermint espresso martini of Deep Eddy Espresso Vodka and Peppermint Bark RumChata, with a crushed peppermint rim and a dusting of cocoa.",
+  "servings": 1,
+  "servingWord": "drink",
+  "yieldNote": "Makes 1 drink",
+  "activeTime": 5,
+  "totalTime": 5,
+  "equipment": [
+   "Cocktail shaker",
+   "Strainer",
+   "Martini glass or coupe",
+   "Small plate (for the rim)",
+   "Fine sieve (for dusting)"
+  ],
+  "groups": [
+   {
+    "name": "Rim",
+    "items": [
+     {
+      "key": "candy",
+      "qty": 2,
+      "name": "peppermint candies or 1 candy cane, crushed",
+      "short": "crushed peppermint"
+     },
+     {
+      "name": "A little chocolate syrup or honey, to make it stick"
+     }
+    ]
+   },
+   {
+    "name": "Cocktail",
+    "items": [
+     {
+      "key": "vodka",
+      "qty": 45,
+      "unit": "ml",
+      "name": "Deep Eddy Espresso Vodka",
+      "short": "espresso vodka",
+      "us": {
+       "qty": 1.5,
+       "unit": "oz"
+      }
+     },
+     {
+      "key": "rumchata",
+      "qty": 45,
+      "unit": "ml",
+      "name": "RumChata Peppermint Bark (cream liqueur)",
+      "short": "Peppermint Bark RumChata",
+      "us": {
+       "qty": 1.5,
+       "unit": "oz"
+      }
+     },
+     {
+      "key": "cocoa",
+      "qty": 0.25,
+      "unit": "tsp",
+      "name": "cocoa powder, for garnish",
+      "short": "cocoa powder"
+     },
+     {
+      "name": "Ice"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Rim the glass",
+    "text": "Dip the rim of the glass in a thin layer of chocolate syrup, then in {candy}. Chill the glass while you mix."
+   },
+   {
+    "title": "Shake",
+    "text": "Shake {vodka} and {rumchata} hard with ice for about 15 seconds so it gets frothy."
+   },
+   {
+    "title": "Serve",
+    "text": "Strain into the rimmed glass and dust the top with {cocoa} through a fine sieve."
+   }
+  ],
+  "tips": [
+   "RumChata is a Caribbean rum cream liqueur flavored with cinnamon and vanilla (like horchata). Peppermint Bark is its seasonal holiday flavor.",
+   "Deep Eddy is an Austin, Texas vodka brand. Any espresso or coffee vodka works, or use regular vodka plus 1 oz chilled espresso.",
+   "Measures are an even split since the menu lists ingredients only; add more RumChata for a sweeter, creamier drink."
+  ],
+  "source": "The Naughty List holiday cocktail menu (bar menu photo)",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "the-grisnog",
+  "title": "The Grisnog",
+  "category": "Cocktails",
+  "description": "Gingerbread eggnog spiked with Elijah Craig bourbon and topped with whipped cream, served in a moose mug like the Griswolds' in Christmas Vacation.",
+  "servings": 1,
+  "servingWord": "drink",
+  "yieldNote": "Makes 1 drink",
+  "activeTime": 5,
+  "totalTime": 5,
+  "equipment": [
+   "Cocktail shaker",
+   "Mug (a moose mug if you have one)"
+  ],
+  "groups": [
+   {
+    "name": "Cocktail",
+    "items": [
+     {
+      "key": "eggnog",
+      "qty": 120,
+      "unit": "ml",
+      "name": "gingerbread eggnog",
+      "short": "gingerbread eggnog",
+      "us": {
+       "qty": 4,
+       "unit": "oz"
+      },
+      "note": "seasonal store-bought, or see tips to make your own"
+     },
+     {
+      "key": "bourbon",
+      "qty": 45,
+      "unit": "ml",
+      "name": "Elijah Craig Small Batch bourbon",
+      "short": "bourbon",
+      "us": {
+       "qty": 1.5,
+       "unit": "oz"
+      }
+     },
+     {
+      "name": "Whipped cream, for topping"
+     },
+     {
+      "name": "Pinch of ground nutmeg or crushed gingersnap (optional)"
+     },
+     {
+      "name": "Ice"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Shake",
+    "text": "Shake {eggnog} and {bourbon} with ice until cold and frothy."
+   },
+   {
+    "title": "Serve",
+    "text": "Strain into a chilled mug, top with a big swirl of whipped cream and a pinch of nutmeg."
+   }
+  ],
+  "tips": [
+   "\"Grisnog\" is a play on the Griswolds and eggnog. Clark and Eddie drink eggnog from moose-head mugs in National Lampoon's Christmas Vacation.",
+   "No gingerbread eggnog? Stir 1/4 tsp ground ginger, a pinch of cinnamon and 1 tsp molasses into 4 oz regular eggnog.",
+   "Measures are a typical spiked-nog ratio since the menu lists ingredients only."
+  ],
+  "source": "The Naughty List holiday cocktail menu (bar menu photo)",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "dirty-santa",
+  "title": "Dirty Santa",
+  "category": "Cocktails",
+  "description": "A big shareable cranberry-pomegranate mule of Deep Eddy Cranberry Vodka, PAMA liqueur and ginger beer with fresh cranberries, served in a 40 oz Santa mug.",
+  "servings": 3,
+  "servingWord": "people",
+  "yieldNote": "One 40 oz mug, serves 2–3",
+  "activeTime": 5,
+  "totalTime": 5,
+  "equipment": [
+   "40 oz mug or pitcher",
+   "Long bar spoon"
+  ],
+  "groups": [
+   {
+    "name": "Cocktail",
+    "items": [
+     {
+      "key": "vodka",
+      "qty": 135,
+      "unit": "ml",
+      "name": "Deep Eddy Cranberry Vodka",
+      "short": "cranberry vodka",
+      "us": {
+       "qty": 4.5,
+       "unit": "oz"
+      }
+     },
+     {
+      "key": "pama",
+      "qty": 90,
+      "unit": "ml",
+      "name": "PAMA pomegranate liqueur",
+      "short": "PAMA",
+      "us": {
+       "qty": 3,
+       "unit": "oz"
+      }
+     },
+     {
+      "key": "gingerbeer",
+      "qty": 360,
+      "unit": "ml",
+      "name": "ginger beer, chilled",
+      "short": "ginger beer",
+      "us": {
+       "qty": 12,
+       "unit": "oz"
+      },
+      "note": "one 12 oz bottle or can"
+     },
+     {
+      "key": "cranberries",
+      "qty": 30,
+      "unit": "g",
+      "name": "fresh cranberries",
+      "short": "fresh cranberries",
+      "us": {
+       "qty": 0.25,
+       "unit": "cup"
+      }
+     },
+     {
+      "name": "Ice to fill the mug"
+     },
+     {
+      "name": "Lime wedges or a rosemary sprig, for garnish (optional)"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Build",
+    "text": "Fill the mug with ice. Add {vodka} and {pama}."
+   },
+   {
+    "title": "Top and garnish",
+    "text": "Top with {gingerbeer}, stir gently once and float {cranberries} on top. Serve with straws for sharing."
+   }
+  ],
+  "tips": [
+   "PAMA is a pomegranate liqueur (red, sweet-tart, about 17% alcohol). Pomegranate juice works in a pinch but is less sweet.",
+   "Deep Eddy is an Austin, Texas vodka brand; its cranberry flavor is made with real cranberry juice.",
+   "The $39 price reflects a large shareable drink, so the measures here are sized for 40 oz with ice. Scale down to 1 for a single mule (1.5 oz vodka, 1 oz PAMA, 4 oz ginger beer)."
+  ],
+  "source": "The Naughty List holiday cocktail menu (bar menu photo)",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "sleigh-all-day",
+  "title": "Sleigh All Day",
+  "category": "Cocktails",
+  "description": "A light, bubbly spritz of Deep Eddy vodka, Aperol, white cranberry juice and sparkling water, served in an oversized martini glass.",
+  "servings": 2,
+  "servingWord": "people",
+  "yieldNote": "One oversized glass, serves 1–2",
+  "activeTime": 5,
+  "totalTime": 5,
+  "equipment": [
+   "Cocktail shaker",
+   "Strainer",
+   "Oversized martini glass"
+  ],
+  "groups": [
+   {
+    "name": "Cocktail",
+    "items": [
+     {
+      "key": "vodka",
+      "qty": 90,
+      "unit": "ml",
+      "name": "Deep Eddy Original vodka",
+      "short": "vodka",
+      "us": {
+       "qty": 3,
+       "unit": "oz"
+      }
+     },
+     {
+      "key": "aperol",
+      "qty": 60,
+      "unit": "ml",
+      "name": "Aperol",
+      "short": "Aperol",
+      "us": {
+       "qty": 2,
+       "unit": "oz"
+      }
+     },
+     {
+      "key": "juice",
+      "qty": 120,
+      "unit": "ml",
+      "name": "white cranberry juice",
+      "short": "white cranberry juice",
+      "us": {
+       "qty": 4,
+       "unit": "oz"
+      }
+     },
+     {
+      "key": "soda",
+      "qty": 60,
+      "unit": "ml",
+      "name": "sparkling water, chilled",
+      "short": "sparkling water",
+      "us": {
+       "qty": 2,
+       "unit": "oz"
+      }
+     },
+     {
+      "name": "Ice"
+     },
+     {
+      "name": "Orange twist or a few cranberries, for garnish (optional)"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Shake",
+    "text": "Shake {vodka}, {aperol} and {juice} with ice until very cold."
+   },
+   {
+    "title": "Serve",
+    "text": "Strain into a chilled oversized martini glass and top with {soda}. Garnish with an orange twist."
+   }
+  ],
+  "tips": [
+   "Aperol is a bright orange Italian aperitif, lightly bitter and orange-flavored, best known from the Aperol spritz.",
+   "White cranberry juice is made from cranberries picked before they turn red, so it is milder and less tart than regular cranberry juice.",
+   "The $30 price suggests a double-size drink; measures are sized for an oversized glass. Halve everything for a standard martini glass."
+  ],
+  "source": "The Naughty List holiday cocktail menu (bar menu photo)",
+  "added": "2026-11-30"
  }
 ]
