@@ -10906,5 +10906,132 @@
   ],
   "source": "Kooper's Tavern, Fells Point, Baltimore, Maryland — The Naughty List holiday cocktail menu (ideas; amounts are our own)",
   "added": "2026-11-30"
+ },
+ {
+  "id": "teriyaki-sauce",
+  "title": "Teriyaki Sauce",
+  "category": "Test Kitchen",
+  "description": "A quick soy-mirin teriyaki with honey, garlic and ginger, boosted with oyster sauce and black pepper, thickened with a cornstarch slurry for glazing.",
+  "servings": 1,
+  "servingWord": "batch",
+  "yieldNote": "Makes about 200 ml / ¾ cup — enough to glaze about 1 lb salmon, chicken or steak",
+  "activeTime": 5,
+  "totalTime": 10,
+  "equipment": [
+   "Measuring cup or small bowl",
+   "Small saucepan (or the pan you're cooking in)",
+   "Whisk or spoon"
+  ],
+  "groups": [
+   {
+    "name": "Sauce",
+    "items": [
+     {
+      "key": "soy",
+      "qty": 80,
+      "unit": "ml",
+      "name": "soy sauce",
+      "short": "soy sauce",
+      "us": {
+       "qty": 0.33,
+       "unit": "cup"
+      }
+     },
+     {
+      "key": "oyster",
+      "qty": 1,
+      "unit": "tbsp",
+      "name": "oyster sauce",
+      "short": "oyster sauce"
+     },
+     {
+      "key": "mirin",
+      "qty": 1,
+      "unit": "tbsp",
+      "name": "mirin",
+      "short": "mirin"
+     },
+     {
+      "key": "honey",
+      "qty": 1,
+      "unit": "tbsp",
+      "name": "honey (or sugar)",
+      "short": "honey"
+     },
+     {
+      "key": "garlic",
+      "qty": 1,
+      "name": "garlic clove, minced",
+      "short": "minced garlic clove"
+     },
+     {
+      "key": "ginger",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "fresh ginger, minced",
+      "short": "minced ginger"
+     },
+     {
+      "key": "pepper",
+      "qty": 1,
+      "unit": "pinch",
+      "name": "black pepper",
+      "short": "black pepper"
+     }
+    ]
+   },
+   {
+    "name": "Slurry",
+    "items": [
+     {
+      "key": "cornstarch",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "cornstarch",
+      "short": "cornstarch"
+     },
+     {
+      "key": "water",
+      "qty": 75,
+      "unit": "ml",
+      "name": "cold water",
+      "short": "cold water",
+      "us": {
+       "qty": 5,
+       "unit": "tbsp"
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Make the slurry",
+    "text": "Stir {cornstarch} into {water} until smooth, with no lumps."
+   },
+   {
+    "title": "Mix the sauce",
+    "text": "In a measuring cup, combine the wet ingredients first: {soy}, {oyster}, {mirin}, {honey} and the slurry. Add {garlic}, {ginger} and {pepper}, and mix well."
+   },
+   {
+    "title": "Thicken",
+    "text": "To glaze, pour the sauce into the pan over your just-cooked protein and spoon it over for about 1 minute, until glossy and thickened. To use it on its own, simmer it in a small saucepan over medium heat, stirring, for 1–2 minutes until it coats a spoon.",
+    "timer": 2
+   }
+  ],
+  "tips": [
+   "The cornstarch needs to reach a simmer to thicken — the sauce stays thin until it's heated.",
+   "Stir the sauce again right before it goes into the pan; the cornstarch settles to the bottom.",
+   "Taste and adjust: more honey for sweeter, a splash of water if it's too salty."
+  ],
+  "makeAhead": [
+   {
+    "title": "Refrigerate",
+    "text": "Mix ahead and keep covered in the fridge for up to 1 week. Stir well before using."
+   }
+  ],
+  "source": "Bos Home Kitchen, Instructables (Dec 2026) — sauce from Salmon with Teriyaki Glaze",
+  "image": "img/teriyaki-sauce.jpg",
+  "added": "2026-12-06"
  }
 ]
