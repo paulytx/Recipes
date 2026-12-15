@@ -11033,5 +11033,118 @@
   "source": "Bos Home Kitchen, Instructables (Dec 2026) — sauce from Salmon with Teriyaki Glaze",
   "image": "img/teriyaki-sauce.jpg",
   "added": "2026-12-06"
+ },
+ {
+  "id": "baked-chicken-marsala",
+  "title": "Baked Chicken Marsala",
+  "category": "Mains",
+  "description": "A one-pan oven version of chicken Marsala: thin chicken breasts baked over mushrooms with Marsala wine and butter, with no flour and no frying.",
+  "servings": 4,
+  "servingWord": "servings",
+  "yieldNote": "Serves 4",
+  "activeTime": 15,
+  "totalTime": 45,
+  "equipment": [
+   "12-inch cast-iron or other ovensafe skillet",
+   "Instant-read thermometer"
+  ],
+  "groups": [
+   {
+    "name": "Chicken and mushrooms",
+    "items": [
+     {
+      "key": "mushrooms",
+      "qty": 225,
+      "unit": "g",
+      "name": "cremini mushrooms, sliced",
+      "short": "mushrooms",
+      "us": {
+       "qty": 8,
+       "unit": "oz"
+      }
+     },
+     {
+      "key": "chicken",
+      "qty": 4,
+      "name": "thin boneless, skinless chicken breasts (140–170 g / 5–6 oz each)",
+      "short": "thin chicken breasts"
+     },
+     {
+      "key": "salt",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "kosher salt",
+      "short": "kosher salt"
+     },
+     {
+      "key": "pepper",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "ground black pepper",
+      "short": "black pepper"
+     },
+     {
+      "key": "marsala",
+      "qty": 240,
+      "unit": "ml",
+      "name": "dry Marsala wine",
+      "short": "Marsala",
+      "us": {
+       "qty": 1,
+       "unit": "cup"
+      }
+     },
+     {
+      "key": "butter",
+      "qty": 42,
+      "unit": "g",
+      "name": "unsalted butter, cut into small pieces",
+      "short": "butter",
+      "us": {
+       "qty": 3,
+       "unit": "tbsp"
+      }
+     },
+     {
+      "key": "parsley",
+      "qty": 2,
+      "unit": "tbsp",
+      "name": "chopped fresh parsley",
+      "short": "parsley"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Heat the oven",
+    "text": "Heat the oven to 200°C / 180°C fan / gas 6 / 400°F."
+   },
+   {
+    "title": "Layer the pan",
+    "text": "Spread {mushrooms} raw over the bottom of a 12-inch ovensafe skillet. Lay {chicken} on top in one layer and season with {salt} and {pepper}. Don't add flour."
+   },
+   {
+    "title": "Add the wine and butter",
+    "text": "Pour {marsala} into the pan, then dot {butter} over the chicken."
+   },
+   {
+    "title": "Bake",
+    "text": "Bake without turning until the thickest part of the chicken reads 74°C / 165°F, about 25 minutes. Start checking at 15 minutes, since thin breasts can finish early.",
+    "timer": 25
+   },
+   {
+    "title": "Finish and serve",
+    "text": "Spoon the mushrooms and sauce over the chicken, scatter with {parsley} and serve."
+   }
+  ],
+  "tips": [
+   "Go by temperature, not color: the chicken is done at 74°C / 165°F in the thickest part.",
+   "With no flour, the sauce is thin. To thicken it, lift out the chicken and simmer the sauce on the stove for a few minutes. The skillet handle will be very hot.",
+   "The video gives only the Marsala (1 cup), the 4 chicken breasts, the oven temperature and the time. The other amounts, the dry Marsala and the parsley are our own additions, so adjust to taste."
+  ],
+  "source": "Instagram, @renata.remedies (video labeled AI content; untested, some amounts are our own)",
+  "image": "img/baked-chicken-marsala.jpg",
+  "added": "2026-12-15"
  }
 ]
