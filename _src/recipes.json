@@ -11146,5 +11146,128 @@
   "source": "Instagram, @renata.remedies (video labeled AI content; untested, some amounts are our own)",
   "image": "img/baked-chicken-marsala.jpg",
   "added": "2026-12-15"
+ },
+ {
+  "id": "baked-dijon-cream-chicken",
+  "title": "Baked Dijon Cream Chicken",
+  "category": "Mains",
+  "description": "Skin-on chicken thighs baked in one pot under a whole jar of Dijon mustard and cream, with shallots and garlic, making their own golden sauce.",
+  "servings": 6,
+  "servingWord": "servings",
+  "yieldNote": "Serves 6",
+  "activeTime": 15,
+  "totalTime": 60,
+  "equipment": [
+   "Wide, heavy ovensafe pot or braiser",
+   "Instant-read thermometer"
+  ],
+  "groups": [
+   {
+    "name": "Chicken and sauce",
+    "items": [
+     {
+      "key": "chicken",
+      "qty": 6,
+      "name": "bone-in, skin-on chicken thighs (about 1.1 kg / 2½ lb total)",
+      "short": "chicken thighs"
+     },
+     {
+      "key": "salt",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "kosher salt",
+      "short": "kosher salt"
+     },
+     {
+      "key": "pepper",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "ground black pepper",
+      "short": "black pepper"
+     },
+     {
+      "key": "shallots",
+      "qty": 3,
+      "name": "shallots, peeled and halved",
+      "short": "halved shallots"
+     },
+     {
+      "key": "garlic",
+      "qty": 6,
+      "name": "garlic cloves, peeled",
+      "short": "garlic cloves"
+     },
+     {
+      "key": "dijon",
+      "qty": 225,
+      "unit": "g",
+      "name": "Dijon mustard (one jar, about 1 cup)",
+      "short": "Dijon mustard",
+      "us": {
+       "qty": 8,
+       "unit": "oz"
+      }
+     },
+     {
+      "key": "cream",
+      "qty": 360,
+      "unit": "ml",
+      "name": "heavy cream",
+      "short": "heavy cream",
+      "us": {
+       "qty": 1.5,
+       "unit": "cup"
+      }
+     }
+    ]
+   },
+   {
+    "name": "To serve",
+    "items": [
+     {
+      "name": "Crusty bread"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Heat the oven",
+    "text": "Heat the oven to 200°C / 180°C fan / gas 6 / 400°F."
+   },
+   {
+    "title": "Season the chicken",
+    "text": "Arrange {chicken} skin side up in one layer in a wide, heavy ovensafe pot. Don't brown them first. Season with {salt} and {pepper}."
+   },
+   {
+    "title": "Add the shallots and garlic",
+    "text": "Tuck {shallots} and {garlic} around the chicken."
+   },
+   {
+    "title": "Add the mustard and cream",
+    "text": "Spread {dijon} over the tops of the thighs, then pour {cream} into the pot."
+   },
+   {
+    "title": "Bake",
+    "text": "Bake uncovered, without stirring, for about 40 minutes. The thickest part of the thighs, away from the bone, must read at least 74°C / 165°F; they are most tender at 80–85°C / 175–185°F.",
+    "timer": 40
+   },
+   {
+    "title": "Broil (optional)",
+    "text": "Skip this if you're happy with the color. If the skin still looks pale or soft, broil for 2–3 minutes, watching closely so the mustard doesn't burn. Make sure your pot is broiler-safe."
+   },
+   {
+    "title": "Serve",
+    "text": "Spoon the sauce over the chicken and serve with bread."
+   }
+  ],
+  "tips": [
+   "A full jar of Dijon tastes strong and salty. For a milder sauce, use about half (½ cup).",
+   "The skin browns but may not turn truly crisp under the mustard and cream. The optional broil helps.",
+   "The video gives the 6 thighs, 3 shallots, 6 garlic cloves, a whole jar of mustard, the oven temperature and the time. The jar size, cream, salt and pepper amounts are our own, so adjust to taste."
+  ],
+  "source": "Instagram, @margaux.laurent.cooks (video labeled AI content; untested, some amounts are our own)",
+  "image": "img/baked-dijon-cream-chicken.jpg",
+  "added": "2026-12-15"
  }
 ]
