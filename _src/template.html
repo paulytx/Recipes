@@ -551,7 +551,7 @@ function route() {
 window.addEventListener("hashchange", route);
 document.addEventListener("click", e => { const a = e.target.closest("button.heb"); if (!a) return; e.stopPropagation();
   if (a.classList.contains("sent")) { a.classList.remove("sent"); a.textContent = "🛒" } // tap ✓ again to undo, no search
-  else { a.classList.add("sent"); a.textContent = "✓"; window.open("https://www.heb.com/search/?q=" + encodeURIComponent(a.dataset.heb), "_blank", "noopener") } }, true);
+  else { a.classList.add("sent"); a.textContent = "✓"; var w = window.open("https://www.heb.com/search/?q=" + encodeURIComponent(a.dataset.heb), "_blank"); setTimeout(function () { try { w && w.close() } catch (x) {} }, 1500) } }, true); // try to close the in-app sheet so it is not left blank after H-E-B opens
 // iPhone/iPad only: cart button next to each ingredient opens an H-E-B search for it
 var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
