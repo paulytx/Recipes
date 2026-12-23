@@ -11284,5 +11284,1572 @@
   "source": "Instagram, @margaux.laurent.cooks (video labeled AI content; untested, some amounts are our own)",
   "image": "img/baked-dijon-cream-chicken.jpg",
   "added": "2026-12-15"
- }
+ },
+  {
+    "id": "split-pea-soup",
+    "title": "Split Pea Soup",
+    "category": "Soups",
+    "description": "A thick slow-cooker split pea soup with carrot and ham, the signature dish of Krista Marshall's husband.",
+    "servings": 9,
+    "servingWord": "servings",
+    "yieldNote": "Serves 8 to 10",
+    "activeTime": 15,
+    "totalTime": 420,
+    "equipment": [
+      "Large slow cooker",
+      "Cutting board",
+      "Knife"
+    ],
+    "groups": [
+      {
+        "name": "Soup",
+        "items": [
+          {
+            "key": "peas",
+            "qty": 680,
+            "unit": "g",
+            "name": "dry split peas (2 × 12 oz packages)",
+            "short": "split peas",
+            "us": {
+              "qty": 24,
+              "unit": "oz"
+            }
+          },
+          {
+            "key": "carrots",
+            "qty": 450,
+            "unit": "g",
+            "name": "carrots, peeled and finely diced",
+            "short": "carrots",
+            "us": {
+              "qty": 1,
+              "unit": "lb"
+            }
+          },
+          {
+            "key": "onion",
+            "qty": 1,
+            "name": "onion, finely diced",
+            "short": "onion"
+          },
+          {
+            "key": "ham",
+            "qty": 450,
+            "unit": "g",
+            "name": "cooked ham, diced",
+            "short": "ham",
+            "us": {
+              "qty": 1,
+              "unit": "lb"
+            }
+          },
+          {
+            "name": "Salt and pepper, to taste"
+          },
+          {
+            "name": "Water, enough to cover (plus more to thin, if needed)"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Load the slow cooker",
+        "text": "Put {peas}, {carrots}, {onion} and {ham} in the slow cooker. Season with salt and pepper and add enough water to cover."
+      },
+      {
+        "title": "Cook low and slow",
+        "text": "Cover and cook on High for 6 to 8 hours, stirring now and then, until the peas break down and the soup is very thick. Add more water if it gets too thick.",
+        "timer": 360
+      }
+    ],
+    "variations": [],
+    "tips": [
+      "Stir occasionally so the peas don't stick to the bottom."
+    ],
+    "makeAhead": [],
+    "source": "Krista Marshall, Fort Wayne, IN",
+    "added": "2026-12-22"
+  },
+  {
+    "id": "cheese-fondue",
+    "title": "Cheese Fondue",
+    "category": "Snacks",
+    "description": "A smooth, lightly tangy Swiss and cream cheese fondue with garlic and white wine, kept warm in a slow cooker.",
+    "servings": 12,
+    "servingWord": "servings",
+    "yieldNote": "Makes 12 servings (about ¼ cup each)",
+    "activeTime": 10,
+    "totalTime": 90,
+    "equipment": [
+      "1½-quart slow cooker"
+    ],
+    "groups": [
+      {
+        "name": "Fondue",
+        "items": [
+          {
+            "key": "swiss",
+            "qty": 227,
+            "unit": "g",
+            "name": "reduced-fat Swiss cheese, shredded (2 cups / 8 oz)",
+            "short": "Swiss cheese",
+            "us": {
+              "qty": 8,
+              "unit": "oz"
+            }
+          },
+          {
+            "key": "flour",
+            "qty": 8,
+            "unit": "g",
+            "name": "flour",
+            "short": "flour",
+            "us": {
+              "qty": 1,
+              "unit": "tbsp"
+            }
+          },
+          {
+            "key": "cream",
+            "qty": 227,
+            "unit": "g",
+            "name": "reduced-fat cream cheese, at room temperature",
+            "short": "cream cheese",
+            "us": {
+              "qty": 8,
+              "unit": "oz"
+            }
+          },
+          {
+            "key": "wine",
+            "qty": 180,
+            "unit": "ml",
+            "name": "dry white wine or apple juice",
+            "short": "white wine",
+            "us": {
+              "qty": 0.75,
+              "unit": "cup"
+            }
+          },
+          {
+            "key": "garlic",
+            "qty": 1,
+            "name": "clove garlic, minced",
+            "short": "garlic"
+          },
+          {
+            "name": "Cayenne pepper, to taste"
+          }
+        ]
+      },
+      {
+        "name": "Dippers",
+        "items": [
+          {
+            "name": "Cubed French bread"
+          },
+          {
+            "name": "Assorted vegetables"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Coat the Swiss",
+        "text": "Toss {swiss} with {flour} so the cheese is evenly coated."
+      },
+      {
+        "title": "Melt",
+        "text": "Combine the coated Swiss, {cream}, {wine} and {garlic} in the slow cooker. Cover and cook until the cheese has melted and the fondue is hot, 1 to 1½ hours.",
+        "timer": 75
+      },
+      {
+        "title": "Season and serve",
+        "text": "Season to taste with cayenne pepper and serve with the dippers. If the fondue gets too thick, stir in a little more wine or milk."
+      }
+    ],
+    "variations": [
+      "Bacon-chipotle: add ¼ to ½ cup crisply cooked, crumbled bacon and 1 to 2 tsp finely chopped chipotle chiles in adobo sauce.",
+      "Blue cheese: swap 3 oz (85 g) of the cream cheese for 3 oz crumbled blue cheese, and add ¼ cup thinly sliced green onions and 2 cloves minced garlic.",
+      "Shrimp: use 1 cup shredded Cheddar in place of the Swiss, and stir in 8 oz (225 g) chopped cooked shrimp during the last 15 minutes of cooking."
+    ],
+    "tips": [],
+    "makeAhead": [],
+    "source": "Recipe page (source not listed)",
+    "added": "2026-12-22"
+  },
+  {
+    "id": "chocolate-fondue",
+    "title": "Chocolate Fondue",
+    "category": "Desserts",
+    "description": "A rich, melted dark-chocolate fondue with half-and-half and optional rum or brandy, for dipping fruit and cake.",
+    "servings": 12,
+    "servingWord": "servings",
+    "yieldNote": "Serves about 12 (the source doesn't give a yield)",
+    "activeTime": 10,
+    "totalTime": 50,
+    "equipment": [
+      "1½-quart slow cooker",
+      "Whisk"
+    ],
+    "groups": [
+      {
+        "name": "Fondue",
+        "items": [
+          {
+            "key": "chocolate",
+            "qty": 907,
+            "unit": "g",
+            "name": "dark chocolate, coarsely chopped (32 oz)",
+            "short": "dark chocolate",
+            "us": {
+              "qty": 2,
+              "unit": "lb"
+            }
+          },
+          {
+            "key": "cream",
+            "qty": 180,
+            "unit": "ml",
+            "name": "half-and-half or light cream",
+            "short": "half-and-half",
+            "us": {
+              "qty": 0.75,
+              "unit": "cup"
+            },
+            "note": "Up to 1 cup (240 ml) if you like it thinner"
+          },
+          {
+            "key": "rum",
+            "qty": 45,
+            "unit": "ml",
+            "name": "rum or brandy (optional)",
+            "short": "rum or brandy",
+            "us": {
+              "qty": 3,
+              "unit": "tbsp"
+            },
+            "note": "3 to 4 tbsp (45 to 60 ml) in total"
+          }
+        ]
+      },
+      {
+        "name": "Dippers",
+        "items": [
+          {
+            "name": "Whole strawberries"
+          },
+          {
+            "name": "Fruit pieces"
+          },
+          {
+            "name": "Angel food cake, cubed"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Melt the chocolate",
+        "text": "Combine {chocolate} and {cream} in the slow cooker. Cover and cook until the chocolate has melted, 30 to 45 minutes.",
+        "timer": 45
+      },
+      {
+        "title": "Finish and serve",
+        "text": "If using, whisk in {rum}. Serve warm with the dippers."
+      }
+    ],
+    "variations": [
+      "Chocolate-orange: use semi-sweet chocolate in place of the dark, swap the rum for orange liqueur, and add 1 to 2 tbsp grated orange zest.",
+      "Chocolate-coconut: leave out the rum. Use 16 oz (450 g) semi-sweet chocolate in place of 16 oz of the dark chocolate, and add a 15 oz (425 g) can of cream of coconut. Once the chocolate has melted, stir in ¼ cup flaked coconut and 1 tsp vanilla.",
+      "Chocolate-cream cheese: leave out the rum. Use 16 oz (450 g) semi-sweet chocolate in place of 16 oz of the dark chocolate, and add 2 cups (480 ml) half-and-half and 6 oz (170 g) room-temperature reduced-fat cream cheese.",
+      "White chocolate: leave out the rum and use white chocolate morsels in place of the dark chocolate. Add ¾ cup (90 g) chopped toasted almonds."
+    ],
+    "tips": [],
+    "makeAhead": [],
+    "source": "Recipe page (source not listed)",
+    "added": "2026-12-22"
+  },
+  {
+    "id": "creamy-peach-icebox-cake",
+    "title": "Creamy Peach Icebox Cake",
+    "category": "Desserts",
+    "description": "A no-bake frozen loaf of pound cake, peach preserves and vanilla ice cream, topped with whipped cream and fresh peaches.",
+    "servings": 8,
+    "servingWord": "servings",
+    "yieldNote": "Serves 8",
+    "activeTime": 20,
+    "totalTime": 500,
+    "equipment": [
+      "9 × 5 in (23 × 13 cm) loaf pan",
+      "Plastic wrap",
+      "Serrated knife",
+      "Electric mixer",
+      "Microwavable bowl"
+    ],
+    "groups": [
+      {
+        "name": "Cake and filling",
+        "items": [
+          {
+            "key": "poundcake",
+            "qty": 2,
+            "name": "frozen pound cakes (10¾ oz / 305 g each), thawed"
+          },
+          {
+            "key": "preserves",
+            "qty": 284,
+            "unit": "g",
+            "name": "peach preserves (10 oz jar), divided",
+            "short": "peach preserves",
+            "us": {
+              "qty": 10,
+              "unit": "oz"
+            }
+          },
+          {
+            "key": "icecream",
+            "qty": 950,
+            "unit": "ml",
+            "name": "vanilla ice cream (1 quart), slightly softened",
+            "short": "vanilla ice cream",
+            "us": {
+              "qty": 1,
+              "unit": "qt"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Topping",
+        "items": [
+          {
+            "key": "cream",
+            "qty": 240,
+            "unit": "ml",
+            "name": "heavy cream",
+            "short": "heavy cream",
+            "us": {
+              "qty": 1,
+              "unit": "cup"
+            }
+          },
+          {
+            "key": "vanilla",
+            "qty": 2.5,
+            "unit": "ml",
+            "name": "vanilla extract",
+            "short": "vanilla",
+            "us": {
+              "qty": 0.5,
+              "unit": "tsp"
+            }
+          },
+          {
+            "key": "sugar",
+            "qty": 24,
+            "unit": "g",
+            "name": "powdered sugar",
+            "short": "powdered sugar",
+            "us": {
+              "qty": 3,
+              "unit": "tbsp"
+            }
+          },
+          {
+            "key": "peaches",
+            "qty": 150,
+            "unit": "g",
+            "name": "fresh peaches, peeled and sliced",
+            "short": "peach slices",
+            "us": {
+              "qty": 1,
+              "unit": "cup"
+            }
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Prep the cake",
+        "text": "Trim the brown crusts from the pound cakes with a serrated knife and discard them. Cut each cake into ½-inch (1.25 cm) slices; you'll get 18 to 24 slices. Line the bottom and sides of the loaf pan with plastic wrap, leaving a 4-inch (10 cm) overhang on each side. Put 1 tablespoon of the peach preserves in a microwavable bowl and chill until needed."
+      },
+      {
+        "title": "Layer and freeze",
+        "text": "Arrange 6 to 8 cake slices side by side over the bottom of the pan in one layer, trimming to cover it fully. Spread 2 cups (about 480 ml) of the {icecream} to the edges. Spread half of the remaining preserves (about ⅓ cup) evenly over the ice cream. Repeat with 6 to 8 more cake slices, the rest of the ice cream and the rest of the preserves. Finish with the last 6 to 8 slices. Pull the plastic wrap over the top and press down tightly. Freeze for 8 hours.",
+        "timer": 480
+      },
+      {
+        "title": "Whip the cream",
+        "text": "Beat {cream} and {vanilla} on high until foamy, about 30 seconds. Gradually add {sugar} and beat until stiff peaks form, 1 to 2 minutes."
+      },
+      {
+        "title": "Unmold and top",
+        "text": "Take the cake out of the freezer. Holding the plastic wrap overhang, lift the cake out of the pan and invert it onto a platter. Discard the plastic wrap and spread the whipped cream over the cake."
+      },
+      {
+        "title": "Add the peaches",
+        "text": "Heat the reserved 1 tablespoon of preserves on high for 10 to 15 seconds, until just melted and smooth. Mash any large lumps with a spoon, then gently stir in {peaches} to coat. Spoon over the cake and serve immediately."
+      }
+    ],
+    "variations": [],
+    "tips": [],
+    "makeAhead": [],
+    "source": "Cookbook page 326 (source not listed)",
+    "image": "img/creamy-peach-icebox-cake.jpg",
+    "added": "2026-12-22"
+  },
+  {
+    "id": "tomato-sauce",
+    "title": "Tomato Sauce",
+    "category": "Pasta",
+    "description": "A slow-cooked fresh tomato sauce with onion, garlic and herbs that freezes well in 3-cup portions.",
+    "servings": 13,
+    "servingWord": "cups",
+    "yieldNote": "Makes about 13 cups",
+    "activeTime": 45,
+    "totalTime": 305,
+    "equipment": [
+      "7-quart slow cooker",
+      "Large stockpot",
+      "Slotted spoon",
+      "Blender or food processor"
+    ],
+    "groups": [
+      {
+        "name": "Sauce",
+        "items": [
+          {
+            "key": "tomatoes",
+            "qty": 3.6,
+            "unit": "kg",
+            "name": "fresh tomatoes (such as plum or San Marzano)",
+            "short": "tomatoes",
+            "us": {
+              "qty": 8,
+              "unit": "lb"
+            }
+          },
+          {
+            "key": "onions",
+            "qty": 300,
+            "unit": "g",
+            "name": "sweet onions, chopped (2 cups, from 2 large onions)",
+            "short": "onions",
+            "us": {
+              "qty": 2,
+              "unit": "cup"
+            }
+          },
+          {
+            "key": "garlic",
+            "qty": 6,
+            "name": "garlic cloves, chopped",
+            "short": "garlic"
+          },
+          {
+            "key": "paste",
+            "qty": 170,
+            "unit": "g",
+            "name": "tomato paste (6 oz can)",
+            "short": "tomato paste",
+            "us": {
+              "qty": 6,
+              "unit": "oz"
+            }
+          },
+          {
+            "key": "vinegar",
+            "qty": 60,
+            "unit": "ml",
+            "name": "white wine vinegar",
+            "short": "white wine vinegar",
+            "us": {
+              "qty": 0.25,
+              "unit": "cup"
+            }
+          },
+          {
+            "key": "sugar",
+            "qty": 2,
+            "unit": "tbsp",
+            "name": "sugar",
+            "short": "sugar"
+          },
+          {
+            "key": "italian",
+            "qty": 1.5,
+            "unit": "tbsp",
+            "name": "dried Italian seasoning",
+            "short": "Italian seasoning"
+          },
+          {
+            "key": "salt",
+            "qty": 1,
+            "unit": "tbsp",
+            "name": "kosher salt",
+            "short": "salt"
+          },
+          {
+            "key": "pepper",
+            "qty": 1,
+            "unit": "tsp",
+            "name": "freshly ground black pepper",
+            "short": "black pepper"
+          },
+          {
+            "key": "basil",
+            "qty": 0.5,
+            "unit": "cup",
+            "name": "fresh basil, chopped",
+            "short": "basil"
+          },
+          {
+            "key": "thyme",
+            "qty": 1,
+            "unit": "tbsp",
+            "name": "fresh thyme leaves",
+            "short": "thyme"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Blanch and peel the tomatoes",
+        "text": "Cut a small X in the bottom of each tomato. Bring 8 quarts (about 8 L) of water to a boil in a large stockpot, add {tomatoes} and boil for 30 to 60 seconds, until the skins begin to separate. Lift them out with a slotted spoon and rinse straight away in cold water or ice water to stop the cooking. Drain, peel and discard the skins. Halve the tomatoes, gently squeeze out the seeds and coarsely chop."
+      },
+      {
+        "title": "Slow cook",
+        "text": "Stir the chopped tomatoes, {onions}, {garlic}, {paste}, {vinegar}, {sugar}, {italian}, {salt} and {pepper} together in a 7-quart slow cooker. Cover and cook on High for 4 to 5 hours, until the tomatoes have broken down and are very soft. Let cool for 20 minutes, then stir in {basil} and {thyme}.",
+        "timer": 270
+      },
+      {
+        "title": "Blend",
+        "text": "Blend until smooth, either with a handheld blender or in batches in a food processor or blender. Season with more salt and pepper to taste."
+      }
+    ],
+    "variations": [
+      "This sauce is a good base for your own additions: stir in other herbs, cooked vegetables or browned meat."
+    ],
+    "tips": [],
+    "makeAhead": [
+      {
+        "title": "Freezing",
+        "text": "Freeze in 3-cup (720 ml) portions, the amount in most jars of store-bought sauce. Put 3 cups in a 1-quart (1 L) freezer-safe jar or freezer bag, leaving room for it to expand as it freezes."
+      }
+    ],
+    "source": "Cookbook page 244 (source not listed)",
+    "image": "img/tomato-sauce.jpg",
+    "added": "2026-12-22"
+  },
+  {
+    "id": "broccoli-ham-and-cheese-soup",
+    "title": "Broccoli, Ham and Cheese Soup",
+    "category": "Soups",
+    "description": "A rich, cheesy slow-cooker soup with potato, ham and broccoli, blended smooth so the broccoli goes unnoticed.",
+    "servings": 8,
+    "servingWord": "servings",
+    "yieldNote": "Serves 8",
+    "activeTime": 20,
+    "totalTime": 530,
+    "equipment": [
+      "5-quart slow cooker",
+      "Food processor or blender"
+    ],
+    "groups": [
+      {
+        "name": "Soup",
+        "items": [
+          {
+            "key": "potatoes",
+            "qty": 5,
+            "name": "large russet potatoes, peeled and cubed",
+            "short": "russet potatoes"
+          },
+          {
+            "key": "garlic",
+            "qty": 4,
+            "name": "garlic cloves, minced",
+            "short": "garlic"
+          },
+          {
+            "key": "onion",
+            "qty": 1,
+            "name": "medium onion, chopped (½ cup)",
+            "short": "onion"
+          },
+          {
+            "key": "broth",
+            "qty": 796,
+            "unit": "ml",
+            "name": "chicken broth (2 × 14 oz / 398 ml cans)",
+            "short": "chicken broth",
+            "us": {
+              "qty": 28,
+              "unit": "oz"
+            }
+          },
+          {
+            "key": "ham",
+            "qty": 340,
+            "unit": "g",
+            "name": "diced cooked ham (12 oz package, about 2 cups)",
+            "short": "ham",
+            "us": {
+              "qty": 12,
+              "unit": "oz"
+            }
+          },
+          {
+            "key": "broccoli",
+            "qty": 110,
+            "unit": "g",
+            "name": "broccoli florets",
+            "short": "broccoli",
+            "us": {
+              "qty": 1.5,
+              "unit": "cup"
+            }
+          },
+          {
+            "key": "salt",
+            "qty": 0.5,
+            "unit": "tsp",
+            "name": "table salt",
+            "short": "salt"
+          },
+          {
+            "key": "pepper",
+            "qty": 0.75,
+            "unit": "tsp",
+            "name": "black pepper",
+            "short": "black pepper"
+          }
+        ]
+      },
+      {
+        "name": "Finish",
+        "items": [
+          {
+            "key": "cream",
+            "qty": 480,
+            "unit": "ml",
+            "name": "whipping cream",
+            "short": "whipping cream",
+            "us": {
+              "qty": 2,
+              "unit": "cup"
+            }
+          },
+          {
+            "key": "cheddar",
+            "qty": 225,
+            "unit": "g",
+            "name": "sharp cheddar, shredded (2 cups / 8 oz)",
+            "short": "sharp cheddar",
+            "us": {
+              "qty": 8,
+              "unit": "oz"
+            }
+          },
+          {
+            "name": "Sour cream and/or shredded cheddar, to serve"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Combine",
+        "text": "Put {potatoes}, {garlic}, {onion}, {broth}, {ham}, {broccoli}, {salt} and {pepper} in the slow cooker."
+      },
+      {
+        "title": "Cook until tender",
+        "text": "Cover and cook on Low for 8 hours, or until the potatoes are tender.",
+        "timer": 480
+      },
+      {
+        "title": "Blend half",
+        "text": "Process half of the soup in a food processor until smooth. Gradually stir the purée, {cream} and {cheddar} into the soup left in the slow cooker."
+      },
+      {
+        "title": "Heat through",
+        "text": "Cover and cook on Low for 30 minutes more, or until piping hot. Serve with the toppings.",
+        "timer": 30
+      }
+    ],
+    "variations": [
+      "Top each bowl with sour cream, extra shredded cheddar, or both."
+    ],
+    "tips": [],
+    "makeAhead": [],
+    "source": "Cookbook page (source not listed)",
+    "added": "2026-12-22"
+  },
+  {
+    "id": "ramen-bowls",
+    "title": "Ramen Bowls",
+    "category": "Soups",
+    "description": "A deeply flavoured pork and shiitake broth built with kombu, ginger and sesame oil, served over noodles with soft-boiled eggs.",
+    "servings": 8,
+    "servingWord": "bowls",
+    "yieldNote": "Serves 8",
+    "activeTime": 35,
+    "totalTime": 485,
+    "equipment": [
+      "Large skillet",
+      "6-quart slow cooker",
+      "Fine-mesh sieve",
+      "Medium pot"
+    ],
+    "groups": [
+      {
+        "name": "Broth",
+        "items": [
+          {
+            "key": "oil",
+            "qty": 30,
+            "unit": "ml",
+            "name": "canola oil",
+            "short": "canola oil",
+            "us": {
+              "qty": 2,
+              "unit": "tbsp"
+            }
+          },
+          {
+            "key": "pork",
+            "qty": 900,
+            "unit": "g",
+            "name": "boneless pork shoulder roast (2 lb)",
+            "short": "pork shoulder",
+            "us": {
+              "qty": 2,
+              "unit": "lb"
+            }
+          },
+          {
+            "key": "onions",
+            "qty": 2,
+            "name": "onions, peeled and halved horizontally",
+            "short": "onions"
+          },
+          {
+            "key": "stock",
+            "qty": 950,
+            "unit": "ml",
+            "name": "unsalted chicken stock",
+            "short": "chicken stock",
+            "us": {
+              "qty": 4,
+              "unit": "cup"
+            }
+          },
+          {
+            "key": "water",
+            "qty": 950,
+            "unit": "ml",
+            "name": "water",
+            "short": "water",
+            "us": {
+              "qty": 4,
+              "unit": "cup"
+            }
+          },
+          {
+            "key": "soy1",
+            "qty": 30,
+            "unit": "ml",
+            "name": "lower-sodium soy sauce, for the cooker",
+            "short": "soy sauce",
+            "us": {
+              "qty": 2,
+              "unit": "tbsp"
+            }
+          },
+          {
+            "key": "soy2",
+            "qty": 30,
+            "unit": "ml",
+            "name": "lower-sodium soy sauce, for the finish",
+            "short": "soy sauce",
+            "us": {
+              "qty": 2,
+              "unit": "tbsp"
+            }
+          },
+          {
+            "key": "mushrooms",
+            "qty": 340,
+            "unit": "g",
+            "name": "shiitake mushrooms (12 oz), stems and caps separated",
+            "short": "shiitake mushrooms",
+            "us": {
+              "qty": 12,
+              "unit": "oz"
+            }
+          },
+          {
+            "key": "sesameoil",
+            "qty": 30,
+            "unit": "ml",
+            "name": "dark sesame oil",
+            "short": "sesame oil",
+            "us": {
+              "qty": 2,
+              "unit": "tbsp"
+            }
+          },
+          {
+            "key": "kombu",
+            "qty": 1,
+            "name": "piece kombu (7 × 3 in / 18 × 8 cm)",
+            "short": "kombu"
+          },
+          {
+            "key": "ginger",
+            "qty": 1,
+            "name": "piece fresh ginger (2 in / 5 cm), peeled and cut into 6 slices",
+            "short": "ginger"
+          }
+        ]
+      },
+      {
+        "name": "Noodles and toppings",
+        "items": [
+          {
+            "key": "noodles",
+            "qty": 340,
+            "unit": "g",
+            "name": "uncooked fresh Chinese noodles (or fresh brown-rice ramen, such as Lotus Foods)",
+            "short": "fresh noodles",
+            "us": {
+              "qty": 12,
+              "unit": "oz"
+            }
+          },
+          {
+            "key": "eggs",
+            "qty": 8,
+            "name": "large eggs",
+            "short": "eggs"
+          },
+          {
+            "key": "scallions",
+            "qty": 3,
+            "name": "scallions, cut into 1 cm pieces",
+            "short": "scallions"
+          },
+          {
+            "key": "chiles",
+            "qty": 2,
+            "name": "Fresno chiles, thinly sliced",
+            "short": "Fresno chiles"
+          },
+          {
+            "key": "sesame",
+            "qty": 4,
+            "unit": "tsp",
+            "name": "toasted sesame seeds",
+            "short": "sesame seeds"
+          },
+          {
+            "key": "nori",
+            "qty": 1,
+            "name": "sheet nori, cut into very thin strips",
+            "short": "nori"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Brown the pork and start the broth",
+        "text": "Heat a large skillet over medium heat and add {oil}. Brown {pork} for 12 minutes, turning to colour all sides, then place it in the slow cooker. Turn the heat up to medium-high, add {onions} cut side down and char for 5 minutes, then transfer them to the slow cooker. Add {stock}, {water} and {soy1} to the cooker, along with the mushroom stems. Keep the caps for later. Cover and cook on Low for 7 hours.",
+        "timer": 420
+      },
+      {
+        "title": "Strain and finish the broth",
+        "text": "Lift out the pork, let it rest for 5 minutes, then shred it. Strain the liquid through a fine-mesh sieve into a bowl and discard the solids. Return the liquid to the cooker and turn it to High. Thinly slice the mushroom caps and add them with {soy2}, {sesameoil}, {kombu} and {ginger}. Cook on High for 20 minutes. Discard the kombu and ginger, add {noodles} and cook for 5 more minutes.",
+        "timer": 25
+      },
+      {
+        "title": "Soft-boil the eggs",
+        "text": "Bring a pot of water to a boil. Lower in {eggs} and cook for 6 minutes, then move them to a bowl of ice water for 2 minutes. Peel and halve lengthwise.",
+        "timer": 6
+      },
+      {
+        "title": "Assemble",
+        "text": "For each bowl, place about ¾ cup of noodles in a wide bowl and pour the broth over. Top with shredded pork, mushrooms, {scallions} and {chiles}. Place 2 egg halves on one side. Garnish with {sesame} and {nori}."
+      }
+    ],
+    "variations": [],
+    "tips": [],
+    "makeAhead": [],
+    "source": "Cookbook page (source not listed)",
+    "image": "img/ramen-bowls.jpg",
+    "added": "2026-12-22"
+  },
+  {
+    "id": "chicken-tortilla-soup",
+    "title": "Chicken Tortilla Soup",
+    "category": "Soups",
+    "description": "A slow-cooker chicken soup with corn, tomatoes, green chiles and cumin, finished with crisp baked tortilla strips.",
+    "servings": 6,
+    "servingWord": "servings",
+    "yieldNote": "Serves 6",
+    "activeTime": 10,
+    "totalTime": 380,
+    "equipment": [
+      "4-quart slow cooker",
+      "Baking sheet",
+      "Oven"
+    ],
+    "groups": [
+      {
+        "name": "Soup",
+        "items": [
+          {
+            "key": "chicken",
+            "qty": 2,
+            "name": "boneless, skinless chicken breasts, cubed"
+          },
+          {
+            "key": "corn",
+            "qty": 283,
+            "unit": "g",
+            "name": "frozen whole kernel corn, thawed (10 oz package)",
+            "short": "corn",
+            "us": {
+              "qty": 10,
+              "unit": "oz"
+            }
+          },
+          {
+            "key": "onion",
+            "qty": 1,
+            "name": "large onion, chopped",
+            "short": "onion"
+          },
+          {
+            "key": "garlic",
+            "qty": 2,
+            "name": "garlic cloves, pressed",
+            "short": "garlic"
+          },
+          {
+            "key": "broth",
+            "qty": 796,
+            "unit": "ml",
+            "name": "chicken broth (2 × 14 oz / 398 ml cans)",
+            "short": "chicken broth",
+            "us": {
+              "qty": 28,
+              "unit": "oz"
+            }
+          },
+          {
+            "key": "tomatoes",
+            "qty": 305,
+            "unit": "g",
+            "name": "diced tomatoes and green chiles (10¾ oz can)",
+            "short": "diced tomatoes and green chiles",
+            "us": {
+              "qty": 10.75,
+              "unit": "oz"
+            }
+          },
+          {
+            "key": "salt",
+            "qty": 0.75,
+            "unit": "tsp",
+            "name": "table salt",
+            "short": "salt"
+          },
+          {
+            "key": "cumin",
+            "qty": 2,
+            "unit": "tsp",
+            "name": "ground cumin",
+            "short": "cumin"
+          },
+          {
+            "key": "chili",
+            "qty": 1,
+            "unit": "tsp",
+            "name": "chili powder",
+            "short": "chili powder"
+          },
+          {
+            "key": "cayenne",
+            "qty": 0.125,
+            "unit": "tsp",
+            "name": "cayenne pepper",
+            "short": "cayenne"
+          },
+          {
+            "key": "pepper",
+            "qty": 0.125,
+            "unit": "tsp",
+            "name": "black pepper",
+            "short": "black pepper"
+          },
+          {
+            "key": "bayleaf",
+            "qty": 1,
+            "name": "bay leaf",
+            "short": "bay leaf"
+          }
+        ]
+      },
+      {
+        "name": "Tortilla strips and garnish",
+        "items": [
+          {
+            "key": "tortillas",
+            "qty": 4,
+            "name": "corn tortillas (5½ in / 14 cm)",
+            "short": "corn tortillas"
+          },
+          {
+            "name": "Chopped fresh cilantro, for garnish"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Combine",
+        "text": "Put {chicken}, {corn}, {onion}, {garlic}, {broth}, {tomatoes}, {salt}, {cumin}, {chili}, {cayenne}, {pepper} and {bayleaf} in the 4-quart slow cooker."
+      },
+      {
+        "title": "Cook on High",
+        "text": "Cover and cook on High for 6 hours. Remove and discard the bay leaf.",
+        "timer": 360
+      },
+      {
+        "title": "Bake the tortilla strips",
+        "text": "Preheat the oven to 375°F (190°C). Cut {tortillas} into ¼-inch (6 mm) strips and spread them on a lightly greased baking sheet. Bake for 5 minutes, then stir and bake for 5 more minutes, until crisp.",
+        "timer": 10
+      },
+      {
+        "title": "Serve",
+        "text": "Stir the tortilla strips into the soup and garnish with cilantro."
+      }
+    ],
+    "variations": [],
+    "tips": [],
+    "makeAhead": [
+      {
+        "title": "Tortilla strips",
+        "text": "Make the strips up to a day ahead. Once they've cooled, keep them in a zip-top bag until the soup is ready to serve."
+      }
+    ],
+    "source": "Cookbook page (source not listed)",
+    "added": "2026-12-22"
+  },
+  {
+    "id": "soulful-chicken-soup",
+    "title": "Soulful Chicken Soup",
+    "category": "Soups",
+    "description": "An old-fashioned slow-cooker chicken noodle soup with root vegetables, fresh herbs and wide egg noodles.",
+    "servings": 5,
+    "servingWord": "servings",
+    "yieldNote": "Serves 4 to 6",
+    "activeTime": 20,
+    "totalTime": 395,
+    "equipment": [
+      "6-quart slow cooker",
+      "Cutting board",
+      "Knife"
+    ],
+    "groups": [
+      {
+        "name": "Soup",
+        "items": [
+          {
+            "key": "thighs",
+            "qty": 900,
+            "unit": "g",
+            "name": "bone-in, skin-on chicken thighs, skin removed (2 lb)",
+            "short": "chicken thighs",
+            "us": {
+              "qty": 2,
+              "unit": "lb"
+            }
+          },
+          {
+            "key": "carrots",
+            "qty": 3,
+            "name": "medium carrots, cut into ½-inch (1.25 cm) pieces (1¼ cups)",
+            "short": "carrots"
+          },
+          {
+            "key": "celeryroot",
+            "qty": 1,
+            "name": "celery root, cut into ½-inch (1.25 cm) pieces (2 cups)",
+            "short": "celery root"
+          },
+          {
+            "key": "leek",
+            "qty": 1,
+            "name": "medium leek, white and light green parts only, cleaned and chopped",
+            "short": "leek"
+          },
+          {
+            "key": "garlic",
+            "qty": 2,
+            "name": "garlic cloves, peeled and smashed",
+            "short": "garlic"
+          },
+          {
+            "key": "thyme",
+            "qty": 2,
+            "name": "fresh thyme sprigs",
+            "short": "thyme"
+          },
+          {
+            "key": "sage",
+            "qty": 2,
+            "name": "fresh sage sprigs",
+            "short": "sage"
+          },
+          {
+            "key": "rosemary",
+            "qty": 1,
+            "name": "fresh rosemary sprig",
+            "short": "rosemary"
+          },
+          {
+            "key": "bayleaf",
+            "qty": 1,
+            "name": "bay leaf",
+            "short": "bay leaf"
+          },
+          {
+            "key": "salt",
+            "qty": 1.5,
+            "unit": "tsp",
+            "name": "table salt",
+            "short": "salt"
+          },
+          {
+            "key": "pepper",
+            "qty": 1,
+            "unit": "tsp",
+            "name": "freshly ground black pepper",
+            "short": "black pepper"
+          },
+          {
+            "key": "broth",
+            "qty": 1.9,
+            "unit": "l",
+            "name": "chicken broth",
+            "short": "chicken broth",
+            "us": {
+              "qty": 8,
+              "unit": "cup"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Finish",
+        "items": [
+          {
+            "key": "noodles",
+            "qty": 100,
+            "unit": "g",
+            "name": "wide egg noodles",
+            "short": "egg noodles",
+            "us": {
+              "qty": 2,
+              "unit": "cup"
+            }
+          },
+          {
+            "key": "parsley",
+            "qty": 3,
+            "unit": "tbsp",
+            "name": "finely chopped fresh flat-leaf parsley, plus more for garnish",
+            "short": "parsley"
+          },
+          {
+            "key": "lemon",
+            "qty": 1,
+            "unit": "tbsp",
+            "name": "fresh lemon juice",
+            "short": "lemon juice"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Slow cook",
+        "text": "Place {thighs} and the rest of the soup ingredients ({carrots}, {celeryroot}, {leek}, {garlic}, {thyme}, {sage}, {rosemary}, {bayleaf}, {salt}, {pepper} and {broth}) in the slow cooker. Cover and cook on Low for 6 hours, until the chicken and vegetables are tender and the meat pulls away from the bones.",
+        "timer": 360
+      },
+      {
+        "title": "Shred and add noodles",
+        "text": "Remove the chicken, dice the meat and discard the bones. Return the meat to the slow cooker and stir in {noodles} and {parsley}. Cover and cook on High for 15 to 20 minutes, until the noodles are tender.",
+        "timer": 20
+      },
+      {
+        "title": "Finish and serve",
+        "text": "Remove and discard the bay leaf. Stir in {lemon} and serve immediately, garnished with chopped parsley."
+      }
+    ],
+    "variations": [],
+    "tips": [
+      "Don't leave the noodles in the slow cooker longer than 20 minutes, or they turn mushy."
+    ],
+    "makeAhead": [],
+    "source": "Cookbook page 111 (source not listed)",
+    "image": "img/soulful-chicken-soup.jpg",
+    "added": "2026-12-22"
+  },
+  {
+    "id": "brisket-tacos-with-summer-salsa",
+    "title": "Brisket Tacos with Summer Salsa",
+    "category": "Mains",
+    "description": "Slow-cooked beef brisket in a smoky chipotle-adobo sauce, piled onto warm flour tortillas with a fresh peach and cucumber salsa.",
+    "servings": 6,
+    "servingWord": "servings",
+    "yieldNote": "Serves 5 to 6, including the salsa",
+    "activeTime": 20,
+    "totalTime": 450,
+    "equipment": [
+      "6- to 8-quart slow cooker",
+      "Blender",
+      "Fine wire-mesh strainer",
+      "9 × 13 in (23 × 33 cm) baking dish",
+      "Medium saucepan",
+      "Small bowl"
+    ],
+    "groups": [
+      {
+        "name": "Brisket",
+        "items": [
+          {
+            "key": "bacon",
+            "qty": 2,
+            "name": "uncooked bacon slices, cut into 1-inch (2.5 cm) pieces",
+            "short": "bacon"
+          },
+          {
+            "key": "onion",
+            "qty": 1,
+            "name": "medium white onion, chopped (about 1 cup)",
+            "short": "onion"
+          },
+          {
+            "key": "salt",
+            "qty": 2,
+            "unit": "tsp",
+            "name": "kosher salt",
+            "short": "salt"
+          },
+          {
+            "key": "pepper",
+            "qty": 1,
+            "unit": "tsp",
+            "name": "freshly ground black pepper",
+            "short": "black pepper"
+          },
+          {
+            "key": "brisket",
+            "qty": 1500,
+            "unit": "g",
+            "name": "beef brisket, trimmed (3 to 3½ lb)",
+            "short": "beef brisket",
+            "us": {
+              "qty": 3.25,
+              "unit": "lb"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sauce",
+        "items": [
+          {
+            "key": "broth",
+            "qty": 240,
+            "unit": "ml",
+            "name": "reduced-sodium chicken broth",
+            "short": "chicken broth",
+            "us": {
+              "qty": 1,
+              "unit": "cup"
+            }
+          },
+          {
+            "key": "chipotles",
+            "qty": 3,
+            "name": "canned chipotle peppers in adobo sauce",
+            "short": "chipotle peppers"
+          },
+          {
+            "key": "adobo",
+            "qty": 3,
+            "unit": "tbsp",
+            "name": "adobo sauce from the can",
+            "short": "adobo sauce"
+          },
+          {
+            "key": "garlic",
+            "qty": 3,
+            "name": "garlic cloves, peeled and smashed",
+            "short": "garlic"
+          },
+          {
+            "key": "cumin",
+            "qty": 1,
+            "unit": "tbsp",
+            "name": "ground cumin",
+            "short": "cumin"
+          },
+          {
+            "key": "worcestershire",
+            "qty": 1,
+            "unit": "tbsp",
+            "name": "Worcestershire sauce",
+            "short": "Worcestershire"
+          },
+          {
+            "key": "honey",
+            "qty": 1,
+            "unit": "tbsp",
+            "name": "honey",
+            "short": "honey"
+          },
+          {
+            "key": "oregano",
+            "qty": 1,
+            "unit": "tsp",
+            "name": "dried oregano",
+            "short": "oregano"
+          },
+          {
+            "key": "vinegar",
+            "qty": 2,
+            "unit": "tbsp",
+            "name": "apple cider vinegar",
+            "short": "cider vinegar"
+          },
+          {
+            "key": "tortillas",
+            "qty": 10,
+            "name": "8-inch (20 cm) flour tortillas, warmed (10 to 12)",
+            "short": "flour tortillas"
+          }
+        ]
+      },
+      {
+        "name": "Summer salsa",
+        "items": [
+          {
+            "key": "peach",
+            "qty": 150,
+            "unit": "g",
+            "name": "fresh peaches, diced (1 cup)",
+            "short": "peaches"
+          },
+          {
+            "key": "cucumber",
+            "qty": 60,
+            "unit": "g",
+            "name": "cucumber, diced (½ cup)",
+            "short": "cucumber"
+          },
+          {
+            "key": "jalapeno",
+            "qty": 1,
+            "name": "jalapeño pepper, seeded (if desired) and diced",
+            "short": "jalapeño"
+          },
+          {
+            "key": "garlic2",
+            "qty": 1,
+            "name": "garlic clove, minced",
+            "short": "garlic"
+          },
+          {
+            "key": "cilantro",
+            "qty": 3,
+            "unit": "tbsp",
+            "name": "fresh cilantro, chopped",
+            "short": "cilantro"
+          },
+          {
+            "key": "lime",
+            "qty": 2,
+            "unit": "tbsp",
+            "name": "fresh lime juice",
+            "short": "lime juice"
+          },
+          {
+            "key": "salt2",
+            "qty": 0.5,
+            "unit": "tsp",
+            "name": "kosher salt",
+            "short": "salt"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Layer the slow cooker",
+        "text": "Put {bacon} and {onion} in the slow cooker. Stir together {salt} and {pepper} and sprinkle over all sides of the {brisket}. Place the brisket in the slow cooker."
+      },
+      {
+        "title": "Blend the sauce and cook",
+        "text": "Blend {broth}, {chipotles}, {adobo}, {garlic}, {cumin}, {worcestershire}, {honey} and {oregano} until smooth, about 30 seconds. Pour over the brisket. Cover and cook on Low for 7 hours, until fork-tender.",
+        "timer": 420
+      },
+      {
+        "title": "Reduce the sauce",
+        "text": "Transfer the brisket to the baking dish and cover with foil to keep warm. Strain the cooking liquid through a fine wire-mesh strainer into a saucepan. Simmer over medium-high, stirring now and then, for 15 to 20 minutes, until reduced to ⅓ cup (80 ml). Stir in {vinegar}.",
+        "timer": 18
+      },
+      {
+        "title": "Make the summer salsa",
+        "text": "Stir together {peach}, {cucumber}, {jalapeno}, {garlic2}, {cilantro}, {lime} and {salt2} in a small bowl."
+      },
+      {
+        "title": "Assemble",
+        "text": "Coarsely chop the brisket and spoon it over the warm {tortillas}. Drizzle with the sauce and top with the summer salsa."
+      }
+    ],
+    "variations": [],
+    "tips": [],
+    "makeAhead": [],
+    "source": "Cookbook page (source not listed)",
+    "added": "2026-12-22"
+  },
+  {
+    "id": "the-best-pot-roast-ever",
+    "title": "The Best Pot Roast Ever",
+    "category": "Mains",
+    "description": "A slow-cooker beef pot roast with potatoes and carrots, seasoned with ranch, Italian dressing and brown gravy mixes.",
+    "servings": 7,
+    "servingWord": "servings",
+    "yieldNote": "Serves 6 to 8",
+    "activeTime": 15,
+    "totalTime": 400,
+    "equipment": [
+      "7-quart slow cooker"
+    ],
+    "groups": [
+      {
+        "name": "Roast",
+        "items": [
+          {
+            "key": "water",
+            "qty": 480,
+            "unit": "ml",
+            "name": "water",
+            "short": "water",
+            "us": {
+              "qty": 2,
+              "unit": "cup"
+            }
+          },
+          {
+            "key": "roast",
+            "qty": 2500,
+            "unit": "g",
+            "name": "beef pot roast (5 to 6 lb)",
+            "short": "pot roast",
+            "us": {
+              "qty": 5.5,
+              "unit": "lb"
+            }
+          },
+          {
+            "key": "ranch",
+            "qty": 28,
+            "unit": "g",
+            "name": "ranch salad dressing mix (1 oz package)",
+            "short": "ranch dressing mix",
+            "us": {
+              "qty": 1,
+              "unit": "oz"
+            }
+          },
+          {
+            "key": "italian",
+            "qty": 20,
+            "unit": "g",
+            "name": "Italian salad dressing mix (0.7 oz package)",
+            "short": "Italian dressing mix",
+            "us": {
+              "qty": 0.7,
+              "unit": "oz"
+            }
+          },
+          {
+            "key": "gravy",
+            "qty": 25,
+            "unit": "g",
+            "name": "brown gravy mix (0.87 oz package)",
+            "short": "brown gravy mix",
+            "us": {
+              "qty": 0.87,
+              "unit": "oz"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Vegetables",
+        "items": [
+          {
+            "key": "potatoes",
+            "qty": 7,
+            "name": "potatoes (6 to 8), peeled and cut into 1-inch (2.5 cm) pieces",
+            "short": "potatoes"
+          },
+          {
+            "key": "carrots",
+            "qty": 9,
+            "name": "carrots (8 to 10), peeled and sliced",
+            "short": "carrots"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Set up the roast",
+        "text": "Pour {water} into the slow cooker and add {roast}. Combine {ranch}, {italian} and {gravy} in a small bowl and sprinkle over the roast."
+      },
+      {
+        "title": "Cook low",
+        "text": "Cover and cook on Low for 4 to 5 hours.",
+        "timer": 270
+      },
+      {
+        "title": "Add the vegetables",
+        "text": "Add {potatoes} and {carrots} and cook for the last 2 hours, until the vegetables are tender.",
+        "timer": 120
+      },
+      {
+        "title": "Serve",
+        "text": "Lift the roast out and slice or pull it into pieces. Serve with the vegetables and the gravy from the cooker."
+      }
+    ],
+    "variations": [],
+    "tips": [],
+    "makeAhead": [],
+    "source": "Recipe page (source not listed)",
+    "image": "img/the-best-pot-roast-ever.jpg",
+    "added": "2026-12-22"
+  }
 ]
