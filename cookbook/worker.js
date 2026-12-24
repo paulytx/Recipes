@@ -131,7 +131,7 @@ async function admin(req,env){
   if(req.method==="POST"){
     const b=await req.json(),owner=S(b.owner,60);
     const slug=(slugify(owner)||"cook")+"-"+rand(8);
-    await db.prepare("INSERT INTO books VALUES(?,?,?,?,?,?)").bind(slug,S(b.title,80)||(owner?owner+"'s Cookbook":"My Cookbook"),owner,S(b.phone,30),js([{id:"wholefoods"},{id:"traderjoes"},{id:"walmart"}]),new Date().toISOString()).run();
+    await db.prepare("INSERT INTO books VALUES(?,?,?,?,?,?)").bind(slug,S(b.title,80)||(owner?owner+"'s Cookbook":"My Cookbook"),owner,S(b.phone,30),js([{id:"wholefoods"},{id:"traderjoes"},{id:"doordash"}]),new Date().toISOString()).run();
     return json({slug});
   }
   return json({books:(await db.prepare("SELECT slug,title,owner,phone,(SELECT COUNT(*) FROM recipes WHERE book=slug) n FROM books ORDER BY created").all()).results});
