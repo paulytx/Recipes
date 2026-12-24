@@ -92,6 +92,19 @@ async function api(req,env,slug,p){
     await db.prepare("UPDATE books SET title=?,owner=?,stores=? WHERE slug=?").bind(S(body.title,80)||"My Cookbook",S(body.owner,60),JSON.stringify(stores),slug).run();
     return json({ok:true});
   }
+  if(p[0]==="copy"&&m==="POST"){
+    const from=await db.prepare("SELECT * FROM recipes WHERE pid=?").bind(S(body.pid,40)).first();
+    if(!from)return json({error:"That shared recipe is no longer there."},404);
+    const d=JSON.parse(from.data);
+    const mine=(await db.prepare("SELECT id,data FROM recipes WHERE book=?").bind(slug).all()).results.find(x=>JSON.parse(x.data).title===d.title);
+    if(mine)return json({id:mine.id,had:true});
+    let img="";
+    if(from.img){img=rand(20);await db.prepare("INSERT INTO images SELECT ?,type,data FROM images WHERE key=?").bind(img,from.img).run()}
+    const id=(slugify(d.title)||"recipe")+"-"+rand(4);
+    d.added=new Date().toISOString().slice(0,10);
+    await db.prepare("INSERT INTO recipes VALUES(?,?,?,?,?,?)").bind(slug,id,rand(12),JSON.stringify(d),img,Date.now()).run();
+    return json({id});
+  }
   if(p[0]!=="recipes")return json({error:"Not found"},404);
   if(!p[1]&&m==="POST"){
     const d=clean(body.recipe||{}),id=(slugify(d.title)||"recipe")+"-"+rand(4);

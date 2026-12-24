@@ -31,6 +31,7 @@ function addSheet(msg = "") {
   ${pages.length ? `<button class="big main" data-read>Read this recipe</button>` : ""}
   ${picker(pages.length ? "📷 Photograph another page" : "📷 Take a photo", 'accept="image/*" capture="environment" data-page', !pages.length)}
   ${picker("🖼 Choose a saved photo or PDF", 'accept="image/*,application/pdf" multiple data-page')}
+  ${pages.length ? "" : `<button class="big" data-pasteshared>📩 Add a recipe someone sent me</button>`}
   <button class="big" data-close>Cancel</button>`);
 }
 async function addPages(files) {
@@ -47,6 +48,35 @@ async function readRecipe() {
   openSheet(`<h2>Reading your recipe…</h2><p>This takes about half a minute. Please keep this screen open.</p><div class="spin"></div>`);
   try { const j = await call("extract", "POST", { files: pages }); const photo = j.dishPhoto ? await cropDish(j.dishPhoto) : ""; if (sheet.hidden) return; dish = photo; editor(j.recipe, null); dirty = true }
   catch (e) { addSheet(e.message) }
+}
+/* share and add: remember the cookbooks opened on this device */
+function myBooks() { try { return JSON.parse(localStorage.getItem("myBooks")) || [] } catch { return [] } }
+if (!CFG.readOnly) try { localStorage.setItem("myBooks", JSON.stringify([{ slug: CFG.slug, title: CFG.title }, ...myBooks().filter(b => b.slug !== CFG.slug)].slice(0, 6))) } catch {}
+function addBar() {
+  const books = myBooks();
+  return `<div class="posse"><p class="label">Exclusively for Pauly’s Recipe Posse · share and add with one click</p>
+  ${books.length ? books.map(b => `<button class="big main" data-copyto="${esc(b.slug)}">＋ Add to ${esc(b.title)}</button>`).join("")
+    : `<button class="big main" data-takelink>＋ Add to my cookbook</button><p class="hint" id="take-msg" role="status"></p>`}</div>`;
+}
+async function copyInto(slug, pid, btn) {
+  if (busy) return; busy = true; if (btn) btn.textContent = "Adding…";
+  try {
+    const res = await fetch("/api/b/" + slug + "/copy", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pid }) });
+    const j = await res.json(); if (!res.ok) throw new Error(j.error);
+    const url = "/b/" + slug + "#" + j.id;
+    if (location.pathname === "/b/" + slug) { history.replaceState(null, "", url); location.reload() } else location.href = url;
+  } catch (e) { alert(e.message || "That did not work. Please try again."); if (btn) btn.textContent = "Try again" }
+  finally { busy = false }
+}
+async function takeLink() { // on the shared page when this browser has not opened a cookbook
+  try { await navigator.clipboard.writeText(location.href) } catch {}
+  $("#take-msg").textContent = "Link copied. Now open your cookbook, tap Add a recipe, then “Add a recipe someone sent me”.";
+}
+async function pasteShared() {
+  let txt = ""; try { txt = await navigator.clipboard.readText() } catch {}
+  if (!/\/r\/\w+/.test(txt)) txt = prompt("Paste the recipe link you were sent:") || "";
+  const m = txt.match(/\/r\/(\w+)/);
+  if (m) copyInto(CFG.slug, m[1]); else if (txt) alert("That is not a recipe link.");
 }
 /* dish photo taken from the uploaded pages */
 let pdfLib;
@@ -176,6 +206,9 @@ document.addEventListener("click", e => {
   else if (b.hasAttribute("data-settings")) settingsSheet();
   else if (b.hasAttribute("data-close")) closeSheet();
   else if (b.hasAttribute("data-read")) readRecipe();
+  else if (d.copyto) copyInto(d.copyto, current().pid, b);
+  else if (b.hasAttribute("data-takelink")) takeLink();
+  else if (b.hasAttribute("data-pasteshared")) pasteShared();
   else if (b.hasAttribute("data-edit")) editor(current(), current().id);
   else if (b.hasAttribute("data-save")) saveRecipe(b);
   else if (b.hasAttribute("data-savesettings")) saveSettings();

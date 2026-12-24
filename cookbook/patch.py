@@ -22,13 +22,17 @@ rep(old,'${CFG.readOnly ? "" : storeBtn(i.name)}',2)
 a=t.index('document.addEventListener("click", e => { const a = e.target.closest("button.heb")'); b=t.index('document.addEventListener("click", e => {\n  const t = e.target.closest("button")')
 t=t[:a]+t[b:]
 rep('<p class="credit">Photo: ${esc(r.source)}</p>','')
+rep('${sharedView() ? "" : `<button class="back" data-home>← All recipes</button>`}','${sharedView() ? addBar() : `<button class="back" data-home>← All recipes</button>`}')
+rep('navigator.share({ url: linkFor(r) })','navigator.share({ text: "Exclusively for Pauly’s Recipe Posse: " + r.title + ". Add it to your cookbook with one click.", url: linkFor(r) })')
 rep('<header class="r-head">','${CFG.readOnly ? "" : `<div class="top-acts"><label class="big">📷 ${r.image ? "Change dish photo" : "Add dish photo"}<input type="file" accept="image/*" data-dish="${r.id}" hidden></label><button class="big" data-edit>✏️ Change recipe</button></div>`}\n    <header class="r-head">')
 a=t.index('<button class="sharebtn" data-share'); b=t.index('<button class="cookbtn" data-cook="0">')
 t=t[:a]+'${CFG.readOnly ? "" : `'+t[a:b].rstrip()+'`}\n      '+t[b:]
 rep('function sharedView() { return location.hash.startsWith("#s/") }','function sharedView() { return CFG.readOnly }')
 rep('function current() { const h = location.hash.slice(1).replace(/^s\\//, "");','function current() { const h = CFG.open || location.hash.slice(1);')
 rep('if (u === "g" && q >= 1000)','if (!["g","kg","ml","l"].includes(u)) return frac(q) + " " + u;\n  if (u === "g" && q >= 1000)')
-css='''.top-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px }
+css='''.posse { display: grid; gap: 8px; margin-bottom: 18px; padding: 14px; background: var(--accent-soft); border-radius: 14px }
+.posse p { margin: 0 }
+.top-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px }
 .big { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 18px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; font-weight: 700; font-size: 17px; cursor: pointer }
 .big.main { background: var(--accent); color: var(--on-accent); border-color: var(--accent) }
 .big.danger { color: var(--warm) }
