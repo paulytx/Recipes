@@ -208,7 +208,7 @@ function settingsSheet(msg = "") {
   const rest = Object.entries(STORES).filter(([id]) => !mine.some(s => s.id === id)).map(([id, s]) => ({ id, name: s[0] }));
   openSheet(`<h2>My cookbook</h2>
   ${field("Cookbook name", "title", CFG.title)}${field("Your name", "owner", CFG.owner)}
-  <h3>My grocery stores</h3><p class="hint">Tick the stores you use. Drag ☰ to change the order. Unticking a store you added removes it when you save.</p>
+  <h3>My grocery stores</h3><p class="hint">Tick the stores you use. 🛒 goes to the top ticked store; drag ☰ to change which is on top. Unticking a store you added removes it when you save.</p>
   <div id="storelist">${mine.map(s => storeRow(s, true)).join("")}${rest.map(s => storeRow(s, false)).join("")}</div>
   <p class="hint">${STORE_NOTE}</p>
   <h3>Add my store</h3><p class="hint">Just type the store’s name.</p>
@@ -255,19 +255,11 @@ document.addEventListener("keydown", e => {
   e.preventDefault(); const r = g.closest(".srow"), o = e.key === "ArrowUp" ? r.previousElementSibling : r.nextElementSibling;
   if (o) { o[e.key === "ArrowUp" ? "before" : "after"](r); g.focus() }
 });
-/* first tap on a store shows the note once */
-function shopFirst(s, item) {
-  if (store.get("seen-" + s.url, false)) { shopAt(s.url, item); return true }
-  openSheet(`<h2>${esc(s.name)}</h2><p>${STORE_NOTE}</p><button class="big main" data-go="${esc(s.url)}" data-item="${esc(item)}">Search for ${esc(item)}</button><button class="big" data-close>Cancel</button>`);
-  return false;
-}
 function shopAt(url, item) { const w = window.open(url.replace("%s", encodeURIComponent(item)), "_blank"); if (url.includes("heb.com")) setTimeout(() => { try { w && w.close() } catch {} }, 1500) }
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
-  if (d.shop != null) { const s = myStores(); if (s.length === 1) { if (shopFirst(s[0], d.shop)) b.textContent = "✓" } else openSheet(`<h2>Find ${esc(d.shop)}</h2>${s.map(x => `<button class="big main" data-pick="${esc(x.url)}" data-item="${esc(d.shop)}">${esc(x.name)}</button>`).join("")}<button class="big" data-close>Cancel</button>`) }
-  else if (d.go) { store.set("seen-" + d.go, true); shopAt(d.go, d.item); closeSheet() }
-  else if (d.pick) { if (shopFirst(myStores().find(x => x.url === d.pick), d.item)) closeSheet() }
+  if (d.shop != null) { const s = myStores()[0]; if (s) { shopAt(s.url, d.shop); b.textContent = "✓" } } // straight to the top store
   else if (b.hasAttribute("data-addstore")) addStore();
   else if (b.hasAttribute("data-add")) { pages = []; addSheet() }
   else if (b.hasAttribute("data-settings")) settingsSheet();
