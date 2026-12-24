@@ -656,9 +656,32 @@ async function addPages(files) {
 }
 async function readRecipe() {
   openSheet(`<h2>Reading your recipe…</h2><p>This takes about half a minute. Please keep this screen open.</p><div class="spin"></div>`);
-  try { const j = await call("extract", "POST", { files: pages }); const photo = j.dishPhoto ? await cropDish(j.dishPhoto) : ""; if (sheet.hidden) return; dish = photo; editor(j.recipe, null); dirty = true }
+  try { const j = await call("extract", "POST", { files: pages }); const photo = j.dishPhoto ? await cropDish(j.dishPhoto) : ""; if (sheet.hidden) return; dish = photo; editor(allFahr(j.recipe), null); dirty = true }
   catch (e) { addSheet(e.message) }
 }
+/* temperatures: Fahrenheit only */
+function fahr(s) {
+  const n = "\\d{2,3}(?:\\s?[–-]\\s?\\d{2,3})?";
+  const C = `${n}\\s?°C(?:\\s?fan)?`, gas = "gas(?:\\s?mark)?\\s?[\\d¼½¾]+", cs = `${C}(?:\\s*\\/\\s*${C})*(?:\\s*\\/\\s*${gas})?`, F = `${n}°F`;
+  const re = (p, f = "gi") => new RegExp(p, f);
+  s = s.replace(/º/g, "°")
+    .replace(/(\d)\s?(?:°|degrees?|deg\.?)\s?(?:fahrenheit|F)\b/gi, "$1°F")
+    .replace(/(\d)\s?(?:°|degrees?|deg\.?)\s?(?:celsius|centigrade|C)\b/gi, "$1°C")
+    .replace(/\b(\d{3})\s?F\b/g, "$1°F")
+    .replace(/\b(2[5-9]\d|[34]\d\d|500)\s?(?:degrees\b|°(?![CF]))/g, "$1°F");
+  s = s.replace(re(`${cs}\\s*(?:\\/\\s*(${F})|\\(\\s*(${F})\\s*\\))`), (m, a, b) => a || b)
+    .replace(re(`(${F})\\s*(?:\\/\\s*${cs}|\\(\\s*${cs}\\s*\\))`), "$1");
+  const to = c => { const f = c * 9 / 5 + 32; return c >= 140 ? Math.round(f / 25) * 25 : Math.round(f) };
+  return s.replace(re(`(\\d{2,3})(?:(\\s?[–-]\\s?)(\\d{2,3}))?\\s?°C(?:\\s?fan)?`), (m, a, d, b) => to(+a) + (b ? d + to(+b) : "") + "°F")
+    .replace(/\s*\/\s*gas(?:\s?mark)?\s?[\d¼½¾]+/gi, "")
+    .replace(/\bgas mark\s?([1-9])\b/gi, (m, g) => (250 + 25 * g) + "°F");
+}
+function allFahr(o) {
+  if (typeof o === "string") return fahr(o);
+  if (o && typeof o === "object") for (const k in o) if (!["id", "pid", "image", "key", "added"].includes(k)) o[k] = allFahr(o[k]);
+  return o;
+}
+RECIPES.forEach(allFahr);
 /* share and add: remember the cookbooks opened on this device */
 function myBooks() { try { return JSON.parse(localStorage.getItem("myBooks")) || [] } catch { return [] } }
 if (!CFG.readOnly) try { localStorage.setItem("myBooks", JSON.stringify([{ slug: CFG.slug, title: CFG.title }, ...myBooks().filter(b => b.slug !== CFG.slug)].slice(0, 6))) } catch {}
@@ -769,6 +792,7 @@ function collect() {
   });
   sheet.querySelectorAll(".steprow").forEach(row => { const s = r.steps[row.dataset.s]; s.title = row.querySelector(".st").value.trim(); s.text = unbraces(row.querySelector(".sx").value.trim()) });
   r.yieldNote = r.servings + " " + r.servingWord;
+  allFahr(r);
   return bad;
 }
 function done(id) { closeSheet(); if (id != null) history.replaceState(null, "", location.pathname + (id ? "#" + id : "")); location.reload() }
