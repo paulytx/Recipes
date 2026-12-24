@@ -40,6 +40,7 @@ async function install(env){
   const db=env.DB;await schema(db);
   for(const n of ["app.html","admin.html"]){const r=await fetch(env.SRC+n);if(!r.ok)return json({error:"cannot load "+n,status:r.status},502);
     await db.prepare("INSERT OR REPLACE INTO assets VALUES(?,?)").bind(n,await r.text()).run()}
+  if(env.CARD)for(const [key,file] of [["card-v1","card.jpg"],["icon-v1","icon.jpg"]]){const r=await fetch(env.CARD+file);if(r.ok)await db.prepare("INSERT OR REPLACE INTO images VALUES(?,?,?)").bind(key,"image/jpeg",await r.arrayBuffer()).run()}
   let book=(await db.prepare("SELECT slug FROM books WHERE owner='Paul'").first())?.slug;
   if(!book){book="pauly-"+rand(8);await db.prepare("INSERT INTO books VALUES(?,?,?,?,?,?)").bind(book,"Pauly's Recipe Book","Paul","",js([{id:"heb"}]),new Date().toISOString()).run()}
   if(await asset(db,"imported"))return json({ok:true,left:0});
@@ -136,6 +137,7 @@ async function admin(req,env){
   }
   return json({books:(await db.prepare("SELECT slug,title,owner,phone,(SELECT COUNT(*) FROM recipes WHERE book=slug) n FROM books ORDER BY created").all()).results});
 }
+const ICON='<link rel="apple-touch-icon" href="/img/icon-v1"><link rel="icon" href="/img/icon-v1">';
 function render(tpl,{title,recipes,cfg,meta=""}){
   return tpl.replaceAll("__TITLE__",()=>esc(title)).replace("<!--META-->",()=>meta).replace("/*RECIPES*/",()=>js(recipes)).replace("/*CFG*/",()=>js(cfg));
 }
@@ -154,13 +156,14 @@ export default{async fetch(req,env){
       const b=await db.prepare("SELECT * FROM books WHERE slug=?").bind(p[1]||"").first();
       if(!b)return page("<h2>That cookbook link is not right. Please ask for it to be sent again.</h2>",404);
       const rows=(await db.prepare("SELECT * FROM recipes WHERE book=? ORDER BY n").bind(b.slug).all()).results;
-      return page(render(await asset(db,"app.html"),{title:b.title,recipes:rows.map(out),cfg:{slug:b.slug,title:b.title,owner:b.owner,stores:JSON.parse(b.stores||"[]"),readOnly:false}}));
+      const meta=ICON+`<meta property="og:type" content="website"><meta property="og:title" content="Pauly’s Recipe Posse"><meta property="og:description" content="Your cookbook is ready"><meta property="og:image" content="${url.origin}/img/card-v1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
+      return page(render(await asset(db,"app.html"),{meta,title:b.title,recipes:rows.map(out),cfg:{slug:b.slug,title:b.title,owner:b.owner,stores:JSON.parse(b.stores||"[]"),readOnly:false}}));
     }
     if(p[0]==="r"){
       const row=await db.prepare("SELECT r.*,b.title bt FROM recipes r JOIN books b ON b.slug=r.book WHERE pid=?").bind(p[1]||"").first();
       if(!row)return page("<h2>That recipe is no longer here.</h2>",404);
       const r=out(row),o=url.origin;
-      const meta=`<meta property="og:type" content="article"><meta property="og:title" content="${esc(r.title)}"><meta property="og:description" content="${esc(r.description)}">`+(r.image?`<meta property="og:image" content="${o+r.image}"><meta name="twitter:card" content="summary_large_image">`:"");
+      const meta=ICON+`<meta property="og:type" content="article"><meta property="og:title" content="${esc(r.title)}"><meta property="og:description" content="${esc(r.description)}">`+(r.image?`<meta property="og:image" content="${o+r.image}"><meta name="twitter:card" content="summary_large_image">`:"");
       return page(render(await asset(db,"app.html"),{title:r.title,recipes:[r],meta,cfg:{title:row.bt,stores:[{id:"heb"}],readOnly:true,open:r.id}}));
     }
     return page("<h2 style='font-family:sans-serif;padding:20px'>Open your cookbook with the link that was texted to you.</h2>",p.length?404:200);

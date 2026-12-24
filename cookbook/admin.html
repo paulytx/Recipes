@@ -10,7 +10,7 @@ let key="";try{key=localStorage.getItem("adminKey")||""}catch{}
 async function api(method,body){const r=await fetch("/api/admin",{method,headers:{"x-admin-key":key,"content-type":"application/json"},body:body&&JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error);return j}
 async function load(){try{const {books}=await api("GET");try{localStorage.setItem("adminKey",key)}catch{}$("login").hidden=true;$("main").hidden=false;$("msg").textContent="";
 $("list").innerHTML=books.map(b=>{const link=location.origin+"/b/"+b.slug,first=(b.owner||"").split(" ")[0];
-const text="Hi "+first+", here is your own recipe book: "+link+"  Open it, tap Share, then Add to Home Screen.";
+const text="Hi "+first+", your cookbook is ready. Tap below to open it.\n"+link; // link last so phones show the picture card
 return `<div class=c><b>${esc(b.owner||"(no name)")}</b><br>${esc(b.title)} · ${b.n} recipes<br><a class="b m" href="sms:${esc((b.phone||"").replace(/[^\d+]/g,""))}?&body=${encodeURIComponent(text)}">Text invite</a><a class=b href="${esc(link)}">Open</a><button data-copy="${esc(link)}">Copy link</button></div>`}).join("")}catch(e){$("msg").textContent=e.message}}
 $("login").onsubmit=e=>{e.preventDefault();key=$("key").value;load()};
 $("new").onsubmit=async e=>{e.preventDefault();try{await api("POST",{owner:$("owner").value,phone:$("phone").value});e.target.reset();load()}catch(x){$("msg").textContent=x.message}};
