@@ -813,7 +813,7 @@ async function dishPhoto(file, id, label) {
   try { await call("recipes/" + id + "/photo", "POST", { data: await shrink(file, 1200, 1.5) }); location.reload() }
   catch (e) { label.firstChild.textContent = "📷 Add dish photo"; alert(e.message) }
 }
-const STORE_NOTE = "Tapping 🛒 opens the store’s own website. You may sign in there if you like, but you don’t have to. Pick your local store on that site to see curbside pickup and, where the store offers it, the aisle or row (number or letter) for each item.";
+const STORE_NOTE = "Tapping 🛒 searches for the item at your store, either on the store’s website or with a web search. You may sign in there if you like, but you don’t have to. Pick your local store on that site to see curbside pickup and, where the store offers it, the aisle or row (number or letter) for each item.";
 function storeRow(s, on) {
   return `<div class="srow" data-id="${esc(s.id)}" data-name="${esc(s.name)}" data-url="${esc(s.url || "")}"><label class="check"><input type="checkbox" ${on ? "checked" : ""}> ${esc(s.name)}</label><span class="grip" role="button" tabindex="0" aria-label="Move ${esc(s.name)}: drag, or use the up and down arrow keys">☰</span></div>`;
 }
@@ -825,21 +825,31 @@ function settingsSheet(msg = "") {
   <h3>My grocery stores</h3><p class="hint">Tick the stores you use. Drag ☰ to change the order. Unticking a store you added removes it when you save.</p>
   <div id="storelist">${mine.map(s => storeRow(s, true)).join("")}${rest.map(s => storeRow(s, false)).join("")}</div>
   <p class="hint">${STORE_NOTE}</p>
-  <h3>Add my store</h3><p class="hint">On your store's website, search for <b>milk</b>. Copy the web address and paste it here.</p>
-  ${field("Store name", "sname", "")}${field("Web address after searching for milk", "surl", "")}
+  <h3>Add my store</h3><p class="hint">Just type the store’s name.</p>
+  ${field("Store name", "sname", "")}
   <button class="big" data-addstore>Add my store</button>
   <p class="err">${esc(msg)}</p>
   <button class="big main" data-savesettings>Save</button><button class="big" data-close>Cancel</button>`);
 }
-function addStore() { // puts the new store at the top of the list; returns false if the address is wrong
-  const name = sheet.querySelector('[data-f="sname"]'), url = sheet.querySelector('[data-f="surl"]'), err = sheet.querySelector(".err"), v = url.value.trim();
-  if (!/^https:\/\/.*milk/i.test(v)) { err.textContent = "That address needs to start with https:// and contain the word milk."; return false }
-  $("#storelist").insertAdjacentHTML("afterbegin", storeRow({ id: "own-" + Date.now().toString(36), name: name.value.trim() || "My store", url: v.replace(/milk/i, "%s") }, true));
-  name.value = url.value = err.textContent = ""; dirty = true; return true;
+const MORE_STORES = { wholefoods: "https://www.wholefoodsmarket.com/search?text=%s", traderjoes: "https://www.traderjoes.com/home/search?q=%s&section=products", costco: "https://www.costco.com/CatalogSearch?keyword=%s", samsclub: "https://www.samsclub.com/s/%s", sprouts: "https://shop.sprouts.com/search?search_term=%s" };
+const plain = n => n.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/(market|wholesale)$/, "");
+function addStore() { // by name only; the store goes to the top of the list
+  const box = sheet.querySelector('[data-f="sname"]'), name = box.value.trim(), err = sheet.querySelector(".err");
+  if (!name) { err.textContent = "Type the store’s name first."; return false }
+  const key = plain(name);
+  let row = [...sheet.querySelectorAll(".srow")].find(r => plain(r.dataset.name) === key);
+  if (row) row.querySelector("input").checked = true;
+  else {
+    const url = MORE_STORES[key] || `https://www.google.com/search?q=${encodeURIComponent(name)}+%s`;
+    $("#storelist").insertAdjacentHTML("afterbegin", storeRow({ id: "own-" + Date.now().toString(36), name, url }, true));
+    row = $("#storelist").firstElementChild;
+  }
+  $("#storelist").prepend(row);
+  box.value = err.textContent = ""; dirty = true; row.scrollIntoView({ block: "center" }); return true;
 }
 async function saveSettings() {
   const v = n => sheet.querySelector(`[data-f="${n}"]`).value.trim();
-  if (v("surl") && !addStore()) return;
+  if (v("sname")) addStore();
   const stores = [...sheet.querySelectorAll(".srow")].filter(r => r.querySelector("input").checked)
     .map(r => STORES[r.dataset.id] ? { id: r.dataset.id } : { id: r.dataset.id, name: r.dataset.name, url: r.dataset.url });
   try { await call("settings", "PUT", { title: v("title"), owner: v("owner"), stores }); location.reload() }
