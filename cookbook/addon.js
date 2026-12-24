@@ -4,9 +4,9 @@ const CATS = ["Breads","Mains","Pasta","Sides","Soups","Desserts","Breakfast","S
 const myStores = () => (CFG.stores || []).map(s => STORES[s.id] ? { name: STORES[s.id][0], url: STORES[s.id][1] } : s).filter(s => s.url);
 const storeBtn = name => myStores().length ? `<button class="heb" type="button" data-shop="${esc(name)}" aria-label="Find ${esc(name)} at your store">🛒</button>` : "";
 const sheet = document.createElement("div"); sheet.className = "sheet"; sheet.hidden = true; document.body.appendChild(sheet);
-let pages = [], draft = null, editing = null, busy = false, dirty = false;
+let pages = [], dish = "", draft = null, editing = null, busy = false, dirty = false;
 function openSheet(html) { sheet.innerHTML = `<div class="sheet-in">${html}</div>`; sheet.hidden = false; sheet.scrollTop = 0; document.body.style.overflow = "hidden" }
-function closeSheet() { sheet.hidden = true; sheet.innerHTML = ""; document.body.style.overflow = ""; pages = []; draft = editing = null; dirty = false }
+function closeSheet() { sheet.hidden = true; sheet.innerHTML = ""; document.body.style.overflow = ""; pages = []; dish = ""; draft = editing = null; dirty = false }
 async function call(path, method, body) {
   const res = await fetch("/api/b/" + CFG.slug + "/" + path, { method, headers: { "content-type": "application/json" }, body: body && JSON.stringify(body) });
   const j = await res.json().catch(() => ({}));
@@ -45,8 +45,37 @@ async function addPages(files) {
 }
 async function readRecipe() {
   openSheet(`<h2>Reading your recipe…</h2><p>This takes about half a minute. Please keep this screen open.</p><div class="spin"></div>`);
-  try { const j = await call("extract", "POST", { files: pages }); if (sheet.hidden) return; editor(j.recipe, null); dirty = true }
+  try { const j = await call("extract", "POST", { files: pages }); const photo = j.dishPhoto ? await cropDish(j.dishPhoto) : ""; if (sheet.hidden) return; dish = photo; editor(j.recipe, null); dirty = true }
   catch (e) { addSheet(e.message) }
+}
+/* dish photo taken from the uploaded pages */
+let pdfLib;
+function loadPdfJs() {
+  const base = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  return pdfLib ||= new Promise((ok, no) => { const s = document.createElement("script"); s.src = base + "pdf.min.js";
+    s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js"; ok(window.pdfjsLib) };
+    s.onerror = () => { pdfLib = null; no(new Error("load")) }; document.head.appendChild(s) });
+}
+async function pageImage(n) { // n counts from 1 across photos and PDF pages
+  for (const p of pages) {
+    if (p.type !== "application/pdf") { if (--n) continue; const im = new Image(); im.src = "data:image/jpeg;base64," + p.data; await im.decode(); return im }
+    const lib = await loadPdfJs(), doc = await lib.getDocument({ data: Uint8Array.from(atob(p.data), c => c.charCodeAt(0)), isEvalSupported: false }).promise;
+    if (n > doc.numPages) { n -= doc.numPages; continue }
+    const pg = await doc.getPage(n), v = pg.getViewport({ scale: 1 }), view = pg.getViewport({ scale: 2400 / Math.max(v.width, v.height) });
+    const c = document.createElement("canvas"); c.width = view.width; c.height = view.height;
+    await pg.render({ canvasContext: c.getContext("2d"), viewport: view }).promise; return c;
+  }
+}
+async function cropDish(found) {
+  try {
+    const [l, t, r, b] = found.box.map(x => Math.min(1, Math.max(0, +x))), im = await pageImage(found.page | 0);
+    let x = l * im.width, y = t * im.height, w = (r - l) * im.width, h = (b - t) * im.height;
+    if (!(w > 80 && h > 80)) return "";
+    if (w / h > 1.5) { x += (w - h * 1.5) / 2; w = h * 1.5 } else { y += (h - w / 1.5) / 2; h = w / 1.5 }
+    const c = document.createElement("canvas"); c.width = Math.round(Math.min(1200, w)); c.height = Math.round(c.width / 1.5);
+    c.getContext("2d").drawImage(im, x, y, w, h, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", .82).split(",")[1];
+  } catch { return "" }
 }
 /* review and edit */
 const braces = t => t.replace(/\{(\w+)\}/g, "[$1]"), unbraces = t => t.replace(/\[([A-Za-z]+)\]/g, "{$1}");
@@ -67,6 +96,7 @@ function drawEditor(msg = "") {
   const r = draft;
   openSheet(`<h2>${editing ? "Change recipe" : "Check your recipe"}</h2>
   <p>${editing ? "Tap anything to change it, then Save." : "Compare it with the original. Tap anything that is wrong, then Save."}</p>
+  ${dish ? `<img class="hero" alt="Photo of the dish" src="data:image/jpeg;base64,${dish}">` : ""}
   ${field("Name", "title", r.title)}
   <label class="f"><span>Kind</span><select data-f="category">${CATS.map(c => `<option ${c === r.category ? "selected" : ""}>${c}</option>`).join("")}</select></label>
   ${field("Short description", "description", r.description)}
@@ -105,7 +135,9 @@ function done(id) { closeSheet(); if (id != null) history.replaceState(null, "",
 async function saveRecipe(btn) {
   const bad = collect(); if (bad) return drawEditor(bad);
   if (busy) return; busy = true; btn.textContent = "Saving…";
-  try { const j = await call(editing ? "recipes/" + editing : "recipes", editing ? "PUT" : "POST", { recipe: draft }); done(j.id) }
+  try { const j = await call(editing ? "recipes/" + editing : "recipes", editing ? "PUT" : "POST", { recipe: draft });
+    if (!editing && dish) await call("recipes/" + j.id + "/photo", "POST", { data: dish }).catch(() => alert("The recipe is saved, but the photo did not save. Open it and tap Add dish photo."));
+    done(j.id) }
   catch (e) { drawEditor(e.message) } finally { busy = false }
 }
 async function dishPhoto(file, id, label) {
