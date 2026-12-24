@@ -151,6 +151,10 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .cook-nav button { flex: 1; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 16px; font-weight: 700; font-size: 17px }
 .cook-nav .next { background: var(--accent); color: var(--on-accent); border-color: var(--accent) }
 .cook-nav button:disabled { opacity: .4; cursor: default }
+.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px }
+.nothanks { border: 0; background: none; color: var(--muted); text-decoration: underline; font: inherit; padding: 10px; cursor: pointer }
+.shareicon { width: 72px; height: 72px; margin: 8px 0; color: #0a7aff }
+.steps { font-size: 18px; display: grid; gap: 16px; padding-left: 22px }
 .srow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line) }
 .sname { flex: 1; padding: 10px 0 }
 .del { border: 0; background: none; font-size: 20px; padding: 6px 14px; color: var(--muted); cursor: pointer }
@@ -377,6 +381,7 @@ function renderIndex() {
       <div><span class="label">${RECIPES.length} recipe${RECIPES.length === 1 ? "" : "s"}</span><h1>${esc(CFG.title)}</h1></div>
       <input class="search" id="search" type="search" placeholder="Search recipes or ingredients" value="${esc(query)}" aria-label="Search recipes">
     </header>
+    ${CFG.readOnly ? "" : homeBar()}
     <div class="top-acts"><button class="big main" data-add>＋ Add a recipe</button><button class="big" data-settings>My stores &amp; name</button></div>
     <div class="chips">${cats.map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${c === filter}">${esc(c)}${c === WK ? ` (${week.length})` : ""}</button>`).join("")}</div>
     <div class="grid">${list.map(r => `
@@ -390,7 +395,7 @@ function renderIndex() {
         </span>
       </button>`).join("") || `<p class="empty">${filter === WK && !week.length ? "No recipes picked yet. Open a recipe and tap ＋ This week." : (RECIPES.length ? "No recipes match that search." : "Your cookbook is empty. Tap Add a recipe to start.")}</p>`}</div>
     ${filter === WK ? weekList(week) : ""}
-    <p class="howto">Keep this page handy: tap Share, then Add to Home Screen.</p>`;
+    ${CFG.readOnly || onHomeScreen() ? "" : `<p class="howto"><button class="big" data-home>Add to Home Screen (optional)</button></p>`}`;
   const s = $("#search");
   s.addEventListener("input", e => { query = e.target.value; const pos = e.target.selectionStart; renderIndex(); const n = $("#search"); n.focus(); n.setSelectionRange(pos, pos) });
 }
@@ -689,6 +694,19 @@ RECIPES.forEach(allFahr);
 /* share and add: remember the cookbooks opened on this device */
 function myBooks() { try { return JSON.parse(localStorage.getItem("myBooks")) || [] } catch { return [] } }
 if (!CFG.readOnly) try { localStorage.setItem("myBooks", JSON.stringify([{ slug: CFG.slug, title: CFG.title }, ...myBooks().filter(b => b.slug !== CFG.slug)].slice(0, 6))) } catch {}
+/* optional "Add to Home Screen" (iPhone and iPad only allow it through the Share button, so show a picture) */
+const onHomeScreen = () => navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+function homeBar() {
+  if (onHomeScreen() || store.get("noHome", false)) return "";
+  return `<div class="homebar"><button class="big" data-home>📱 Add to Home Screen (optional)</button><button class="nothanks" data-nohome>No thanks</button></div>`;
+}
+const SHARE_ICON = `<svg class="shareicon" viewBox="0 0 24 24" role="img" aria-label="Share symbol: a square with an arrow pointing up"><path d="M8 9H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-2M12 15V3M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function homeSheet() {
+  openSheet(`<h2>Add to Home Screen</h2><p class="hint">Optional. It puts your cookbook on your screen like an app.</p>
+  <ol class="steps"><li>Tap this symbol, at the top or bottom of your screen:<div>${SHARE_ICON}</div><span class="hint">Don’t see it? Tap ••• first.</span></li>
+  <li>Scroll down and tap <b>Add to Home Screen</b> ⊞</li><li>Tap <b>Add</b>.</li></ol>
+  <button class="big main" data-close>Done</button>`);
+}
 function addBar() {
   const books = myBooks();
   return `<div class="posse"><p class="label">Exclusively for Pauly’s Recipe Posse, add shared recipes here.</p>
@@ -878,6 +896,8 @@ document.addEventListener("click", e => {
   if (d.shop != null) { const s = myStores()[0]; if (s) { shopAt(s.url, d.shop); b.textContent = "✓" } } // straight to the top store
   else if (b.hasAttribute("data-del")) { const r = b.closest(".srow"); if (confirm(`Remove ${r.dataset.name}?`)) { r.remove(); saveStores() } }
   else if (b.hasAttribute("data-addstore")) addStore();
+  else if (b.hasAttribute("data-home")) homeSheet();
+  else if (b.hasAttribute("data-nohome")) { store.set("noHome", true); b.closest(".homebar").remove() }
   else if (b.hasAttribute("data-add")) { pages = []; addSheet() }
   else if (b.hasAttribute("data-settings")) settingsSheet();
   else if (b.hasAttribute("data-close")) closeSheet();

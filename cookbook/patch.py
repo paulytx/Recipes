@@ -14,8 +14,8 @@ rep('L.push("", "Source: " + r.source, "From Pauly\'s Recipe Book");','L.push(""
 rep('"   ·   From Pauly\'s Recipe Book"','"   ·   From " + CFG.title')
 rep('const BOOK_URL = "/*SITE*/";\nfunction linkFor(r) { return BOOK_URL + "r/" + r.id + "/" }','const BOOK_URL = location.origin + "/b/" + CFG.slug;\nfunction linkFor(r) { return location.origin + "/r/" + r.pid }')
 rep('<h1>Pauly\'s Recipe Book</h1></div>','<h1>${esc(CFG.title)}</h1></div>')
-rep('    <div class="chips">','    <div class="top-acts"><button class="big main" data-add>＋ Add a recipe</button><button class="big" data-settings>My stores &amp; name</button></div>\n    <div class="chips">')
-rep('<p class="howto">To add a recipe, send Claude a screenshot or PDF in this project and ask to add it to the recipe book.</p>','<p class="howto">Keep this page handy: tap Share, then Add to Home Screen.</p>')
+rep('    <div class="chips">','    ${CFG.readOnly ? "" : homeBar()}\n    <div class="top-acts"><button class="big main" data-add>＋ Add a recipe</button><button class="big" data-settings>My stores &amp; name</button></div>\n    <div class="chips">')
+rep('<p class="howto">To add a recipe, send Claude a screenshot or PDF in this project and ask to add it to the recipe book.</p>','${CFG.readOnly || onHomeScreen() ? "" : `<p class="howto"><button class="big" data-home>Add to Home Screen (optional)</button></p>`}')
 rep('"No recipes match that search."','(RECIPES.length ? "No recipes match that search." : "Your cookbook is empty. Tap Add a recipe to start.")')
 old='${IOS ? `<button class="heb" type="button" data-heb="${esc(i.name)}" aria-label="Find ${esc(i.name)} at H-E-B" title="Find at H-E-B">🛒</button>` : ""}'
 rep(old,'${CFG.readOnly ? "" : storeBtn(i.name)}',2)
@@ -30,7 +30,11 @@ t=t[:a]+'${CFG.readOnly ? "" : `'+t[a:b].rstrip()+'`}\n      '+t[b:]
 rep('function sharedView() { return location.hash.startsWith("#s/") }','function sharedView() { return CFG.readOnly }')
 rep('function current() { const h = location.hash.slice(1).replace(/^s\\//, "");','function current() { const h = CFG.open || location.hash.slice(1);')
 rep('if (u === "g" && q >= 1000)','if (!["g","kg","ml","l"].includes(u)) return frac(q) + " " + u;\n  if (u === "g" && q >= 1000)')
-css='''.srow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line) }
+css='''.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px }
+.nothanks { border: 0; background: none; color: var(--muted); text-decoration: underline; font: inherit; padding: 10px; cursor: pointer }
+.shareicon { width: 72px; height: 72px; margin: 8px 0; color: #0a7aff }
+.steps { font-size: 18px; display: grid; gap: 16px; padding-left: 22px }
+.srow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line) }
 .sname { flex: 1; padding: 10px 0 }
 .del { border: 0; background: none; font-size: 20px; padding: 6px 14px; color: var(--muted); cursor: pointer }
 .grip { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; font-size: 22px; padding: 6px 14px; color: var(--muted) }

@@ -74,6 +74,19 @@ RECIPES.forEach(allFahr);
 /* share and add: remember the cookbooks opened on this device */
 function myBooks() { try { return JSON.parse(localStorage.getItem("myBooks")) || [] } catch { return [] } }
 if (!CFG.readOnly) try { localStorage.setItem("myBooks", JSON.stringify([{ slug: CFG.slug, title: CFG.title }, ...myBooks().filter(b => b.slug !== CFG.slug)].slice(0, 6))) } catch {}
+/* optional "Add to Home Screen" (iPhone and iPad only allow it through the Share button, so show a picture) */
+const onHomeScreen = () => navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+function homeBar() {
+  if (onHomeScreen() || store.get("noHome", false)) return "";
+  return `<div class="homebar"><button class="big" data-home>📱 Add to Home Screen (optional)</button><button class="nothanks" data-nohome>No thanks</button></div>`;
+}
+const SHARE_ICON = `<svg class="shareicon" viewBox="0 0 24 24" role="img" aria-label="Share symbol: a square with an arrow pointing up"><path d="M8 9H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-2M12 15V3M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function homeSheet() {
+  openSheet(`<h2>Add to Home Screen</h2><p class="hint">Optional. It puts your cookbook on your screen like an app.</p>
+  <ol class="steps"><li>Tap this symbol, at the top or bottom of your screen:<div>${SHARE_ICON}</div><span class="hint">Don’t see it? Tap ••• first.</span></li>
+  <li>Scroll down and tap <b>Add to Home Screen</b> ⊞</li><li>Tap <b>Add</b>.</li></ol>
+  <button class="big main" data-close>Done</button>`);
+}
 function addBar() {
   const books = myBooks();
   return `<div class="posse"><p class="label">Exclusively for Pauly’s Recipe Posse, add shared recipes here.</p>
@@ -263,6 +276,8 @@ document.addEventListener("click", e => {
   if (d.shop != null) { const s = myStores()[0]; if (s) { shopAt(s.url, d.shop); b.textContent = "✓" } } // straight to the top store
   else if (b.hasAttribute("data-del")) { const r = b.closest(".srow"); if (confirm(`Remove ${r.dataset.name}?`)) { r.remove(); saveStores() } }
   else if (b.hasAttribute("data-addstore")) addStore();
+  else if (b.hasAttribute("data-home")) homeSheet();
+  else if (b.hasAttribute("data-nohome")) { store.set("noHome", true); b.closest(".homebar").remove() }
   else if (b.hasAttribute("data-add")) { pages = []; addSheet() }
   else if (b.hasAttribute("data-settings")) settingsSheet();
   else if (b.hasAttribute("data-close")) closeSheet();
