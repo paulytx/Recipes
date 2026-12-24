@@ -78,11 +78,11 @@ if (!CFG.readOnly) try { localStorage.setItem("myBooks", JSON.stringify([{ slug:
 const onHomeScreen = () => navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 function homeBar() {
   if (onHomeScreen() || store.get("noHome", false)) return "";
-  return `<div class="homebar"><button class="big" data-home>📱 Add to Home Screen (optional)</button><button class="nothanks" data-nohome>No thanks</button></div>`;
+  return `<div class="homebar"><button class="big" data-home>📱 Add to Mobile Home Screen (optional)</button><button class="nothanks" data-nohome>No thanks</button></div>`;
 }
 const SHARE_ICON = `<svg class="shareicon" viewBox="0 0 24 24" role="img" aria-label="Share symbol: a square with an arrow pointing up"><path d="M8 9H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-2M12 15V3M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function homeSheet() {
-  openSheet(`<h2>Add to Home Screen</h2><p class="hint">Optional. It puts your cookbook on your screen like an app.</p>
+  openSheet(`<h2>Add to Mobile Home Screen</h2><p class="hint">Optional. It puts your cookbook on your screen like an app.</p>
   <ol class="steps"><li>Tap this symbol, at the top or bottom of your screen:<div>${SHARE_ICON}</div><span class="hint">Don’t see it? Tap ••• first.</span></li>
   <li>Scroll down and tap <b>Add to Home Screen</b> ⊞</li><li>Tap <b>Add</b>.</li></ol>
   <button class="big main" data-close>Done</button>`);
