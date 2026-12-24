@@ -692,9 +692,9 @@ function myBooks() { try { return JSON.parse(localStorage.getItem("myBooks")) ||
 if (!CFG.readOnly) try { localStorage.setItem("myBooks", JSON.stringify([{ slug: CFG.slug, title: CFG.title }, ...myBooks().filter(b => b.slug !== CFG.slug)].slice(0, 6))) } catch {}
 function addBar() {
   const books = myBooks();
-  return `<div class="posse"><p class="label">Exclusively for Pauly’s Recipe Posse · share and add with one click</p>
-  ${books.length ? books.map(b => `<button class="big main" data-copyto="${esc(b.slug)}">＋ Add to ${esc(b.title)}</button>`).join("")
-    : `<button class="big main" data-takelink>＋ Add to my cookbook</button><p class="hint" id="take-msg" role="status"></p>`}</div>`;
+  return `<div class="posse"><p class="label">Exclusively for Pauly’s Recipe Posse, add shared recipes here.</p>
+  ${books.length ? books.map(b => `<button class="big main" data-copyto="${esc(b.slug)}">＋ Add to ${books.length > 1 ? esc(b.title) : "My Recipe Book"}</button>`).join("")
+    : `<button class="big main" data-takelink>＋ Add to My Recipe Book</button><p class="hint" id="take-msg" role="status"></p>`}</div>`;
 }
 async function copyInto(slug, pid, btn) {
   if (busy) return; busy = true; if (btn) btn.textContent = "Adding…";
