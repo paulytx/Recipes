@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>Cookbook invites</title>
+<style>body{font:17px/1.45 -apple-system,system-ui,sans-serif;margin:0 auto;max-width:560px;padding:16px;background:#f6f7f2;color:#23271d}input{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin:4px 0 12px;border:1px solid #d9dccf;border-radius:10px}button,a.b{font:inherit;font-weight:700;display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid #d9dccf;background:#fff;color:#4d6a2a;text-decoration:none;margin:4px 6px 0 0}button.m,a.m{background:#4d6a2a;color:#fff}.c{background:#fff;border:1px solid #d9dccf;border-radius:14px;padding:14px;margin-top:12px}</style></head><body>
+<h1>Cookbook invites</h1>
+<form id=login><label>Admin password<input type=password id=key autocomplete=current-password></label><button class=m>Open</button></form>
+<div id=main hidden><form id=new class=c><b>New cookbook</b><br><label>Name<input id=owner required></label><label>Mobile number<input id=phone type=tel></label><button class=m>Create cookbook</button></form><div id=list></div></div>
+<p id=msg role=status></p>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let key="";try{key=localStorage.getItem("adminKey")||""}catch{}
+async function api(method,body){const r=await fetch("/api/admin",{method,headers:{"x-admin-key":key,"content-type":"application/json"},body:body&&JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error);return j}
+async function load(){try{const {books}=await api("GET");try{localStorage.setItem("adminKey",key)}catch{}$("login").hidden=true;$("main").hidden=false;$("msg").textContent="";
+$("list").innerHTML=books.map(b=>{const link=location.origin+"/b/"+b.slug,first=(b.owner||"").split(" ")[0];
+const text="Hi "+first+", here is your own recipe book: "+link+"  Open it, tap Share, then Add to Home Screen.";
+return `<div class=c><b>${esc(b.owner||"(no name)")}</b><br>${esc(b.title)} · ${b.n} recipes<br><a class="b m" href="sms:${esc((b.phone||"").replace(/[^\d+]/g,""))}?&body=${encodeURIComponent(text)}">Text invite</a><a class=b href="${esc(link)}">Open</a><button data-copy="${esc(link)}">Copy link</button></div>`}).join("")}catch(e){$("msg").textContent=e.message}}
+$("login").onsubmit=e=>{e.preventDefault();key=$("key").value;load()};
+$("new").onsubmit=async e=>{e.preventDefault();try{await api("POST",{owner:$("owner").value,phone:$("phone").value});e.target.reset();load()}catch(x){$("msg").textContent=x.message}};
+document.addEventListener("click",e=>{const l=e.target.dataset.copy;if(l)navigator.clipboard.writeText(l).then(()=>e.target.textContent="Copied")});
+if(key)load();
+</script></body></html>

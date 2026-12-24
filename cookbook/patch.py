@@ -1,0 +1,54 @@
+import os
+root=os.path.dirname(os.path.abspath(__file__))
+t=open(root+"/../_src/template.html",encoding="utf-8").read()
+def rep(a,b,n=1):
+    global t
+    c=t.count(a)
+    assert c==n,(a,c)
+    t=t.replace(a,b)
+rep("<title>Pauly's Recipe Book</title>",'<title>__TITLE__</title><meta name="apple-mobile-web-app-title" content="__TITLE__"><!--META-->')
+rep('const RECIPES = /*RECIPES*/;','const RECIPES = /*RECIPES*/;\nconst CFG = /*CFG*/;')
+rep('localStorage.getItem(k)','localStorage.getItem((CFG.slug || "") + ":" + k)')
+rep('localStorage.setItem(k,','localStorage.setItem((CFG.slug || "") + ":" + k,')
+rep('L.push("", "Source: " + r.source, "From Pauly\'s Recipe Book");','L.push("", "Source: " + r.source, "From " + CFG.title);')
+rep('"   ·   From Pauly\'s Recipe Book"','"   ·   From " + CFG.title')
+rep('const BOOK_URL = "/*SITE*/";\nfunction linkFor(r) { return BOOK_URL + "r/" + r.id + "/" }','const BOOK_URL = location.origin + "/b/" + CFG.slug;\nfunction linkFor(r) { return location.origin + "/r/" + r.pid }')
+rep('<h1>Pauly\'s Recipe Book</h1></div>','<h1>${esc(CFG.title)}</h1></div>')
+rep('    <div class="chips">','    <div class="top-acts"><button class="big main" data-add>＋ Add a recipe</button><button class="big" data-settings>My stores &amp; name</button></div>\n    <div class="chips">')
+rep('<p class="howto">To add a recipe, send Claude a screenshot or PDF in this project and ask to add it to the recipe book.</p>','<p class="howto">Keep this page handy: tap Share, then Add to Home Screen.</p>')
+rep('"No recipes match that search."','(RECIPES.length ? "No recipes match that search." : "Your cookbook is empty. Tap Add a recipe to start.")')
+old='${IOS ? `<button class="heb" type="button" data-heb="${esc(i.name)}" aria-label="Find ${esc(i.name)} at H-E-B" title="Find at H-E-B">🛒</button>` : ""}'
+rep(old,'${CFG.readOnly ? "" : storeBtn(i.name)}',2)
+a=t.index('document.addEventListener("click", e => { const a = e.target.closest("button.heb")'); b=t.index('document.addEventListener("click", e => {\n  const t = e.target.closest("button")')
+t=t[:a]+t[b:]
+rep('<p class="credit">Photo: ${esc(r.source)}</p>','')
+rep('<header class="r-head">','${CFG.readOnly ? "" : `<div class="top-acts"><label class="big">📷 ${r.image ? "Change dish photo" : "Add dish photo"}<input type="file" accept="image/*" data-dish="${r.id}" hidden></label><button class="big" data-edit>✏️ Change recipe</button></div>`}\n    <header class="r-head">')
+a=t.index('<button class="sharebtn" data-share'); b=t.index('<button class="cookbtn" data-cook="0">')
+t=t[:a]+'${CFG.readOnly ? "" : `'+t[a:b].rstrip()+'`}\n      '+t[b:]
+rep('function sharedView() { return location.hash.startsWith("#s/") }','function sharedView() { return CFG.readOnly }')
+rep('function current() { const h = location.hash.slice(1).replace(/^s\\//, "");','function current() { const h = CFG.open || location.hash.slice(1);')
+rep('if (u === "g" && q >= 1000)','if (!["g","kg","ml","l"].includes(u)) return frac(q) + " " + u;\n  if (u === "g" && q >= 1000)')
+css='''.top-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px }
+.big { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 18px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; font-weight: 700; font-size: 17px; cursor: pointer }
+.big.main { background: var(--accent); color: var(--on-accent); border-color: var(--accent) }
+.big.danger { color: var(--warm) }
+.sheet { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(env(safe-area-inset-bottom, 0px) + 40px) }
+.sheet-in { max-width: 640px; margin: 0 auto; display: grid; gap: 12px }
+.sheet p { margin: 0 }
+.sheet input, .sheet select, .sheet textarea { font: inherit; font-size: 17px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; width: 100%; min-width: 0 }
+.f { display: grid; gap: 4px; font-weight: 600 }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end }
+.ingrow { display: grid; grid-template-columns: 82px 72px minmax(0, 1fr); gap: 6px }
+.steprow { display: grid; gap: 6px }
+.small { justify-self: start; border: 0; background: none; color: var(--accent); font-weight: 700; padding: 6px 0 }
+.check { display: flex; gap: 12px; align-items: center; font-size: 17px; min-height: 36px }
+.sheet .check input { width: 22px; height: 22px }
+.err { color: var(--warm); font-weight: 700 }
+.hint { color: var(--muted); font-size: 14px }
+.spin { width: 48px; height: 48px; border-radius: 50%; border: 5px solid var(--line); border-top-color: var(--accent); animation: sp 1s linear infinite }
+@keyframes sp { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce)'''
+rep('@media (prefers-reduced-motion: reduce)',css)
+rep('\nroute();\n</script>','\n'+open(root+"/addon.js",encoding="utf-8").read()+'route();\n</script>')
+open(root+"/app.html","w",encoding="utf-8").write(t)
+print("ok",len(t))

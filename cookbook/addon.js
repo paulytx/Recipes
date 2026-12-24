@@ -1,0 +1,160 @@
+/* ---------- cookbook features: add, review, photo, stores, settings ---------- */
+const STORES = { heb: ["H-E-B", "https://www.heb.com/search/?q=%s"], walmart: ["Walmart", "https://www.walmart.com/search?q=%s"], kroger: ["Kroger", "https://www.kroger.com/search?query=%s"], target: ["Target", "https://www.target.com/s?searchTerm=%s"], instacart: ["Instacart", "https://www.instacart.com/store/s?k=%s"], amazon: ["Amazon", "https://www.amazon.com/s?k=%s"] };
+const CATS = ["Breads","Mains","Pasta","Sides","Soups","Desserts","Breakfast","Snacks","Drinks"];
+const myStores = () => (CFG.stores || []).map(s => STORES[s.id] ? { name: STORES[s.id][0], url: STORES[s.id][1] } : s).filter(s => s.url);
+const storeBtn = name => myStores().length ? `<button class="heb" type="button" data-shop="${esc(name)}" aria-label="Find ${esc(name)} at your store">🛒</button>` : "";
+const sheet = document.createElement("div"); sheet.className = "sheet"; sheet.hidden = true; document.body.appendChild(sheet);
+let pages = [], draft = null, editing = null, busy = false, dirty = false;
+function openSheet(html) { sheet.innerHTML = `<div class="sheet-in">${html}</div>`; sheet.hidden = false; sheet.scrollTop = 0; document.body.style.overflow = "hidden" }
+function closeSheet() { sheet.hidden = true; sheet.innerHTML = ""; document.body.style.overflow = ""; pages = []; draft = editing = null; dirty = false }
+async function call(path, method, body) {
+  const res = await fetch("/api/b/" + CFG.slug + "/" + path, { method, headers: { "content-type": "application/json" }, body: body && JSON.stringify(body) });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(j.error || "Something went wrong. Please try again.");
+  return j;
+}
+function loadImage(file) { return new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); ok(im) }; im.onerror = () => no(new Error("That file isn't a photo we can read.")); im.src = u }) }
+function toB64(file) { return new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result.split(",")[1]); f.readAsDataURL(file) }) }
+async function shrink(file, max, crop) {
+  const im = await loadImage(file); let sx = 0, sy = 0, sw = im.naturalWidth, sh = im.naturalHeight;
+  if (crop) { if (sw / sh > crop) { sx = (sw - sh * crop) / 2; sw = sh * crop } else { sy = (sh - sw / crop) / 2; sh = sw / crop } }
+  const k = Math.min(1, max / Math.max(sw, sh)), c = document.createElement("canvas");
+  c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+  c.getContext("2d").drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", .82).split(",")[1];
+}
+const picker = (label, attrs, main) => `<label class="big ${main ? "main" : ""}">${label}<input type="file" ${attrs} hidden></label>`;
+function addSheet(msg = "") {
+  openSheet(`<h2>Add a recipe</h2>
+  <p>${pages.length ? `${pages.length} page${pages.length > 1 ? "s" : ""} ready. Add another page if the recipe continues, or read it now.` : "Take a picture of the recipe. Lay it flat in good light."}</p>
+  <p class="err">${esc(msg)}</p>
+  ${pages.length ? `<button class="big main" data-read>Read this recipe</button>` : ""}
+  ${picker(pages.length ? "📷 Photograph another page" : "📷 Take a photo", 'accept="image/*" capture="environment" data-page', !pages.length)}
+  ${picker("🖼 Choose a saved photo or PDF", 'accept="image/*,application/pdf" multiple data-page')}
+  <button class="big" data-close>Cancel</button>`);
+}
+async function addPages(files) {
+  try {
+    for (const f of files) {
+      if (pages.length >= 6) break;
+      if (f.type === "application/pdf") { if (f.size > 8e6) throw new Error("That PDF is too large."); pages.push({ type: "application/pdf", data: await toB64(f) }) }
+      else pages.push({ type: "image/jpeg", data: await shrink(f, 1600) });
+    }
+    addSheet();
+  } catch (e) { addSheet(e.message) }
+}
+async function readRecipe() {
+  openSheet(`<h2>Reading your recipe…</h2><p>This takes about half a minute. Please keep this screen open.</p><div class="spin"></div>`);
+  try { const j = await call("extract", "POST", { files: pages }); if (sheet.hidden) return; editor(j.recipe, null); dirty = true }
+  catch (e) { addSheet(e.message) }
+}
+/* review and edit */
+const braces = t => t.replace(/\{(\w+)\}/g, "[$1]"), unbraces = t => t.replace(/\[([A-Za-z]+)\]/g, "{$1}");
+const fmtQty = q => { if (q == null) return ""; const w = Math.floor(q), f = q - w, m = [[.125,"1/8"],[.25,"1/4"],[1/3,"1/3"],[.5,"1/2"],[2/3,"2/3"],[.75,"3/4"]].find(x => Math.abs(x[0] - f) < .01); return m ? (w ? w + " " : "") + m[1] : String(Math.round(q * 100) / 100) };
+function parseQty(s) {
+  s = s.trim().replace(/[½⅓⅔¼¾⅛]/g, c => " " + ({ "½":"1/2","⅓":"1/3","⅔":"2/3","¼":"1/4","¾":"3/4","⅛":"1/8" })[c]).trim();
+  if (!s) return null;
+  let t = 0; for (const p of s.split(/\s+/)) { const [a, b] = p.split("/"); const v = b ? a / b : +a; if (!Number.isFinite(v)) return NaN; t += v }
+  return t;
+}
+const field = (label, name, value, extra = "") => `<label class="f"><span>${label}</span><input data-f="${name}" value="${esc(value ?? "")}" ${extra}></label>`;
+function ingRow(i, g, k) { return `<div class="ingrow" data-g="${g}" data-i="${k}"><input class="q" aria-label="Amount" placeholder="Amount" value="${esc(fmtQty(i.qty))}"><input class="u" aria-label="Unit" placeholder="Unit" value="${esc(i.unit || "")}"><input class="n" aria-label="Ingredient" placeholder="Ingredient" value="${esc(i.name || "")}"></div>` }
+function editor(r, id) {
+  draft = JSON.parse(JSON.stringify(r)); editing = id;
+  drawEditor();
+}
+function drawEditor(msg = "") {
+  const r = draft;
+  openSheet(`<h2>${editing ? "Change recipe" : "Check your recipe"}</h2>
+  <p>${editing ? "Tap anything to change it, then Save." : "Compare it with the original. Tap anything that is wrong, then Save."}</p>
+  ${field("Name", "title", r.title)}
+  <label class="f"><span>Kind</span><select data-f="category">${CATS.map(c => `<option ${c === r.category ? "selected" : ""}>${c}</option>`).join("")}</select></label>
+  ${field("Short description", "description", r.description)}
+  <div class="two">${field("Makes", "servings", r.servings, 'inputmode="decimal"')}${field("Of what", "servingWord", r.servingWord)}</div>
+  <div class="two">${field("Hands-on minutes", "activeTime", r.activeTime, 'inputmode="numeric"')}${field("Total minutes", "totalTime", r.totalTime, 'inputmode="numeric"')}</div>
+  <h3>Ingredients</h3>
+  ${r.groups.map((g, gi) => `<p class="label">${esc(g.name)}</p>${g.items.map((i, k) => ingRow(i, gi, k)).join("")}<button class="small" data-adding="${gi}">＋ Add ingredient</button>`).join("")}
+  <h3>Steps</h3>
+  <p class="hint">A word in [brackets] shows that ingredient's amount. Leave it as it is.</p>
+  ${r.steps.map((s, i) => `<div class="steprow" data-s="${i}"><input class="st" aria-label="Step ${i + 1} title" value="${esc(s.title)}"><textarea class="sx" rows="4" aria-label="Step ${i + 1}">${esc(braces(s.text))}</textarea></div>`).join("")}
+  <button class="small" data-addstep>＋ Add step</button>
+  ${field("Where it is from", "source", r.source)}
+  <p class="err">${esc(msg)}</p>
+  <button class="big main" data-save>Save recipe</button>
+  <button class="big" data-cancel>Cancel</button>
+  ${editing ? `<button class="big danger" data-delete>Delete this recipe</button>` : ""}`);
+}
+function collect() {
+  const r = draft; let bad = "";
+  sheet.querySelectorAll("[data-f]").forEach(e => { const k = e.dataset.f; r[k] = ["servings","activeTime","totalTime"].includes(k) ? parseFloat(e.value) || 0 : e.value.trim() });
+  sheet.querySelectorAll(".ingrow").forEach(row => {
+    const i = r.groups[row.dataset.g].items[row.dataset.i], q = parseQty(row.querySelector(".q").value), u = row.querySelector(".u").value.trim();
+    if (Number.isNaN(q)) { bad = "Please write amounts like 2, 1/2 or 1 1/2."; return }
+    if (fmtQty(i.qty) !== fmtQty(q) || (i.unit || "") !== u) delete i.us;
+    if (q == null) delete i.qty; else i.qty = q;
+    if (u) i.unit = u; else delete i.unit;
+    const n = row.querySelector(".n").value.trim();
+    if (n !== i.name) delete i.short;
+    i.name = n;
+  });
+  sheet.querySelectorAll(".steprow").forEach(row => { const s = r.steps[row.dataset.s]; s.title = row.querySelector(".st").value.trim(); s.text = unbraces(row.querySelector(".sx").value.trim()) });
+  r.yieldNote = r.servings + " " + r.servingWord;
+  return bad;
+}
+function done(id) { closeSheet(); if (id != null) history.replaceState(null, "", location.pathname + (id ? "#" + id : "")); location.reload() }
+async function saveRecipe(btn) {
+  const bad = collect(); if (bad) return drawEditor(bad);
+  if (busy) return; busy = true; btn.textContent = "Saving…";
+  try { const j = await call(editing ? "recipes/" + editing : "recipes", editing ? "PUT" : "POST", { recipe: draft }); done(j.id) }
+  catch (e) { drawEditor(e.message) } finally { busy = false }
+}
+async function dishPhoto(file, id, label) {
+  label.firstChild.textContent = "Saving photo…";
+  try { await call("recipes/" + id + "/photo", "POST", { data: await shrink(file, 1200, 1.5) }); location.reload() }
+  catch (e) { label.firstChild.textContent = "📷 Add dish photo"; alert(e.message) }
+}
+function settingsSheet(msg = "") {
+  const have = new Set((CFG.stores || []).map(s => s.id)), own = (CFG.stores || []).find(s => s.id === "own") || {};
+  openSheet(`<h2>My cookbook</h2>
+  ${field("Cookbook name", "title", CFG.title)}${field("Your name", "owner", CFG.owner)}
+  <h3>My grocery stores</h3><p class="hint">Tap 🛒 beside an ingredient to search your store.</p>
+  ${Object.entries(STORES).map(([id, s]) => `<label class="check"><input type="checkbox" data-store="${id}" ${have.has(id) ? "checked" : ""}> ${s[0]}</label>`).join("")}
+  <h3>Another store</h3><p class="hint">On your store's website, search for <b>milk</b>. Copy the web address and paste it here.</p>
+  ${field("Store name", "sname", own.name)}${field("Web address after searching for milk", "surl", own.url ? own.url.replace("%s", "milk") : "")}
+  <p class="err">${esc(msg)}</p>
+  <button class="big main" data-savesettings>Save</button><button class="big" data-close>Cancel</button>`);
+}
+async function saveSettings() {
+  const v = n => sheet.querySelector(`[data-f="${n}"]`).value.trim();
+  const stores = [...sheet.querySelectorAll("[data-store]:checked")].map(c => ({ id: c.dataset.store }));
+  if (v("surl")) {
+    if (!/^https:\/\/.*milk/i.test(v("surl"))) { sheet.querySelector(".err").textContent = "That address needs to start with https:// and contain the word milk."; return }
+    stores.push({ id: "own", name: v("sname") || "My store", url: v("surl").replace(/milk/i, "%s") });
+  }
+  try { await call("settings", "PUT", { title: v("title"), owner: v("owner"), stores }); location.reload() }
+  catch (e) { sheet.querySelector(".err").textContent = e.message }
+}
+function shopAt(url, item) { const w = window.open(url.replace("%s", encodeURIComponent(item)), "_blank"); if (url.includes("heb.com")) setTimeout(() => { try { w && w.close() } catch {} }, 1500) }
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.shop != null) { const s = myStores(); if (s.length === 1) { shopAt(s[0].url, d.shop); b.textContent = "✓" } else openSheet(`<h2>Find ${esc(d.shop)}</h2>${s.map(x => `<button class="big main" data-go="${esc(x.url)}" data-item="${esc(d.shop)}">${esc(x.name)}</button>`).join("")}<button class="big" data-close>Cancel</button>`) }
+  else if (d.go) { shopAt(d.go, d.item); closeSheet() }
+  else if (b.hasAttribute("data-add")) { pages = []; addSheet() }
+  else if (b.hasAttribute("data-settings")) settingsSheet();
+  else if (b.hasAttribute("data-close")) closeSheet();
+  else if (b.hasAttribute("data-read")) readRecipe();
+  else if (b.hasAttribute("data-edit")) editor(current(), current().id);
+  else if (b.hasAttribute("data-save")) saveRecipe(b);
+  else if (b.hasAttribute("data-savesettings")) saveSettings();
+  else if (b.hasAttribute("data-cancel")) { if (!dirty || confirm("Leave without saving?")) closeSheet() }
+  else if (d.adding != null) { collect(); draft.groups[d.adding].items.push({ name: "" }); dirty = true; drawEditor() }
+  else if (b.hasAttribute("data-addstep")) { collect(); draft.steps.push({ title: "", text: "" }); dirty = true; drawEditor() }
+  else if (b.hasAttribute("data-delete")) { if (confirm("Delete this recipe for good?")) call("recipes/" + editing, "DELETE").then(() => done("")).catch(err => alert(err.message)) }
+});
+document.addEventListener("input", e => { if (sheet.contains(e.target)) dirty = true });
+document.addEventListener("change", e => {
+  const t = e.target; if (t.type !== "file" || !t.files.length) return;
+  if (t.hasAttribute("data-page")) addPages([...t.files]);
+  else if (t.dataset.dish) dishPhoto(t.files[0], t.dataset.dish, t.closest("label"));
+});
