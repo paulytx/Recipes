@@ -88,7 +88,7 @@ async function api(req,env,slug,p){
   const body=m==="DELETE"?{}:await req.json().catch(()=>({}));
   if(p[0]==="extract"&&m==="POST")return extract(env,slug,body.files);
   if(p[0]==="settings"&&m==="PUT"){
-    const stores=A(body.stores,10).map(s=>({id:S(s.id,20),name:S(s.name,40),url:/^https:\/\//.test(s.url||"")?S(s.url,500):""}));
+    const stores=A(body.stores,100).map(s=>({id:S(s.id,20),name:S(s.name,40),url:/^https:\/\//.test(s.url||"")?S(s.url,500):""}));
     await db.prepare("UPDATE books SET title=?,owner=?,stores=? WHERE slug=?").bind(S(body.title,80)||"My Cookbook",S(body.owner,60),JSON.stringify(stores),slug).run();
     return json({ok:true});
   }
@@ -131,7 +131,7 @@ async function admin(req,env){
   if(req.method==="POST"){
     const b=await req.json(),owner=S(b.owner,60);
     const slug=(slugify(owner)||"cook")+"-"+rand(8);
-    await db.prepare("INSERT INTO books VALUES(?,?,?,?,?,?)").bind(slug,S(b.title,80)||(owner?owner+"'s Cookbook":"My Cookbook"),owner,S(b.phone,30),"[]",new Date().toISOString()).run();
+    await db.prepare("INSERT INTO books VALUES(?,?,?,?,?,?)").bind(slug,S(b.title,80)||(owner?owner+"'s Cookbook":"My Cookbook"),owner,S(b.phone,30),js([{id:"wholefoods"},{id:"traderjoes"},{id:"target"},{id:"walmart"}]),new Date().toISOString()).run();
     return json({slug});
   }
   return json({books:(await db.prepare("SELECT slug,title,owner,phone,(SELECT COUNT(*) FROM recipes WHERE book=slug) n FROM books ORDER BY created").all()).results});

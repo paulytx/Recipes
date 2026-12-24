@@ -1,5 +1,5 @@
 /* ---------- cookbook features: add, review, photo, stores, settings ---------- */
-const STORES = { heb: ["H-E-B", "https://www.heb.com/search/?q=%s"], walmart: ["Walmart", "https://www.walmart.com/search?q=%s"], kroger: ["Kroger", "https://www.kroger.com/search?query=%s"], target: ["Target", "https://www.target.com/s?searchTerm=%s"], instacart: ["Instacart", "https://www.instacart.com/store/s?k=%s"], amazon: ["Amazon", "https://www.amazon.com/s?k=%s"] };
+const STORES = { heb: ["H-E-B", "https://www.heb.com/search/?q=%s"], walmart: ["Walmart", "https://www.walmart.com/search?q=%s"], kroger: ["Kroger", "https://www.kroger.com/search?query=%s"], target: ["Target", "https://www.target.com/s?searchTerm=%s"], instacart: ["Instacart", "https://www.instacart.com/store/s?k=%s"], amazon: ["Amazon", "https://www.amazon.com/s?k=%s"], wholefoods: ["Whole Foods", "https://www.wholefoodsmarket.com/search?text=%s"], traderjoes: ["Trader Joe’s", "https://www.traderjoes.com/home/search?q=%s&section=products"], costco: ["Costco", "https://www.costco.com/CatalogSearch?keyword=%s"], samsclub: ["Sam’s Club", "https://www.samsclub.com/s/%s"], sprouts: ["Sprouts", "https://shop.sprouts.com/search?search_term=%s"] };
 const CATS = ["Breads","Mains","Pasta","Sides","Soups","Desserts","Breakfast","Snacks","Drinks"];
 const myStores = () => (CFG.stores || []).map(s => STORES[s.id] ? { name: STORES[s.id][0], url: STORES[s.id][1] } : s).filter(s => s.url);
 const storeBtn = name => myStores().length ? `<button class="heb" type="button" data-shop="${esc(name)}" aria-label="Find ${esc(name)} at your store">🛒</button>` : "";
@@ -200,16 +200,15 @@ async function dishPhoto(file, id, label) {
   catch (e) { label.firstChild.textContent = "📷 Add dish photo"; alert(e.message) }
 }
 const STORE_NOTE = "Tapping 🛒 searches for the item at your store, either on the store’s website or with a web search. You may sign in there if you like, but you don’t have to. Pick your local store on that site to see curbside pickup and, where the store offers it, the aisle or row (number or letter) for each item.";
-function storeRow(s, on) {
-  return `<div class="srow" data-id="${esc(s.id)}" data-name="${esc(s.name)}" data-url="${esc(s.url || "")}"><label class="check"><input type="checkbox" ${on ? "checked" : ""}> ${esc(s.name)}</label><span class="grip" role="button" tabindex="0" aria-label="Move ${esc(s.name)}: drag, or use the up and down arrow keys">☰</span></div>`;
+function storeRow(s) {
+  return `<div class="srow" data-id="${esc(s.id)}" data-name="${esc(s.name)}" data-url="${esc(s.url || "")}"><span class="sname">${esc(s.name)}</span><button type="button" class="del" data-del aria-label="Remove ${esc(s.name)}">✕</button><span class="grip" role="button" tabindex="0" aria-label="Move ${esc(s.name)}: drag, or use the up and down arrow keys">☰</span></div>`;
 }
 function settingsSheet(msg = "") {
   const mine = (CFG.stores || []).map(s => STORES[s.id] ? { id: s.id, name: STORES[s.id][0] } : s);
-  const rest = Object.entries(STORES).filter(([id]) => !mine.some(s => s.id === id)).map(([id, s]) => ({ id, name: s[0] }));
   openSheet(`<h2>My cookbook</h2>
   ${field("Cookbook name", "title", CFG.title)}${field("Your name", "owner", CFG.owner)}
-  <h3>My grocery stores</h3><p class="hint">Tick the stores you use. 🛒 goes to the top ticked store; drag ☰ to change which is on top. Changes to your stores save by themselves. Unticking a store you added removes it.</p>
-  <div id="storelist">${mine.map(s => storeRow(s, true)).join("")}${rest.map(s => storeRow(s, false)).join("")}</div>
+  <h3>My grocery stores</h3><p class="hint">🛒 uses the top store. Drag ☰ to move, ✕ to remove. Changes save by themselves.</p>
+  <div id="storelist">${mine.map(storeRow).join("")}</div>
   <p class="hint">${STORE_NOTE}</p>
   <h3>Add my store</h3><p class="hint">Just type the store’s name.</p>
   ${field("Store name", "sname", "")}
@@ -218,9 +217,8 @@ function settingsSheet(msg = "") {
   <p class="err">${esc(msg)}</p>
   <button class="big main" data-savesettings>Save</button><button class="big" data-close>Close</button>`);
 }
-const MORE_STORES = { wholefoods: "https://www.wholefoodsmarket.com/search?text=%s", traderjoes: "https://www.traderjoes.com/home/search?q=%s&section=products", costco: "https://www.costco.com/CatalogSearch?keyword=%s", samsclub: "https://www.samsclub.com/s/%s", sprouts: "https://shop.sprouts.com/search?search_term=%s" };
 const plain = n => n.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/(market|wholesale)$/, "");
-const storeList = () => [...sheet.querySelectorAll(".srow")].filter(r => r.querySelector("input").checked)
+const storeList = () => [...sheet.querySelectorAll(".srow")]
   .map(r => STORES[r.dataset.id] ? { id: r.dataset.id } : { id: r.dataset.id, name: r.dataset.name, url: r.dataset.url });
 let storeSaving = Promise.resolve();
 function saveStores() { // every change to the store list is saved at once, in order
@@ -237,10 +235,9 @@ function addStore() { // by name only; the store goes to the top of the list
   if (!name) { err.textContent = "Type the store’s name first."; return false }
   const key = plain(name);
   let row = [...sheet.querySelectorAll(".srow")].find(r => plain(r.dataset.name) === key);
-  if (row) row.querySelector("input").checked = true;
-  else {
-    const url = MORE_STORES[key] || `https://www.google.com/search?q=${encodeURIComponent(name)}+%s`;
-    $("#storelist").insertAdjacentHTML("afterbegin", storeRow({ id: "own-" + Date.now().toString(36), name, url }, true));
+  if (!row) {
+    const s = STORES[key] ? { id: key, name: STORES[key][0] } : { id: "own-" + Date.now().toString(36), name, url: `https://www.google.com/search?q=${encodeURIComponent(name)}+%s` };
+    $("#storelist").insertAdjacentHTML("afterbegin", storeRow(s));
     row = $("#storelist").firstElementChild;
   }
   $("#storelist").prepend(row);
@@ -255,7 +252,6 @@ async function saveSettings() {
 }
 /* drag ☰ to reorder stores (finger or mouse) */
 let dragRow = null;
-document.addEventListener("change", e => { if (e.target.closest(".srow")) saveStores() });
 document.addEventListener("pointerdown", e => { const g = e.target.closest(".grip"); if (!g) return; e.preventDefault(); dragRow = g.closest(".srow"); dragRow.classList.add("dragging") });
 document.addEventListener("pointermove", e => {
   if (!dragRow) return;
@@ -273,6 +269,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
   if (d.shop != null) { const s = myStores()[0]; if (s) { shopAt(s.url, d.shop); b.textContent = "✓" } } // straight to the top store
+  else if (b.hasAttribute("data-del")) { const r = b.closest(".srow"); if (confirm(`Remove ${r.dataset.name}?`)) { r.remove(); saveStores() } }
   else if (b.hasAttribute("data-addstore")) addStore();
   else if (b.hasAttribute("data-add")) { pages = []; addSheet() }
   else if (b.hasAttribute("data-settings")) settingsSheet();

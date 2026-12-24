@@ -31,7 +31,8 @@ rep('function sharedView() { return location.hash.startsWith("#s/") }','function
 rep('function current() { const h = location.hash.slice(1).replace(/^s\\//, "");','function current() { const h = CFG.open || location.hash.slice(1);')
 rep('if (u === "g" && q >= 1000)','if (!["g","kg","ml","l"].includes(u)) return frac(q) + " " + u;\n  if (u === "g" && q >= 1000)')
 css='''.srow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line) }
-.srow .check { flex: 1 }
+.sname { flex: 1; padding: 10px 0 }
+.del { border: 0; background: none; font-size: 20px; padding: 6px 14px; color: var(--muted); cursor: pointer }
 .grip { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; font-size: 22px; padding: 6px 14px; color: var(--muted) }
 .srow.dragging { background: var(--accent-soft) }
 .posse { display: grid; gap: 8px; margin-bottom: 18px; padding: 14px; background: var(--accent-soft); border-radius: 14px }
