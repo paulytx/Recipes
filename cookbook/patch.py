@@ -30,7 +30,11 @@ t=t[:a]+'${CFG.readOnly ? "" : `'+t[a:b].rstrip()+'`}\n      '+t[b:]
 rep('function sharedView() { return location.hash.startsWith("#s/") }','function sharedView() { return CFG.readOnly }')
 rep('function current() { const h = location.hash.slice(1).replace(/^s\\//, "");','function current() { const h = CFG.open || location.hash.slice(1);')
 rep('if (u === "g" && q >= 1000)','if (!["g","kg","ml","l"].includes(u)) return frac(q) + " " + u;\n  if (u === "g" && q >= 1000)')
-css='''.posse { display: grid; gap: 8px; margin-bottom: 18px; padding: 14px; background: var(--accent-soft); border-radius: 14px }
+css='''.srow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line) }
+.srow .check { flex: 1 }
+.grip { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; font-size: 22px; padding: 6px 14px; color: var(--muted) }
+.srow.dragging { background: var(--accent-soft) }
+.posse { display: grid; gap: 8px; margin-bottom: 18px; padding: 14px; background: var(--accent-soft); border-radius: 14px }
 .posse p { margin: 0 }
 .top-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px }
 .big { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 18px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; font-weight: 700; font-size: 17px; cursor: pointer }

@@ -199,33 +199,66 @@ async function dishPhoto(file, id, label) {
   try { await call("recipes/" + id + "/photo", "POST", { data: await shrink(file, 1200, 1.5) }); location.reload() }
   catch (e) { label.firstChild.textContent = "📷 Add dish photo"; alert(e.message) }
 }
+const STORE_NOTE = "Tapping 🛒 opens the store’s own website. You may sign in there if you like, but you don’t have to. Pick your local store on that site to see curbside pickup and, where the store offers it, the aisle or row (number or letter) for each item.";
+function storeRow(s, on) {
+  return `<div class="srow" data-id="${esc(s.id)}" data-name="${esc(s.name)}" data-url="${esc(s.url || "")}"><label class="check"><input type="checkbox" ${on ? "checked" : ""}> ${esc(s.name)}</label><span class="grip" role="button" tabindex="0" aria-label="Move ${esc(s.name)}: drag, or use the up and down arrow keys">☰</span></div>`;
+}
 function settingsSheet(msg = "") {
-  const have = new Set((CFG.stores || []).map(s => s.id)), own = (CFG.stores || []).find(s => s.id === "own") || {};
+  const mine = (CFG.stores || []).map(s => STORES[s.id] ? { id: s.id, name: STORES[s.id][0] } : s);
+  const rest = Object.entries(STORES).filter(([id]) => !mine.some(s => s.id === id)).map(([id, s]) => ({ id, name: s[0] }));
   openSheet(`<h2>My cookbook</h2>
   ${field("Cookbook name", "title", CFG.title)}${field("Your name", "owner", CFG.owner)}
-  <h3>My grocery stores</h3><p class="hint">Tap 🛒 beside an ingredient to search your store.</p>
-  ${Object.entries(STORES).map(([id, s]) => `<label class="check"><input type="checkbox" data-store="${id}" ${have.has(id) ? "checked" : ""}> ${s[0]}</label>`).join("")}
-  <h3>Another store</h3><p class="hint">On your store's website, search for <b>milk</b>. Copy the web address and paste it here.</p>
-  ${field("Store name", "sname", own.name)}${field("Web address after searching for milk", "surl", own.url ? own.url.replace("%s", "milk") : "")}
+  <h3>My grocery stores</h3><p class="hint">Tick the stores you use. Drag ☰ to change the order. Unticking a store you added removes it when you save.</p>
+  <div id="storelist">${mine.map(s => storeRow(s, true)).join("")}${rest.map(s => storeRow(s, false)).join("")}</div>
+  <p class="hint">${STORE_NOTE}</p>
+  <h3>Add my store</h3><p class="hint">On your store's website, search for <b>milk</b>. Copy the web address and paste it here.</p>
+  ${field("Store name", "sname", "")}${field("Web address after searching for milk", "surl", "")}
+  <button class="big" data-addstore>Add my store</button>
   <p class="err">${esc(msg)}</p>
   <button class="big main" data-savesettings>Save</button><button class="big" data-close>Cancel</button>`);
 }
+function addStore() { // puts the new store at the top of the list; returns false if the address is wrong
+  const name = sheet.querySelector('[data-f="sname"]'), url = sheet.querySelector('[data-f="surl"]'), err = sheet.querySelector(".err"), v = url.value.trim();
+  if (!/^https:\/\/.*milk/i.test(v)) { err.textContent = "That address needs to start with https:// and contain the word milk."; return false }
+  $("#storelist").insertAdjacentHTML("afterbegin", storeRow({ id: "own-" + Date.now().toString(36), name: name.value.trim() || "My store", url: v.replace(/milk/i, "%s") }, true));
+  name.value = url.value = err.textContent = ""; dirty = true; return true;
+}
 async function saveSettings() {
   const v = n => sheet.querySelector(`[data-f="${n}"]`).value.trim();
-  const stores = [...sheet.querySelectorAll("[data-store]:checked")].map(c => ({ id: c.dataset.store }));
-  if (v("surl")) {
-    if (!/^https:\/\/.*milk/i.test(v("surl"))) { sheet.querySelector(".err").textContent = "That address needs to start with https:// and contain the word milk."; return }
-    stores.push({ id: "own", name: v("sname") || "My store", url: v("surl").replace(/milk/i, "%s") });
-  }
+  if (v("surl") && !addStore()) return;
+  const stores = [...sheet.querySelectorAll(".srow")].filter(r => r.querySelector("input").checked)
+    .map(r => STORES[r.dataset.id] ? { id: r.dataset.id } : { id: r.dataset.id, name: r.dataset.name, url: r.dataset.url });
   try { await call("settings", "PUT", { title: v("title"), owner: v("owner"), stores }); location.reload() }
   catch (e) { sheet.querySelector(".err").textContent = e.message }
+}
+/* drag ☰ to reorder stores (finger or mouse) */
+let dragRow = null;
+document.addEventListener("pointerdown", e => { const g = e.target.closest(".grip"); if (!g) return; e.preventDefault(); dragRow = g.closest(".srow"); dragRow.classList.add("dragging") });
+document.addEventListener("pointermove", e => {
+  if (!dragRow) return;
+  const over = [...dragRow.parentNode.children].find(r => { const b = r.getBoundingClientRect(); return r !== dragRow && e.clientY >= b.top && e.clientY <= b.bottom });
+  if (over) over[dragRow.compareDocumentPosition(over) & Node.DOCUMENT_POSITION_FOLLOWING ? "after" : "before"](dragRow);
+});
+["pointerup", "pointercancel"].forEach(n => document.addEventListener(n, () => { dragRow?.classList.remove("dragging"); dragRow = null }));
+document.addEventListener("keydown", e => {
+  const g = e.target.closest?.(".grip"); if (!g || !["ArrowUp", "ArrowDown"].includes(e.key)) return;
+  e.preventDefault(); const r = g.closest(".srow"), o = e.key === "ArrowUp" ? r.previousElementSibling : r.nextElementSibling;
+  if (o) { o[e.key === "ArrowUp" ? "before" : "after"](r); g.focus() }
+});
+/* first tap on a store shows the note once */
+function shopFirst(s, item) {
+  if (store.get("seen-" + s.url, false)) { shopAt(s.url, item); return true }
+  openSheet(`<h2>${esc(s.name)}</h2><p>${STORE_NOTE}</p><button class="big main" data-go="${esc(s.url)}" data-item="${esc(item)}">Search for ${esc(item)}</button><button class="big" data-close>Cancel</button>`);
+  return false;
 }
 function shopAt(url, item) { const w = window.open(url.replace("%s", encodeURIComponent(item)), "_blank"); if (url.includes("heb.com")) setTimeout(() => { try { w && w.close() } catch {} }, 1500) }
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
-  if (d.shop != null) { const s = myStores(); if (s.length === 1) { shopAt(s[0].url, d.shop); b.textContent = "✓" } else openSheet(`<h2>Find ${esc(d.shop)}</h2>${s.map(x => `<button class="big main" data-go="${esc(x.url)}" data-item="${esc(d.shop)}">${esc(x.name)}</button>`).join("")}<button class="big" data-close>Cancel</button>`) }
-  else if (d.go) { shopAt(d.go, d.item); closeSheet() }
+  if (d.shop != null) { const s = myStores(); if (s.length === 1) { if (shopFirst(s[0], d.shop)) b.textContent = "✓" } else openSheet(`<h2>Find ${esc(d.shop)}</h2>${s.map(x => `<button class="big main" data-pick="${esc(x.url)}" data-item="${esc(d.shop)}">${esc(x.name)}</button>`).join("")}<button class="big" data-close>Cancel</button>`) }
+  else if (d.go) { store.set("seen-" + d.go, true); shopAt(d.go, d.item); closeSheet() }
+  else if (d.pick) { if (shopFirst(myStores().find(x => x.url === d.pick), d.item)) closeSheet() }
+  else if (b.hasAttribute("data-addstore")) addStore();
   else if (b.hasAttribute("data-add")) { pages = []; addSheet() }
   else if (b.hasAttribute("data-settings")) settingsSheet();
   else if (b.hasAttribute("data-close")) closeSheet();
