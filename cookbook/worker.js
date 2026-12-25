@@ -95,6 +95,14 @@ async function copyTo(db,slug,pid){
     await db.prepare("INSERT INTO recipes VALUES(?,?,?,?,?,?)").bind(slug,id,rand(12),JSON.stringify(d),img,Date.now()).run();
     return {id};
 }
+/* every new cookbook starts with its own copies of these from Paul's book */
+const STARTERS=["garlic-butter-steak-bites","mediterranean-chopped-salad","chewys-cilantro-jalapeno-dip","everything-seasoned-almonds","white-chicken-chili","chocolate-bundt-cake","pumpkin-bread"];
+async function seed(db,slug){
+  for(const id of STARTERS)try{
+    const r=await db.prepare("SELECT pid FROM recipes WHERE book='pauly-v9xxseyy' AND id=?").bind(id).first();
+    if(r)await copyTo(db,slug,r.pid);
+  }catch(e){console.log(e.stack||e)}
+}
 /* add a shared recipe by first name, for phones that have not opened their own cookbook; the private link is never sent back */
 async function addByName(req,env){
   const b=await req.json().catch(()=>({})),name=S(b.name,60).trim().toLowerCase();
@@ -155,6 +163,7 @@ async function join(req,env,url){
   if(all.length>=40)return json({error:"The posse is full. Ask Paul."},429);
   const slug=(slugify(name)||"cook")+"-"+rand(8);
   await db.prepare("INSERT INTO books VALUES(?,?,?,?,?,?)").bind(slug,name+"'s Recipes",name,"",JSON.stringify([{id:"wholefoods"},{id:"traderjoes"},{id:"doordash"}]),new Date().toISOString()).run();
+  await seed(db,slug);
   return json({slug});
 }
 async function admin(req,env){
@@ -166,6 +175,7 @@ async function admin(req,env){
     const b=await req.json(),owner=S(b.owner,60);
     const slug=(slugify(owner)||"cook")+"-"+rand(8);
     await db.prepare("INSERT INTO books VALUES(?,?,?,?,?,?)").bind(slug,S(b.title,80)||(owner?owner+"'s Recipes":"My Cookbook"),owner,S(b.phone,30),js([{id:"wholefoods"},{id:"traderjoes"},{id:"doordash"}]),new Date().toISOString()).run();
+    await seed(db,slug);
     return json({slug});
   }
   return json({books:(await db.prepare("SELECT slug,title,owner,phone,(SELECT COUNT(*) FROM recipes WHERE book=slug) n FROM books ORDER BY created").all()).results});
