@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>__TITLE__</title><meta name="apple-mobile-web-app-title" content="Cookbook"><!--META-->
+<title>Cookbook</title><meta name="apple-mobile-web-app-title" content="Cookbook"><!--META-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -399,7 +399,7 @@ function renderIndex() {
         </span>
       </button>`).join("") || `<p class="empty">${filter === WK && !week.length ? "No recipes picked yet. Open a recipe and tap ＋ This week." : (RECIPES.length ? "No recipes match that search." : "Your cookbook is empty. Tap Add a recipe to start.")}</p>`}</div>
     ${filter === WK ? weekList(week) : ""}
-    ${CFG.readOnly || onHomeScreen() ? "" : `<p class="howto"><button class="big" data-home>Add to Mobile Home Screen (optional)</button></p>`}`;
+    ${CFG.readOnly || onHomeScreen() || store.get("noHome", false) ? "" : `<p class="howto"><button class="big" data-home>Add to Mobile Home Screen (optional)</button></p>`}`;
   const s = $("#search");
   s.addEventListener("input", e => { query = e.target.value; const pos = e.target.selectionStart; renderIndex(); const n = $("#search"); n.focus(); n.setSelectionRange(pos, pos) });
 }
@@ -709,7 +709,7 @@ function homeSheet() {
   openSheet(`<h2>Add to Mobile Home Screen</h2><p class="hint">Optional. It puts your cookbook on your screen like an app.</p>
   <ol class="steps"><li>Tap this symbol, at the top or bottom of your screen:<div>${SHARE_ICON}</div><span class="hint">Don’t see it? Tap ••• first.</span></li>
   <li>Scroll down and tap <b>Add to Home Screen</b> ⊞</li><li>Tap <b>Add</b>.</li></ol>
-  <button class="big main" data-close>Done</button>`);
+  <button class="big main" data-close data-added>✓ I added it</button><button class="big" data-close>Not yet</button>`);
 }
 function helpSheet() { // the tutorial, in the words on the buttons
   const part = (title, steps) => `<h3>${title}</h3><ol class="steps">${steps.map(x => `<li>${x}</li>`).join("")}</ol>`;
@@ -915,6 +915,7 @@ document.addEventListener("click", e => {
   else if (b.hasAttribute("data-del")) { const r = b.closest(".srow"); if (confirm(`Remove ${r.dataset.name}?`)) { r.remove(); saveStores() } }
   else if (b.hasAttribute("data-addstore")) addStore();
   else if (b.hasAttribute("data-home")) homeSheet();
+  else if (b.hasAttribute("data-added")) { closeSheet(); store.set("noHome", true); document.querySelectorAll(".homebar, .howto").forEach(x => x.remove()) }
   else if (b.hasAttribute("data-nohome")) { store.set("noHome", true); b.closest(".homebar").remove() }
   else if (b.hasAttribute("data-add")) { pages = []; addSheet() }
   else if (b.hasAttribute("data-settings")) settingsSheet();

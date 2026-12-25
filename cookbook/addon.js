@@ -85,7 +85,7 @@ function homeSheet() {
   openSheet(`<h2>Add to Mobile Home Screen</h2><p class="hint">Optional. It puts your cookbook on your screen like an app.</p>
   <ol class="steps"><li>Tap this symbol, at the top or bottom of your screen:<div>${SHARE_ICON}</div><span class="hint">Don’t see it? Tap ••• first.</span></li>
   <li>Scroll down and tap <b>Add to Home Screen</b> ⊞</li><li>Tap <b>Add</b>.</li></ol>
-  <button class="big main" data-close>Done</button>`);
+  <button class="big main" data-close data-added>✓ I added it</button><button class="big" data-close>Not yet</button>`);
 }
 function helpSheet() { // the tutorial, in the words on the buttons
   const part = (title, steps) => `<h3>${title}</h3><ol class="steps">${steps.map(x => `<li>${x}</li>`).join("")}</ol>`;
@@ -291,6 +291,7 @@ document.addEventListener("click", e => {
   else if (b.hasAttribute("data-del")) { const r = b.closest(".srow"); if (confirm(`Remove ${r.dataset.name}?`)) { r.remove(); saveStores() } }
   else if (b.hasAttribute("data-addstore")) addStore();
   else if (b.hasAttribute("data-home")) homeSheet();
+  else if (b.hasAttribute("data-added")) { closeSheet(); store.set("noHome", true); document.querySelectorAll(".homebar, .howto").forEach(x => x.remove()) }
   else if (b.hasAttribute("data-nohome")) { store.set("noHome", true); b.closest(".homebar").remove() }
   else if (b.hasAttribute("data-add")) { pages = []; addSheet() }
   else if (b.hasAttribute("data-settings")) settingsSheet();
