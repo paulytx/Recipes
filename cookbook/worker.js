@@ -98,7 +98,8 @@ async function copyTo(db,slug,pid){
 /* add a shared recipe by first name, for phones that have not opened their own cookbook; the private link is never sent back */
 async function addByName(req,env){
   const b=await req.json().catch(()=>({})),name=S(b.name,60).trim().toLowerCase();
-  const found=name?(await env.DB.prepare("SELECT slug,title,owner FROM books").all()).results.filter(x=>{const o=(x.owner||"").trim().toLowerCase();return o===name||o.split(" ")[0]===name}):[];
+  const books=name?(await env.DB.prepare("SELECT slug,title,owner FROM books").all()).results:[];
+  const low=x=>(x.owner||"").trim().toLowerCase(),exact=books.filter(x=>low(x)===name),found=exact.length?exact:books.filter(x=>low(x).split(" ")[0]===name);
   if(!found.length)return json({error:"No cookbook under that name. Check the spelling, or ask Paul."},404);
   if(found.length>1)return json({error:"More than one cookbook has that name. Type your first and last name."},409);
   const r=await copyTo(env.DB,found[0].slug,b.pid);
@@ -137,6 +138,25 @@ async function api(req,env,slug,p){
   if(m==="DELETE"){await db.batch([db.prepare("DELETE FROM recipes WHERE book=? AND id=?").bind(slug,row.id),db.prepare("DELETE FROM images WHERE key=?").bind(row.img)]);return json({ok:true})}
   return json({error:"Not found"},404);
 }
+/* one permanent invite link: /join makes a new cookbook from a first name */
+const JOIN=['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pauly’s Recipe Posse</title>',
+'<meta property="og:title" content="Pauly’s Recipe Posse"><meta property="og:description" content="Start your cookbook"><meta property="og:image" content="ORIGIN/img/card-v2"><meta name="twitter:card" content="summary_large_image">',
+'<style>body{font:20px/1.4 system-ui;margin:0 auto;max-width:460px;padding:20px;background:#f7f7f2;color:#24261f}img{width:100%;border-radius:14px}input,button,a.b{box-sizing:border-box;display:block;width:100%;font:inherit;padding:14px;margin-top:10px;border-radius:12px;border:1px solid #bbb;text-align:center}button,a.b{background:#4c6a2b;color:#fff;border:0;font-weight:700;text-decoration:none}</style>',
+'<img src="/img/card-v2" alt="Pauly’s Recipe Posse"><div id="have"></div><h2>Start your cookbook</h2><form id="f"><label>Your first name<input id="n" required maxlength="40" autocomplete="given-name"></label><button>Make my cookbook</button></form><p id="m" role="status"></p>',
+'<script>try{var b=JSON.parse(localStorage.getItem("myBooks"))||[];b.forEach(function(x){var a=document.createElement("a");a.className="b";a.href="/b/"+x.slug;a.textContent="Open "+x.title;document.getElementById("have").appendChild(a)})}catch(e){}',
+'var busy=false;document.getElementById("f").onsubmit=function(e){e.preventDefault();if(busy)return;busy=true;var m=document.getElementById("m");m.textContent="Making your cookbook…";',
+'fetch("/join",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:document.getElementById("n").value})}).then(function(r){return r.json()}).then(function(j){if(!j.slug)throw new Error(j.error);location.href="/b/"+j.slug}).catch(function(err){busy=false;m.textContent=err.message})}</script>'].join("");
+async function join(req,env,url){
+  if(req.method!=="POST")return page(JOIN.replace("ORIGIN",url.origin));
+  const b=await req.json().catch(()=>({})),name=S(b.name,40).trim(),db=env.DB;
+  if(!name)return json({error:"Type your first name."},400);
+  const all=(await db.prepare("SELECT owner FROM books").all()).results;
+  if(all.some(x=>(x.owner||"").trim().toLowerCase()===name.toLowerCase()))return json({error:"There is already a cookbook under that name. Add your last initial, or open the link you were texted."},409);
+  if(all.length>=40)return json({error:"The posse is full. Ask Paul."},429);
+  const slug=(slugify(name)||"cook")+"-"+rand(8);
+  await db.prepare("INSERT INTO books VALUES(?,?,?,?,?,?)").bind(slug,name+"'s Cookbook",name,"",JSON.stringify([{id:"wholefoods"},{id:"traderjoes"},{id:"doordash"}]),new Date().toISOString()).run();
+  return json({slug});
+}
 async function admin(req,env){
   const k=req.headers.get("x-admin-key")||"";
   if(!env.ADMIN_KEY)return json({error:"The admin password has not been set in Cloudflare yet."},503);
@@ -167,6 +187,7 @@ export default{async fetch(req,env){
       const r=await db.prepare("SELECT type,data FROM images WHERE key='icon-v2'").first();
       if(r)return new Response(new Uint8Array(r.data),{headers:{"content-type":r.type,"cache-control":"public,max-age=3600"}});
     }
+    if(p[0]==="join")return await join(req,env,url);
     if(p[0]==="api"&&p[1]==="admin")return await admin(req,env);
     if(p[0]==="api"&&p[1]==="addto"&&req.method==="POST")return await addByName(req,env);
     if(p[0]==="api"&&p[1]==="b")return await api(req,env,p[2]||"",p.slice(3));
