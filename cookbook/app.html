@@ -710,36 +710,27 @@ function homeSheet() {
   <li>Scroll down and tap <b>Add to Home Screen</b> ⊞</li><li>Tap <b>Add</b>.</li></ol>
   <button class="big main" data-close>Done</button>`);
 }
-function addBar() {
-  const books = myBooks();
+function addBar() { // never guess the book from this browser: it may have opened someone else's link
+  const me = store.get("me", null);
   return `<div class="posse"><p class="label">Exclusively for Pauly’s Recipe Posse, add shared recipes here.</p>
-  ${books.length ? books.map(b => `<button class="big main" data-copyto="${esc(b.slug)}">＋ Add to ${books.length > 1 ? esc(b.title) : "My Recipe Book"}</button>`).join("")
-    : `<button class="big main" data-takelink>＋ Add to My Recipe Book</button><div class="hint" id="take-msg"></div>`}</div>`;
+  <button class="big main" ${me ? "data-addname" : "data-takelink"}>＋ Add to My Recipe Book</button>
+  <div class="hint" id="take-msg">${me ? `<span>Adds to ${esc(me.title)}. <button class="nothanks" data-takelink>Not you?</button></span><span id="take-out" role="status"></span>` : ""}</div></div>`;
 }
-async function copyInto(slug, pid, btn) {
-  if (busy) return; busy = true; if (btn) btn.textContent = "Adding…";
-  try {
-    const res = await fetch("/api/b/" + slug + "/copy", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pid }) });
-    const j = await res.json(); if (!res.ok) throw new Error(j.error);
-    const url = "/b/" + slug + "#" + j.id;
-    if (location.pathname === "/b/" + slug) { history.replaceState(null, "", url); location.reload() } else location.href = url;
-  } catch (e) { alert(e.message || "That did not work. Please try again."); if (btn) btn.textContent = "Try again" }
-  finally { busy = false }
-}
-function takeLink() { // on the shared page when this browser has not opened a cookbook
-  $("#take-msg").innerHTML = `<label>Your first name<input id="take-name" autocomplete="given-name" enterkeyhint="done" value="${esc(store.get("myName", ""))}"></label><button class="big main" data-addname>Add it</button><span id="take-out" role="status"></span>`;
+function takeLink() { // ask who is adding
+  $("#take-msg").innerHTML = `<label>Your first name<input id="take-name" autocomplete="given-name" enterkeyhint="done"></label><button class="big main" data-addname>Add it</button><span id="take-out" role="status"></span>`;
   $("#take-name").focus();
 }
 async function addByName(btn) {
-  const name = $("#take-name").value.trim(), out = $("#take-out");
+  const box = $("#take-name"), name = box ? box.value.trim() : store.get("me", {}).name, out = $("#take-out");
   if (!name) { out.textContent = "Type your first name."; return }
-  if (busy) return; busy = true; btn.textContent = "Adding…";
+  if (busy) return; busy = true; const label = btn.textContent; btn.textContent = "Adding…";
   try {
     const res = await fetch("/api/addto", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name, pid: current().pid }) });
     const j = await res.json(); if (!res.ok) throw new Error(j.error);
-    store.set("myName", name);
-    $("#take-msg").textContent = (j.had ? "Already in " : "Added to ") + j.title + ". Open your cookbook to see it.";
-  } catch (e) { out.textContent = e.message || "That did not work. Please try again."; btn.textContent = "Add it" }
+    store.set("me", { name, title: j.title });
+    const mine = myBooks().find(b => b.title === j.title);
+    $("#take-msg").innerHTML = `<span>${j.had ? "Already in" : "Added to"} ${esc(j.title)}.</span>${mine ? `<a class="big" href="/b/${esc(mine.slug)}">Open my cookbook</a>` : "<span>Open your cookbook to see it.</span>"}`;
+  } catch (e) { out.textContent = e.message || "That did not work. Please try again."; btn.textContent = label }
   finally { busy = false }
 }
 /* dish photo taken from the uploaded pages */
@@ -918,7 +909,6 @@ document.addEventListener("click", e => {
   else if (b.hasAttribute("data-settings")) settingsSheet();
   else if (b.hasAttribute("data-close")) closeSheet();
   else if (b.hasAttribute("data-read")) readRecipe();
-  else if (d.copyto) copyInto(d.copyto, current().pid, b);
   else if (b.hasAttribute("data-takelink")) takeLink();
   else if (b.hasAttribute("data-addname")) addByName(b);
   else if (b.hasAttribute("data-edit")) editor(current(), current().id);
