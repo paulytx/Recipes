@@ -67,6 +67,6 @@ css='''.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px
 rep('@media (prefers-reduced-motion: reduce)',css)
 rep('\nroute();\n</script>','\n'+open(root+"/addon.js",encoding="utf-8").read()+'route();\n</script>')
 rep('<img class="ph" src=', '<img class="ph" loading="lazy" decoding="async" src=')  # photos load as you scroll
-rep('<meta name="apple-mobile-web-app-title" content="__TITLE__">','<meta name="apple-mobile-web-app-title" content="Recipes">')  # short so it fits under the Home Screen icon
+rep('<meta name="apple-mobile-web-app-title" content="__TITLE__">','<meta name="apple-mobile-web-app-title" content="Cookbook">')  # short so it fits under the Home Screen icon
 open(root+"/app.html","w",encoding="utf-8").write(t)
 print("ok",len(t))
