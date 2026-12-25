@@ -172,6 +172,8 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .big { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 18px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; font-weight: 700; font-size: 17px; cursor: pointer }
 .big.main { background: var(--accent); color: var(--on-accent); border-color: var(--accent) }
 .big.danger { color: var(--warm) }
+.top-acts.pair { flex-wrap: nowrap }
+.pair .big { flex: 1; padding: 12px 6px; font-size: 15px; text-align: center }
 .sheet { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(env(safe-area-inset-bottom, 0px) + 40px) }
 .sheet-in { max-width: 640px; margin: 0 auto; display: grid; gap: 12px }
 .sheet p { margin: 0 }
@@ -452,8 +454,8 @@ function renderRecipe(r) {
   let n = 0;
   $("#app").innerHTML = `
     ${sharedView() ? addBar() : `<button class="back" data-home>← All recipes</button>`}
+    ${CFG.readOnly ? "" : `<div class="top-acts pair"><label class="big">📷 ${r.image ? "Change dish photo" : "Add dish photo"}<input type="file" accept="image/*" data-dish="${r.id}" hidden></label><button class="big" data-edit>✏️ Change recipe</button></div>`}
     ${r.image ? `<img class="hero" src="${r.image}" alt="${esc(r.title)}">` : ""}
-    ${CFG.readOnly ? "" : `<div class="top-acts"><label class="big">📷 ${r.image ? "Change dish photo" : "Add dish photo"}<input type="file" accept="image/*" data-dish="${r.id}" hidden></label><button class="big" data-edit>✏️ Change recipe</button></div>`}
     <header class="r-head">
       <span class="label">${esc(r.category)}</span>
       <h1>${esc(r.title)}</h1>

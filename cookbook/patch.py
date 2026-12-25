@@ -55,6 +55,8 @@ rep('else if (t.hasAttribute("data-closecook")) closeCook();',
     'else if (t.hasAttribute("data-closecook")) closeCook();\n  else if (t.hasAttribute("data-fav")) toggleFav(r, t);')
 rep('let weekMsg = "";',
     'let weekMsg = "";\nconst FAV = "♥ Favorites", NEW = "New";\nasync function toggleFav(r, b) { // saved in the cookbook, so it shows on every device\n  const paint = on => { r.fav = on; b.setAttribute("aria-pressed", on); b.textContent = (on ? "♥" : "♡") + " Favorite" };\n  paint(!r.fav);\n  try { await call("recipes/" + r.id + "/fav", "POST", { on: r.fav }) } catch { paint(!r.fav); alert("That did not save. Please try again.") }\n}')
+rep('${r.image ? `<img class="hero" src="${r.image}" alt="${esc(r.title)}">` : ""}\n    ${CFG.readOnly ? "" : `<div class="top-acts"><label class="big">📷 ${r.image ? "Change dish photo" : "Add dish photo"}<input type="file" accept="image/*" data-dish="${r.id}" hidden></label><button class="big" data-edit>✏️ Change recipe</button></div>`}',
+    '${CFG.readOnly ? "" : `<div class="top-acts pair"><label class="big">📷 ${r.image ? "Change dish photo" : "Add dish photo"}<input type="file" accept="image/*" data-dish="${r.id}" hidden></label><button class="big" data-edit>✏️ Change recipe</button></div>`}\n    ${r.image ? `<img class="hero" src="${r.image}" alt="${esc(r.title)}">` : ""}')
 css='''.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px }
 .nothanks { border: 0; background: none; color: var(--muted); text-decoration: underline; font: inherit; padding: 10px; cursor: pointer }
 .shareicon { width: 72px; height: 72px; margin: 8px 0; color: #0a7aff }
@@ -73,6 +75,8 @@ css='''.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px
 .big { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 18px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; font-weight: 700; font-size: 17px; cursor: pointer }
 .big.main { background: var(--accent); color: var(--on-accent); border-color: var(--accent) }
 .big.danger { color: var(--warm) }
+.top-acts.pair { flex-wrap: nowrap }
+.pair .big { flex: 1; padding: 12px 6px; font-size: 15px; text-align: center }
 .sheet { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(env(safe-area-inset-bottom, 0px) + 40px) }
 .sheet-in { max-width: 640px; margin: 0 auto; display: grid; gap: 12px }
 .sheet p { margin: 0 }
