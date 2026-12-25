@@ -71,6 +71,7 @@ function allFahr(o) {
   return o;
 }
 RECIPES.forEach(allFahr);
+(CFG.posse || []).forEach(p => allFahr(p.r));
 /* share and add: remember the cookbooks opened on this device */
 function myBooks() { try { return JSON.parse(localStorage.getItem("myBooks")) || [] } catch { return [] } }
 if (!CFG.readOnly) try { localStorage.setItem("myBooks", JSON.stringify([{ slug: CFG.slug, title: CFG.title }, ...myBooks().filter(b => b.slug !== CFG.slug)].slice(0, 6))) } catch {}
@@ -205,12 +206,43 @@ function collect() {
   return bad;
 }
 function done(id) { closeSheet(); if (id != null) history.replaceState(null, "", location.pathname + (id ? "#" + id : "")); location.reload() }
+/* share with the Posse: others get a preview next time they open and choose whether to add it */
+function askPosse(id) {
+  openSheet(`<h2>Saved. Share it with the Posse?</h2><p>The others will see a preview next time they open their cookbook, and decide whether to add it.</p>
+    <button class="big main" data-pyes="${esc(id)}">Yes, share it</button><button class="big" data-pno="${esc(id)}">No, just mine</button>`);
+}
+async function sharePosse(b) {
+  const id = b.dataset.pyes; b.disabled = true;
+  try { await call("recipes/" + id + "/posse", "POST") } catch { alert("The recipe is saved, but it did not share.") }
+  done(id);
+}
+const posseNew = () => (!CFG.readOnly && CFG.posse) || [];
+function posseBar() {
+  const n = posseNew().length;
+  return n ? `<div class="top-acts posse"><button class="big main" data-posse>✨ ${n} new from the Posse. Take a look</button></div>` : "";
+}
+let posseAdded = false;
+function posseSheet() {
+  const p = posseNew()[0];
+  if (!p) { if (posseAdded) return done(""); closeSheet(); document.querySelector(".posse")?.remove(); return }
+  const r = p.r, f = factor(r);
+  openSheet(`<span class="label">Shared by ${esc(p.from)}</span><h2>${esc(r.title)}</h2>
+    ${r.image ? `<img class="hero" src="${r.image}" alt="">` : ""}<p>${esc(r.description)}</p>
+    <button class="big main" data-padd>＋ Add to my book</button><button class="big" data-pskip>No thanks</button><button class="big" data-close>Decide later</button>
+    <h3>Ingredients</h3><ul>${r.groups.map(g => g.items.map(i => `<li>${esc(ingLine(i, f))}</li>`).join("")).join("")}</ul>
+    <h3>Method</h3><ol>${r.steps.map(s => `<li>${esc(stepPlain(r, s.text))}</li>`).join("")}</ol>`);
+}
+async function answerPosse(b, add) {
+  const p = posseNew()[0]; if (!p || busy) return; busy = true; b.disabled = true;
+  try { await call("posse", "POST", { pid: p.r.pid, add }); CFG.posse.shift(); if (add) posseAdded = true; posseSheet() }
+  catch (e) { b.disabled = false; alert(e.message) } finally { busy = false }
+}
 async function saveRecipe(btn) {
   const bad = collect(); if (bad) return drawEditor(bad);
   if (busy) return; busy = true; btn.textContent = "Saving…";
   try { const j = await call(editing ? "recipes/" + editing : "recipes", editing ? "PUT" : "POST", { recipe: draft });
     if (!editing && dish) await call("recipes/" + j.id + "/photo", "POST", { data: dish }).catch(() => alert("The recipe is saved, but the photo did not save. Open it and tap Add photo."));
-    done(j.id) }
+    if (editing) done(j.id); else askPosse(j.id) }
   catch (e) { drawEditor(e.message) } finally { busy = false }
 }
 async function dishPhoto(file, id, label) {
@@ -295,7 +327,12 @@ document.addEventListener("click", e => {
   else if (b.hasAttribute("data-nohome")) { store.set("noHome", true); b.closest(".homebar").remove() }
   else if (b.hasAttribute("data-add")) { pages = []; addSheet() }
   else if (b.hasAttribute("data-settings")) settingsSheet();
-  else if (b.hasAttribute("data-close")) closeSheet();
+  else if (b.hasAttribute("data-close")) { if (posseAdded) done(""); else closeSheet() }
+  else if (b.hasAttribute("data-pyes")) sharePosse(b);
+  else if (b.hasAttribute("data-pno")) done(d.pno);
+  else if (b.hasAttribute("data-posse")) posseSheet();
+  else if (b.hasAttribute("data-padd")) answerPosse(b, true);
+  else if (b.hasAttribute("data-pskip")) answerPosse(b, false);
   else if (b.hasAttribute("data-read")) readRecipe();
   else if (b.hasAttribute("data-takelink")) takeLink();
   else if (b.hasAttribute("data-addname")) addByName(b);

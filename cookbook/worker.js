@@ -32,7 +32,9 @@ async function schema(db){
     "CREATE TABLE IF NOT EXISTS recipes(book TEXT,id TEXT,pid TEXT UNIQUE,data TEXT,img TEXT,n INTEGER,PRIMARY KEY(book,id))",
     "CREATE TABLE IF NOT EXISTS images(key TEXT PRIMARY KEY,type TEXT,data BLOB)",
     "CREATE TABLE IF NOT EXISTS assets(name TEXT PRIMARY KEY,body TEXT)",
-    "CREATE TABLE IF NOT EXISTS usage(book TEXT,day TEXT,n INTEGER,PRIMARY KEY(book,day))"].map(q=>db.prepare(q)));
+    "CREATE TABLE IF NOT EXISTS usage(book TEXT,day TEXT,n INTEGER,PRIMARY KEY(book,day))",
+    "CREATE TABLE IF NOT EXISTS posse(pid TEXT PRIMARY KEY,book TEXT,ts INTEGER)",
+    "CREATE TABLE IF NOT EXISTS posse_seen(book TEXT,pid TEXT,PRIMARY KEY(book,pid))"].map(q=>db.prepare(q)));
 }
 const asset=async(db,n)=>(await db.prepare("SELECT body FROM assets WHERE name=?").bind(n).first())?.body;
 async function saveImg(db,buf){const key=rand(20);await db.prepare("INSERT INTO images VALUES(?,?,?)").bind(key,"image/jpeg",buf).run();return key}
@@ -129,6 +131,11 @@ async function api(req,env,slug,p){
     const r=await copyTo(db,slug,body.pid);
     return r?json(r):json({error:"That shared recipe is no longer there."},404);
   }
+  if(p[0]==="posse"&&m==="POST"){
+    if(body.add&&!await copyTo(db,slug,body.pid))return json({error:"That shared recipe is no longer there."},404);
+    await db.prepare("INSERT OR IGNORE INTO posse_seen VALUES(?,?)").bind(slug,S(body.pid,40)).run();
+    return json({ok:true});
+  }
   if(p[0]!=="recipes")return json({error:"Not found"},404);
   if(!p[1]&&m==="POST"){
     const d=clean(body.recipe||{}),id=(slugify(d.title)||"recipe")+"-"+rand(4);
@@ -143,6 +150,7 @@ async function api(req,env,slug,p){
     await db.batch([db.prepare("UPDATE recipes SET img=? WHERE book=? AND id=?").bind(key,slug,row.id),db.prepare("DELETE FROM images WHERE key=?").bind(row.img)]);
     return json({ok:true});
   }
+  if(p[2]==="posse"&&m==="POST"){await db.prepare("INSERT OR IGNORE INTO posse VALUES(?,?,?)").bind(row.pid,slug,Date.now()).run();return json({ok:true})}
   if(p[2]==="fav"&&m==="POST"){const d=JSON.parse(row.data);d.fav=!!body.on;await db.prepare("UPDATE recipes SET data=? WHERE book=? AND id=?").bind(JSON.stringify(d),slug,row.id).run();return json({ok:true})}
   if(m==="PUT"){const d=clean(body.recipe||{});if(JSON.parse(row.data).fav)d.fav=true;await db.prepare("UPDATE recipes SET data=? WHERE book=? AND id=?").bind(JSON.stringify(d),slug,row.id).run();return json({id:row.id})}
   if(m==="DELETE"){await db.batch([db.prepare("DELETE FROM recipes WHERE book=? AND id=?").bind(slug,row.id),db.prepare("DELETE FROM images WHERE key=?").bind(row.img)]);return json({ok:true})}
@@ -186,6 +194,14 @@ const ICON='<link rel="apple-touch-icon" href="/img/icon-v4"><link rel="icon" hr
 function render(tpl,{title,recipes,cfg,meta=""}){
   return tpl.replaceAll("__TITLE__",()=>esc(title)).replace("<!--META-->",()=>meta).replace("/*RECIPES*/",()=>js(recipes)).replace("/*CFG*/",()=>js(cfg));
 }
+/* recipes others shared that this cookbook has not answered and does not already have */
+async function posseFor(db,slug,mine){
+  try{
+    const have=new Set(mine.map(x=>JSON.parse(x.data).title));
+    const q="SELECT r.*,b.owner FROM posse p JOIN recipes r ON r.pid=p.pid JOIN books b ON b.slug=p.book WHERE p.book<>?1 AND NOT EXISTS(SELECT 1 FROM posse_seen s WHERE s.book=?1 AND s.pid=p.pid) ORDER BY p.ts";
+    return (await db.prepare(q).bind(slug).all()).results.map(x=>{const r=out(x);delete r.fav;return {from:x.owner,r}}).filter(x=>!have.has(x.r.title));
+  }catch(e){console.log(e.stack||e);return []}
+}
 export default{async fetch(req,env){
   const url=new URL(req.url),p=url.pathname.split("/").filter(Boolean),db=env.DB;
   if(url.hostname==="recipes.landedcapital.com"&&(req.method==="GET"||req.method==="HEAD"))return Response.redirect("https://mycookbook-recipes.com"+url.pathname+url.search,302);
@@ -210,7 +226,7 @@ export default{async fetch(req,env){
       if(!b)return page("<h2>That cookbook link is not right. Please ask for it to be sent again.</h2>",404);
       const rows=(await db.prepare("SELECT * FROM recipes WHERE book=? ORDER BY n").bind(b.slug).all()).results;
       const meta=ICON+`<meta property="og:type" content="website"><meta property="og:title" content="Pauly’s Recipe Posse"><meta property="og:description" content="Your cookbook is ready"><meta property="og:image" content="${url.origin}/img/card-v3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1574"><meta name="twitter:card" content="summary_large_image">`;
-      return page(render(await asset(db,"app.html"),{meta,title:b.title,recipes:rows.map(out),cfg:{slug:b.slug,title:b.title,owner:b.owner,stores:JSON.parse(b.stores||"[]"),readOnly:false}}));
+      return page(render(await asset(db,"app.html"),{meta,title:b.title,recipes:rows.map(out),cfg:{slug:b.slug,title:b.title,owner:b.owner,stores:JSON.parse(b.stores||"[]"),readOnly:false,posse:await posseFor(db,b.slug,rows)}}));
     }
     if(p[0]==="r"){
       const row=await db.prepare("SELECT r.*,b.title bt FROM recipes r JOIN books b ON b.slug=r.book WHERE pid=?").bind(p[1]||"").first();

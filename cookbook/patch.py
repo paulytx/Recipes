@@ -57,6 +57,8 @@ rep('let weekMsg = "";',
     'let weekMsg = "";\nconst FAV = "♥ Favorites", NEW = "New";\nasync function toggleFav(r, b) { // saved in the cookbook, so it shows on every device\n  const paint = on => { r.fav = on; b.setAttribute("aria-pressed", on); b.textContent = (on ? "♥" : "♡") + " Favorite" };\n  paint(!r.fav);\n  try { await call("recipes/" + r.id + "/fav", "POST", { on: r.fav }) } catch { paint(!r.fav); alert("That did not save. Please try again.") }\n}')
 rep('${r.image ? `<img class="hero" src="${r.image}" alt="${esc(r.title)}">` : ""}\n    ${CFG.readOnly ? "" : `<div class="top-acts"><label class="big">📷 ${r.image ? "Change photo" : "Add photo"}<input type="file" accept="image/*" data-dish="${r.id}" hidden></label><button class="big" data-edit>✏️ Modify recipe</button></div>`}',
     '${CFG.readOnly ? "" : `<div class="top-acts pair"><label class="big">📷 ${r.image ? "Change photo" : "Add photo"}<input type="file" accept="image/*" data-dish="${r.id}" hidden></label><button class="big" data-edit>✏️ Modify recipe</button></div>`}\n    ${r.image ? `<img class="hero" src="${r.image}" alt="${esc(r.title)}">` : ""}')
+rep('${CFG.readOnly ? "" : homeBar()}',
+    '${posseBar()}\n    ${CFG.readOnly ? "" : homeBar()}')
 css='''.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px }
 .nothanks { border: 0; background: none; color: var(--muted); text-decoration: underline; font: inherit; padding: 10px; cursor: pointer }
 .shareicon { width: 72px; height: 72px; margin: 8px 0; color: #0a7aff }
