@@ -82,6 +82,28 @@ async function extract(env,slug,files){
   return o.error?json({error:S(o.error,200)},422):json({recipe:clean(o),dishPhoto:o.dishPhoto||null});
 }
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function copyTo(db,slug,pid){
+    const from=await db.prepare("SELECT * FROM recipes WHERE pid=?").bind(S(pid,40)).first();
+    if(!from)return null;
+    const d=JSON.parse(from.data);
+    const mine=(await db.prepare("SELECT id,data FROM recipes WHERE book=?").bind(slug).all()).results.find(x=>JSON.parse(x.data).title===d.title);
+    if(mine)return {id:mine.id,had:true};
+    let img="";
+    if(from.img){img=rand(20);await db.prepare("INSERT INTO images SELECT ?,type,data FROM images WHERE key=?").bind(img,from.img).run()}
+    const id=(slugify(d.title)||"recipe")+"-"+rand(4);
+    d.added=new Date().toISOString().slice(0,10);
+    await db.prepare("INSERT INTO recipes VALUES(?,?,?,?,?,?)").bind(slug,id,rand(12),JSON.stringify(d),img,Date.now()).run();
+    return {id};
+}
+/* add a shared recipe by first name, for phones that have not opened their own cookbook; the private link is never sent back */
+async function addByName(req,env){
+  const b=await req.json().catch(()=>({})),name=S(b.name,60).trim().toLowerCase();
+  const found=name?(await env.DB.prepare("SELECT slug,title,owner FROM books").all()).results.filter(x=>{const o=(x.owner||"").trim().toLowerCase();return o===name||o.split(" ")[0]===name}):[];
+  if(!found.length)return json({error:"No cookbook under that name. Check the spelling, or ask Paul."},404);
+  if(found.length>1)return json({error:"More than one cookbook has that name. Type your first and last name."},409);
+  const r=await copyTo(env.DB,found[0].slug,b.pid);
+  return r?json({title:found[0].title,had:!!r.had}):json({error:"That shared recipe is no longer there."},404);
+}
 async function api(req,env,slug,p){
   const db=env.DB,m=req.method;
   const book=await db.prepare("SELECT slug FROM books WHERE slug=?").bind(slug).first();
@@ -94,17 +116,8 @@ async function api(req,env,slug,p){
     return json({ok:true});
   }
   if(p[0]==="copy"&&m==="POST"){
-    const from=await db.prepare("SELECT * FROM recipes WHERE pid=?").bind(S(body.pid,40)).first();
-    if(!from)return json({error:"That shared recipe is no longer there."},404);
-    const d=JSON.parse(from.data);
-    const mine=(await db.prepare("SELECT id,data FROM recipes WHERE book=?").bind(slug).all()).results.find(x=>JSON.parse(x.data).title===d.title);
-    if(mine)return json({id:mine.id,had:true});
-    let img="";
-    if(from.img){img=rand(20);await db.prepare("INSERT INTO images SELECT ?,type,data FROM images WHERE key=?").bind(img,from.img).run()}
-    const id=(slugify(d.title)||"recipe")+"-"+rand(4);
-    d.added=new Date().toISOString().slice(0,10);
-    await db.prepare("INSERT INTO recipes VALUES(?,?,?,?,?,?)").bind(slug,id,rand(12),JSON.stringify(d),img,Date.now()).run();
-    return json({id});
+    const r=await copyTo(db,slug,body.pid);
+    return r?json(r):json({error:"That shared recipe is no longer there."},404);
   }
   if(p[0]!=="recipes")return json({error:"Not found"},404);
   if(!p[1]&&m==="POST"){
@@ -150,6 +163,7 @@ export default{async fetch(req,env){
       return r?new Response(new Uint8Array(r.data),{headers:{...H,"content-type":r.type,"cache-control":"public,max-age=31536000,immutable"}}):json({error:"Not found"},404);
     }
     if(p[0]==="api"&&p[1]==="admin")return await admin(req,env);
+    if(p[0]==="api"&&p[1]==="addto"&&req.method==="POST")return await addByName(req,env);
     if(p[0]==="api"&&p[1]==="b")return await api(req,env,p[2]||"",p.slice(3));
     if(p[0]==="admin")return page(await asset(db,"admin.html")||"Not set up yet");
     if(p[0]==="b"){

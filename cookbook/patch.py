@@ -41,6 +41,9 @@ css='''.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px
 .srow.dragging { background: var(--accent-soft) }
 .posse { display: grid; gap: 8px; margin-bottom: 18px; padding: 14px; background: var(--accent-soft); border-radius: 14px }
 .posse p { margin: 0 }
+#take-msg:empty { display: none }
+#take-msg { display: grid; gap: 8px; font-size: 16px }
+#take-msg input { display: block; width: 100%; font-size: 18px; padding: 10px; margin-top: 4px; border-radius: 10px; border: 1px solid var(--line) }
 .top-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px }
 .big { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 18px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; font-weight: 700; font-size: 17px; cursor: pointer }
 .big.main { background: var(--accent); color: var(--on-accent); border-color: var(--accent) }

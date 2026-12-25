@@ -91,7 +91,7 @@ function addBar() {
   const books = myBooks();
   return `<div class="posse"><p class="label">Exclusively for Pauly’s Recipe Posse, add shared recipes here.</p>
   ${books.length ? books.map(b => `<button class="big main" data-copyto="${esc(b.slug)}">＋ Add to ${books.length > 1 ? esc(b.title) : "My Recipe Book"}</button>`).join("")
-    : `<button class="big main" data-takelink>＋ Add to My Recipe Book</button><p class="hint" id="take-msg" role="status"></p>`}</div>`;
+    : `<button class="big main" data-takelink>＋ Add to My Recipe Book</button><div class="hint" id="take-msg"></div>`}</div>`;
 }
 async function copyInto(slug, pid, btn) {
   if (busy) return; busy = true; if (btn) btn.textContent = "Adding…";
@@ -104,7 +104,20 @@ async function copyInto(slug, pid, btn) {
   finally { busy = false }
 }
 function takeLink() { // on the shared page when this browser has not opened a cookbook
-  $("#take-msg").textContent = "Take screenshots of this recipe. Then open your cookbook, tap Add a recipe, and choose them.";
+  $("#take-msg").innerHTML = `<label>Your first name<input id="take-name" autocomplete="given-name" enterkeyhint="done" value="${esc(store.get("myName", ""))}"></label><button class="big main" data-addname>Add it</button><span id="take-out" role="status"></span>`;
+  $("#take-name").focus();
+}
+async function addByName(btn) {
+  const name = $("#take-name").value.trim(), out = $("#take-out");
+  if (!name) { out.textContent = "Type your first name."; return }
+  if (busy) return; busy = true; btn.textContent = "Adding…";
+  try {
+    const res = await fetch("/api/addto", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name, pid: current().pid }) });
+    const j = await res.json(); if (!res.ok) throw new Error(j.error);
+    store.set("myName", name);
+    $("#take-msg").textContent = (j.had ? "Already in " : "Added to ") + j.title + ". Open your cookbook to see it.";
+  } catch (e) { out.textContent = e.message || "That did not work. Please try again."; btn.textContent = "Add it" }
+  finally { busy = false }
 }
 /* dish photo taken from the uploaded pages */
 let pdfLib;
@@ -284,6 +297,7 @@ document.addEventListener("click", e => {
   else if (b.hasAttribute("data-read")) readRecipe();
   else if (d.copyto) copyInto(d.copyto, current().pid, b);
   else if (b.hasAttribute("data-takelink")) takeLink();
+  else if (b.hasAttribute("data-addname")) addByName(b);
   else if (b.hasAttribute("data-edit")) editor(current(), current().id);
   else if (b.hasAttribute("data-save")) saveRecipe(b);
   else if (b.hasAttribute("data-savesettings")) saveSettings();
