@@ -92,6 +92,7 @@ async function copyTo(db,slug,pid){
     if(from.img){img=rand(20);await db.prepare("INSERT INTO images SELECT ?,type,data FROM images WHERE key=?").bind(img,from.img).run()}
     const id=(slugify(d.title)||"recipe")+"-"+rand(4);
     d.added=new Date().toISOString().slice(0,10);
+    delete d.fav;
     await db.prepare("INSERT INTO recipes VALUES(?,?,?,?,?,?)").bind(slug,id,rand(12),JSON.stringify(d),img,Date.now()).run();
     return {id};
 }
@@ -142,7 +143,8 @@ async function api(req,env,slug,p){
     await db.batch([db.prepare("UPDATE recipes SET img=? WHERE book=? AND id=?").bind(key,slug,row.id),db.prepare("DELETE FROM images WHERE key=?").bind(row.img)]);
     return json({ok:true});
   }
-  if(m==="PUT"){await db.prepare("UPDATE recipes SET data=? WHERE book=? AND id=?").bind(JSON.stringify(clean(body.recipe||{})),slug,row.id).run();return json({id:row.id})}
+  if(p[2]==="fav"&&m==="POST"){const d=JSON.parse(row.data);d.fav=!!body.on;await db.prepare("UPDATE recipes SET data=? WHERE book=? AND id=?").bind(JSON.stringify(d),slug,row.id).run();return json({ok:true})}
+  if(m==="PUT"){const d=clean(body.recipe||{});if(JSON.parse(row.data).fav)d.fav=true;await db.prepare("UPDATE recipes SET data=? WHERE book=? AND id=?").bind(JSON.stringify(d),slug,row.id).run();return json({id:row.id})}
   if(m==="DELETE"){await db.batch([db.prepare("DELETE FROM recipes WHERE book=? AND id=?").bind(slug,row.id),db.prepare("DELETE FROM images WHERE key=?").bind(row.img)]);return json({ok:true})}
   return json({error:"Not found"},404);
 }

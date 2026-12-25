@@ -378,11 +378,12 @@ async function savePDF(r) {
 /* ---------- views ---------- */
 function renderIndex() {
   const week = weekIds(), WK = "This week";
-  const cats = ["All", WK, ...new Set(RECIPES.map(r => r.category))];
+  const cats = ["All", FAV, NEW, WK, ...new Set(RECIPES.map(r => r.category))];
+  const latest = RECIPES.slice(-10).reverse(); // newest first
   const q = query.trim().toLowerCase();
-  const list = RECIPES.filter(r => (filter === "All" || (filter === WK ? week.includes(r.id) : r.category === filter)) &&
+  const list = RECIPES.filter(r => (filter === "All" || (filter === FAV ? r.fav : filter === NEW ? latest.includes(r) : filter === WK ? week.includes(r.id) : r.category === filter)) &&
     (!q || (r.title + " " + r.description + " " + r.groups.flatMap(g => g.items.map(i => i.name)).join(" ")).toLowerCase().includes(q)))
-    .sort((a, b) => cats.indexOf(a.category) - cats.indexOf(b.category) || a.title.localeCompare(b.title));
+    .sort((a, b) => filter === NEW ? latest.indexOf(a) - latest.indexOf(b) : cats.indexOf(a.category) - cats.indexOf(b.category) || a.title.localeCompare(b.title));
   $("#app").innerHTML = `
     <header class="masthead">
       <div class="who"><img src="/img/icon-v4" alt=""><div><span class="label">${RECIPES.length} recipe${RECIPES.length === 1 ? "" : "s"}</span><h1>${esc(CFG.title)}</h1></div></div>
@@ -395,12 +396,12 @@ function renderIndex() {
       <button class="card" data-open="${r.id}">
         ${r.image ? `<img class="ph" loading="lazy" decoding="async" src="${r.image}" alt="">` : `<span class="ph-none" aria-hidden="true">${esc(r.title[0])}</span>`}
         <span class="cb">
-        <span class="label">${esc(r.category)}</span>
+        <span class="label">${esc(r.category)}${r.fav && !CFG.readOnly ? " ♥" : ""}</span>
         <h2>${esc(r.title)}</h2>
         <p>${esc(r.description)}</p>
         <span class="facts"><span><b>${mins(r.totalTime)}</b> total</span><span><b>${r.servings}</b> ${esc(r.servingWord)}</span></span>
         </span>
-      </button>`).join("") || `<p class="empty">${filter === WK && !week.length ? "No recipes picked yet. Open a recipe and tap ＋ This week." : (RECIPES.length ? "No recipes match that search." : "Your cookbook is empty. Tap Add a recipe to start.")}</p>`}</div>
+      </button>`).join("") || `<p class="empty">${filter === WK && !week.length ? "No recipes picked yet. Open a recipe and tap ＋ This week." : (filter === FAV && !RECIPES.some(r => r.fav) ? "No favorites yet. Open a recipe and tap ♡ Favorite." : RECIPES.length ? "No recipes match that search." : "Your cookbook is empty. Tap Add a recipe to start.")}</p>`}</div>
     ${filter === WK ? weekList(week) : ""}
     ${CFG.readOnly || onHomeScreen() || store.get("noHome", false) ? "" : `<p class="howto"><button class="big" data-a2hs>Add to Mobile Home Screen (optional)</button></p>`}`;
   const s = $("#search");
@@ -409,6 +410,12 @@ function renderIndex() {
 
 /* ---------- this week: picked recipes + combined ingredient list (saved on this device) ---------- */
 let weekMsg = "";
+const FAV = "♥ Favorites", NEW = "New";
+async function toggleFav(r, b) { // saved in the cookbook, so it shows on every device
+  const paint = on => { r.fav = on; b.setAttribute("aria-pressed", on); b.textContent = (on ? "♥" : "♡") + " Favorite" };
+  paint(!r.fav);
+  try { await call("recipes/" + r.id + "/fav", "POST", { on: r.fav }) } catch { paint(!r.fav); alert("That did not save. Please try again.") }
+}
 function weekLink() { return BOOK_URL + "#week=" + weekIds().join(",") }
 function sendWeek() {
   const url = weekLink(), copy = () => navigator.clipboard.writeText(url).then(() => { $("#week-msg").textContent = "Link copied. Paste it into a text to yourself." }, () => prompt("Copy this link:", url));
@@ -465,6 +472,7 @@ function renderRecipe(r) {
         <button data-units="us" aria-pressed="${units === "us"}">US</button><button data-units="metric" aria-pressed="${units === "metric"}">Metric</button>
       </div>
       ${CFG.readOnly ? "" : `<button class="sharebtn" data-share aria-expanded="${shareOpen}" aria-controls="share-panel">Share</button>
+      <button class="sharebtn" data-fav aria-pressed="${!!r.fav}">${r.fav ? "♥" : "♡"} Favorite</button>
       <button class="sharebtn" data-week aria-pressed="${weekIds().includes(r.id)}">${weekIds().includes(r.id) ? "✓ This week" : "＋ This week"}</button>`}
       <button class="cookbtn" data-cook="0">Start cooking</button>
     </div>
@@ -606,6 +614,7 @@ document.addEventListener("click", e => {
   else if (t.hasAttribute("data-sharecopy")) copyRecipe(r);
   else if (t.hasAttribute("data-sharepdf")) savePDF(r);
   else if (t.hasAttribute("data-closecook")) closeCook();
+  else if (t.hasAttribute("data-fav")) toggleFav(r, t);
   else if (t.hasAttribute("data-week")) { const w = weekIds(); store.set("week", w.includes(r.id) ? w.filter(x => x !== r.id) : [...w, r.id]); const on = !w.includes(r.id); t.setAttribute("aria-pressed", on); t.textContent = on ? "✓ This week" : "＋ This week" }
   else if (t.hasAttribute("data-sendweek")) sendWeek();
   else if (t.hasAttribute("data-pasteweek")) pasteWeek();

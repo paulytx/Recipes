@@ -39,6 +39,22 @@ rep('data-settings>My Stores</button></div>',
 rep('\n    ${CFG.readOnly ? "" : `<div class="top-acts"><button class="big" data-help>❓ How to use this</button></div>`}', '')
 rep('.join(" ")).toLowerCase().includes(q)));',
     '.join(" ")).toLowerCase().includes(q)))\n    .sort((a, b) => cats.indexOf(a.category) - cats.indexOf(b.category) || a.title.localeCompare(b.title));')
+rep('const cats = ["All", WK, ...new Set(RECIPES.map(r => r.category))];',
+    'const cats = ["All", FAV, NEW, WK, ...new Set(RECIPES.map(r => r.category))];\n  const latest = RECIPES.slice(-10).reverse(); // newest first')
+rep('(filter === "All" || (filter === WK ? week.includes(r.id) : r.category === filter)) &&',
+    '(filter === "All" || (filter === FAV ? r.fav : filter === NEW ? latest.includes(r) : filter === WK ? week.includes(r.id) : r.category === filter)) &&')
+rep('.sort((a, b) => cats.indexOf(a.category) - cats.indexOf(b.category) || a.title.localeCompare(b.title));',
+    '.sort((a, b) => filter === NEW ? latest.indexOf(a) - latest.indexOf(b) : cats.indexOf(a.category) - cats.indexOf(b.category) || a.title.localeCompare(b.title));')
+rep('<span class="label">${esc(r.category)}</span>\n        <h2>',
+    '<span class="label">${esc(r.category)}${r.fav && !CFG.readOnly ? " ♥" : ""}</span>\n        <h2>')
+rep('(RECIPES.length ? "No recipes match that search." :',
+    '(filter === FAV && !RECIPES.some(r => r.fav) ? "No favorites yet. Open a recipe and tap ♡ Favorite." : RECIPES.length ? "No recipes match that search." :')
+rep('<button class="sharebtn" data-week ',
+    '<button class="sharebtn" data-fav aria-pressed="${!!r.fav}">${r.fav ? "♥" : "♡"} Favorite</button>\n      <button class="sharebtn" data-week ')
+rep('else if (t.hasAttribute("data-closecook")) closeCook();',
+    'else if (t.hasAttribute("data-closecook")) closeCook();\n  else if (t.hasAttribute("data-fav")) toggleFav(r, t);')
+rep('let weekMsg = "";',
+    'let weekMsg = "";\nconst FAV = "♥ Favorites", NEW = "New";\nasync function toggleFav(r, b) { // saved in the cookbook, so it shows on every device\n  const paint = on => { r.fav = on; b.setAttribute("aria-pressed", on); b.textContent = (on ? "♥" : "♡") + " Favorite" };\n  paint(!r.fav);\n  try { await call("recipes/" + r.id + "/fav", "POST", { on: r.fav }) } catch { paint(!r.fav); alert("That did not save. Please try again.") }\n}')
 css='''.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px }
 .nothanks { border: 0; background: none; color: var(--muted); text-decoration: underline; font: inherit; padding: 10px; cursor: pointer }
 .shareicon { width: 72px; height: 72px; margin: 8px 0; color: #0a7aff }
