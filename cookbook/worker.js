@@ -186,6 +186,7 @@ function render(tpl,{title,recipes,cfg,meta=""}){
 }
 export default{async fetch(req,env){
   const url=new URL(req.url),p=url.pathname.split("/").filter(Boolean),db=env.DB;
+  if(url.hostname==="recipes.landedcapital.com"&&(req.method==="GET"||req.method==="HEAD"))return Response.redirect("https://mycookbook-recipes.com"+url.pathname+url.search,302);
   try{
     if(p[0]==="install")return await install(env);
     if(p[0]==="img"){
