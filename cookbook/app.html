@@ -36,6 +36,9 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 /* ---------- index ---------- */
 .masthead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; padding-block: 8px 20px; border-bottom: 1px solid var(--line); margin-bottom: 20px }
 .masthead h1 { font-size: clamp(30px, 6vw, 44px) }
+.who { display: flex; align-items: center; gap: 14px; min-width: 0 }
+.who img { flex: none; width: calc(clamp(30px, 6vw, 44px) * 1.2 + 22px); aspect-ratio: 1; border-radius: 14px }
+.who div { min-width: 0 }
 .search { flex: 1 1 220px; max-width: 320px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font: inherit; color: var(--fg) }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px }
 .chip { border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 999px; font-size: 14px }
@@ -381,7 +384,7 @@ function renderIndex() {
     (!q || (r.title + " " + r.description + " " + r.groups.flatMap(g => g.items.map(i => i.name)).join(" ")).toLowerCase().includes(q)));
   $("#app").innerHTML = `
     <header class="masthead">
-      <div><span class="label">${RECIPES.length} recipe${RECIPES.length === 1 ? "" : "s"}</span><h1>${esc(CFG.title)}</h1></div>
+      <div class="who"><img src="/img/icon-v4" alt=""><div><span class="label">${RECIPES.length} recipe${RECIPES.length === 1 ? "" : "s"}</span><h1>${esc(CFG.title)}</h1></div></div>
       <input class="search" id="search" type="search" placeholder="Search recipes or ingredients" value="${esc(query)}" aria-label="Search recipes">
     </header>
     ${CFG.readOnly ? "" : homeBar()}

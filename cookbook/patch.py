@@ -30,6 +30,10 @@ t=t[:a]+'${CFG.readOnly ? "" : `'+t[a:b].rstrip()+'`}\n      '+t[b:]
 rep('function sharedView() { return location.hash.startsWith("#s/") }','function sharedView() { return CFG.readOnly }')
 rep('function current() { const h = location.hash.slice(1).replace(/^s\\//, "");','function current() { const h = CFG.open || location.hash.slice(1);')
 rep('if (u === "g" && q >= 1000)','if (!["g","kg","ml","l"].includes(u)) return frac(q) + " " + u;\n  if (u === "g" && q >= 1000)')
+rep('<div><span class="label">${RECIPES.length} recipe${RECIPES.length === 1 ? "" : "s"}</span><h1>${esc(CFG.title)}</h1></div>',
+    '<div class="who"><img src="/img/icon-v4" alt=""><div><span class="label">${RECIPES.length} recipe${RECIPES.length === 1 ? "" : "s"}</span><h1>${esc(CFG.title)}</h1></div></div>')
+rep('.masthead h1 { font-size: clamp(30px, 6vw, 44px) }',
+    '.masthead h1 { font-size: clamp(30px, 6vw, 44px) }\n.who { display: flex; align-items: center; gap: 14px; min-width: 0 }\n.who img { flex: none; width: calc(clamp(30px, 6vw, 44px) * 1.2 + 22px); aspect-ratio: 1; border-radius: 14px }\n.who div { min-width: 0 }')
 css='''.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px }
 .nothanks { border: 0; background: none; color: var(--muted); text-decoration: underline; font: inherit; padding: 10px; cursor: pointer }
 .shareicon { width: 72px; height: 72px; margin: 8px 0; color: #0a7aff }

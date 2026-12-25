@@ -154,7 +154,7 @@ async function join(req,env,url){
   if(all.some(x=>(x.owner||"").trim().toLowerCase()===name.toLowerCase()))return json({error:"There is already a cookbook under that name. Add your last initial, or open the link you were texted."},409);
   if(all.length>=40)return json({error:"The posse is full. Ask Paul."},429);
   const slug=(slugify(name)||"cook")+"-"+rand(8);
-  await db.prepare("INSERT INTO books VALUES(?,?,?,?,?,?)").bind(slug,name+"'s Cookbook",name,"",JSON.stringify([{id:"wholefoods"},{id:"traderjoes"},{id:"doordash"}]),new Date().toISOString()).run();
+  await db.prepare("INSERT INTO books VALUES(?,?,?,?,?,?)").bind(slug,name+"'s Recipes",name,"",JSON.stringify([{id:"wholefoods"},{id:"traderjoes"},{id:"doordash"}]),new Date().toISOString()).run();
   return json({slug});
 }
 async function admin(req,env){
@@ -165,7 +165,7 @@ async function admin(req,env){
   if(req.method==="POST"){
     const b=await req.json(),owner=S(b.owner,60);
     const slug=(slugify(owner)||"cook")+"-"+rand(8);
-    await db.prepare("INSERT INTO books VALUES(?,?,?,?,?,?)").bind(slug,S(b.title,80)||(owner?owner+"'s Cookbook":"My Cookbook"),owner,S(b.phone,30),js([{id:"wholefoods"},{id:"traderjoes"},{id:"doordash"}]),new Date().toISOString()).run();
+    await db.prepare("INSERT INTO books VALUES(?,?,?,?,?,?)").bind(slug,S(b.title,80)||(owner?owner+"'s Recipes":"My Cookbook"),owner,S(b.phone,30),js([{id:"wholefoods"},{id:"traderjoes"},{id:"doordash"}]),new Date().toISOString()).run();
     return json({slug});
   }
   return json({books:(await db.prepare("SELECT slug,title,owner,phone,(SELECT COUNT(*) FROM recipes WHERE book=slug) n FROM books ORDER BY created").all()).results});
