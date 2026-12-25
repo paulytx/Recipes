@@ -40,7 +40,7 @@ async function install(env){
   const db=env.DB;await schema(db);
   for(const n of ["app.html","admin.html"]){const r=await fetch(env.SRC+n);if(!r.ok)return json({error:"cannot load "+n,status:r.status},502);
     await db.prepare("INSERT OR REPLACE INTO assets VALUES(?,?)").bind(n,await r.text()).run()}
-  if(env.CARD)for(const [key,file] of [["card-v2","card-v2.jpg"],["icon-v2","icon-v2.jpg"]]){const r=await fetch(env.CARD+file);if(r.ok)await db.prepare("INSERT OR REPLACE INTO images VALUES(?,?,?)").bind(key,"image/jpeg",await r.arrayBuffer()).run()}
+  if(env.CARD)for(const [key,file] of [["card-v3","card-v3.jpg"],["icon-v3","icon-v3.jpg"]]){const r=await fetch(env.CARD+file);if(r.ok)await db.prepare("INSERT OR REPLACE INTO images VALUES(?,?,?)").bind(key,"image/jpeg",await r.arrayBuffer()).run()}
   let book=(await db.prepare("SELECT slug FROM books WHERE owner='Paul'").first())?.slug;
   if(!book){book="pauly-"+rand(8);await db.prepare("INSERT INTO books VALUES(?,?,?,?,?,?)").bind(book,"Pauly's Recipe Book","Paul","",js([{id:"heb"}]),new Date().toISOString()).run()}
   if(await asset(db,"imported"))return json({ok:true,left:0});
@@ -140,9 +140,9 @@ async function api(req,env,slug,p){
 }
 /* one permanent invite link: /join makes a new cookbook from a first name */
 const JOIN=['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pauly’s Recipe Posse</title>',
-'<meta property="og:title" content="Pauly’s Recipe Posse"><meta property="og:description" content="Start your cookbook"><meta property="og:image" content="ORIGIN/img/card-v2"><meta name="twitter:card" content="summary_large_image">',
+'<meta property="og:title" content="Pauly’s Recipe Posse"><meta property="og:description" content="Start your cookbook"><meta property="og:image" content="ORIGIN/img/card-v3"><meta name="twitter:card" content="summary_large_image">',
 '<style>body{font:20px/1.4 system-ui;margin:0 auto;max-width:460px;padding:20px;background:#f7f7f2;color:#24261f}img{width:100%;border-radius:14px}input,button{box-sizing:border-box;display:block;width:100%;font:inherit;padding:14px;margin-top:10px;border-radius:12px;border:1px solid #bbb;text-align:center}button{background:#4c6a2b;color:#fff;border:0;font-weight:700}</style>',
-'<img src="/img/card-v2" alt="Pauly’s Recipe Posse"><h2>Start your cookbook</h2><form id="f"><label>Your first name<input id="n" required maxlength="40" autocomplete="given-name"></label><button>Make my cookbook</button></form><p id="m" role="status"></p>',
+'<img style="display:block;width:70%;margin:0 auto" src="/img/icon-v3" alt="Pauly’s Recipe Posse"><h2>Start your cookbook</h2><form id="f"><label>Your first name<input id="n" required maxlength="40" autocomplete="given-name"></label><button>Make my cookbook</button></form><p id="m" role="status"></p>',
 '<script>',
 'var busy=false;document.getElementById("f").onsubmit=function(e){e.preventDefault();if(busy)return;busy=true;var m=document.getElementById("m");m.textContent="Making your cookbook…";',
 'fetch("/join",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:document.getElementById("n").value})}).then(function(r){return r.json()}).then(function(j){if(!j.slug)throw new Error(j.error);location.href="/b/"+j.slug}).catch(function(err){busy=false;m.textContent=err.message})}</script>'].join("");
@@ -170,7 +170,7 @@ async function admin(req,env){
   }
   return json({books:(await db.prepare("SELECT slug,title,owner,phone,(SELECT COUNT(*) FROM recipes WHERE book=slug) n FROM books ORDER BY created").all()).results});
 }
-const ICON='<link rel="apple-touch-icon" href="/img/icon-v2"><link rel="icon" href="/img/icon-v2">';
+const ICON='<link rel="apple-touch-icon" href="/img/icon-v3"><link rel="icon" href="/img/icon-v3">';
 function render(tpl,{title,recipes,cfg,meta=""}){
   return tpl.replaceAll("__TITLE__",()=>esc(title)).replace("<!--META-->",()=>meta).replace("/*RECIPES*/",()=>js(recipes)).replace("/*CFG*/",()=>js(cfg));
 }
@@ -184,7 +184,7 @@ export default{async fetch(req,env){
     }
     /* iPhone also asks for the icon at these fixed addresses */
     if(/^apple-touch-icon.*\.png$/.test(p[0]||"")){
-      const r=await db.prepare("SELECT type,data FROM images WHERE key='icon-v2'").first();
+      const r=await db.prepare("SELECT type,data FROM images WHERE key='icon-v3'").first();
       if(r)return new Response(new Uint8Array(r.data),{headers:{"content-type":r.type,"cache-control":"public,max-age=3600"}});
     }
     if(p[0]==="join")return await join(req,env,url);
@@ -196,7 +196,7 @@ export default{async fetch(req,env){
       const b=await db.prepare("SELECT * FROM books WHERE slug=?").bind(p[1]||"").first();
       if(!b)return page("<h2>That cookbook link is not right. Please ask for it to be sent again.</h2>",404);
       const rows=(await db.prepare("SELECT * FROM recipes WHERE book=? ORDER BY n").bind(b.slug).all()).results;
-      const meta=ICON+`<meta property="og:type" content="website"><meta property="og:title" content="Pauly’s Recipe Posse"><meta property="og:description" content="Your cookbook is ready"><meta property="og:image" content="${url.origin}/img/card-v2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
+      const meta=ICON+`<meta property="og:type" content="website"><meta property="og:title" content="Pauly’s Recipe Posse"><meta property="og:description" content="Your cookbook is ready"><meta property="og:image" content="${url.origin}/img/card-v3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1574"><meta name="twitter:card" content="summary_large_image">`;
       return page(render(await asset(db,"app.html"),{meta,title:b.title,recipes:rows.map(out),cfg:{slug:b.slug,title:b.title,owner:b.owner,stores:JSON.parse(b.stores||"[]"),readOnly:false}}));
     }
     if(p[0]==="r"){
