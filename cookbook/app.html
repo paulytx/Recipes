@@ -388,8 +388,7 @@ function renderIndex() {
       <input class="search" id="search" type="search" placeholder="Search recipes or ingredients" value="${esc(query)}" aria-label="Search recipes">
     </header>
     ${CFG.readOnly ? "" : homeBar()}
-    <div class="top-acts"><button class="big main" data-add>＋ Add a recipe</button><button class="big" data-settings>My stores &amp; name</button></div>
-    ${CFG.readOnly ? "" : `<div class="top-acts"><button class="big" data-help>❓ How to use this</button></div>`}
+    <div class="top-acts"><button class="big main" data-add>＋ Add a recipe</button><button class="big" data-settings>My Stores</button>${CFG.readOnly ? "" : `<button class="big" data-help>❓ How to use this</button>`}</div>
     <div class="chips">${cats.map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${c === filter}">${esc(c)}${c === WK ? ` (${week.length})` : ""}</button>`).join("")}</div>
     <div class="grid">${list.map(r => `
       <button class="card" data-open="${r.id}">
@@ -719,7 +718,7 @@ function helpSheet() { // the tutorial, in the words on the buttons
   openSheet(`<h2>How to use this</h2>
   ${part("Add a recipe from a picture", ["Tap <b>＋ Add a recipe</b>.", "Tap <b>📷 Take a photo</b>. Lay the recipe flat in good light.<br>Or tap <b>🖼 Choose a saved photo, screenshot, or PDF</b>.", "More than one page? Tap <b>Photograph another page</b>.", "Tap <b>Read this recipe</b> and wait about half a minute.", "Look it over, then tap <b>Save recipe</b>."])}
   ${part("Add a picture of the dish later", ["<b>Only if your recipe did not have a photo.</b> If it did, the photo is added for you.<br>Open the recipe.", "Tap <b>📷 Add dish photo</b>.", "Take or choose your picture."])}
-  ${part("Your grocery store", ["Tap <b>My stores &amp; name</b>.", "Type your store’s name, then tap <b>Add my store</b>.", "Keep your favorite at the top. Drag <b>☰</b> to move it.", "In a recipe, tap <b>🛒</b> next to an ingredient to find it at that store. Signing in is optional."])}
+  ${part("Your grocery store", ["Tap <b>My Stores</b>.", "Type your store’s name, then tap <b>Add my store</b>.", "Keep your favorite at the top. Drag <b>☰</b> to move it.", "In a recipe, tap <b>🛒</b> next to an ingredient to find it at that store. Signing in is optional."])}
   ${part("Send a recipe to a friend", ["Open the recipe and tap <b>Share</b>.", "If nothing pops up, tap <b>Send link</b>."])}
   ${part("Save a recipe a friend sent you", ["Open their link.", "Tap <b>＋ Add to My Recipe Book</b>.", "The first time, type your first name and tap <b>Add it</b>."])}
   <button class="big main" data-close>Done</button>`);

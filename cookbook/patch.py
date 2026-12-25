@@ -14,7 +14,7 @@ rep('L.push("", "Source: " + r.source, "From Pauly\'s Recipe Book");','L.push(""
 rep('"   ·   From Pauly\'s Recipe Book"','"   ·   From " + CFG.title')
 rep('const BOOK_URL = "/*SITE*/";\nfunction linkFor(r) { return BOOK_URL + "r/" + r.id + "/" }','const BOOK_URL = location.origin + "/b/" + CFG.slug;\nfunction linkFor(r) { return location.origin + "/r/" + r.pid }')
 rep('<h1>Pauly\'s Recipe Book</h1></div>','<h1>${esc(CFG.title)}</h1></div>')
-rep('    <div class="chips">','    ${CFG.readOnly ? "" : homeBar()}\n    <div class="top-acts"><button class="big main" data-add>＋ Add a recipe</button><button class="big" data-settings>My stores &amp; name</button></div>\n    ${CFG.readOnly ? "" : `<div class="top-acts"><button class="big" data-help>❓ How to use this</button></div>`}\n    <div class="chips">')
+rep('    <div class="chips">','    ${CFG.readOnly ? "" : homeBar()}\n    <div class="top-acts"><button class="big main" data-add>＋ Add a recipe</button><button class="big" data-settings>My Stores</button></div>\n    ${CFG.readOnly ? "" : `<div class="top-acts"><button class="big" data-help>❓ How to use this</button></div>`}\n    <div class="chips">')
 rep('<p class="howto">To add a recipe, send Claude a screenshot or PDF in this project and ask to add it to the recipe book.</p>','${CFG.readOnly || onHomeScreen() || store.get("noHome", false) ? "" : `<p class="howto"><button class="big" data-home>Add to Mobile Home Screen (optional)</button></p>`}')
 rep('"No recipes match that search."','(RECIPES.length ? "No recipes match that search." : "Your cookbook is empty. Tap Add a recipe to start.")')
 old='${IOS ? `<button class="heb" type="button" data-heb="${esc(i.name)}" aria-label="Find ${esc(i.name)} at H-E-B" title="Find at H-E-B">🛒</button>` : ""}'
@@ -34,6 +34,9 @@ rep('<div><span class="label">${RECIPES.length} recipe${RECIPES.length === 1 ? "
     '<div class="who"><img src="/img/icon-v4" alt=""><div><span class="label">${RECIPES.length} recipe${RECIPES.length === 1 ? "" : "s"}</span><h1>${esc(CFG.title)}</h1></div></div>')
 rep('.masthead h1 { font-size: clamp(30px, 6vw, 44px) }',
     '.masthead h1 { font-size: clamp(30px, 6vw, 44px) }\n.who { display: flex; align-items: center; gap: 14px; min-width: 0 }\n.who img { flex: none; width: calc(clamp(30px, 6vw, 44px) * 1.2 + 22px); aspect-ratio: 1; border-radius: 14px }\n.who div { min-width: 0 }')
+rep('data-settings>My Stores</button></div>',
+    'data-settings>My Stores</button>${CFG.readOnly ? "" : `<button class="big" data-help>❓ How to use this</button>`}</div>')
+rep('\n    ${CFG.readOnly ? "" : `<div class="top-acts"><button class="big" data-help>❓ How to use this</button></div>`}', '')
 css='''.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px }
 .nothanks { border: 0; background: none; color: var(--muted); text-decoration: underline; font: inherit; padding: 10px; cursor: pointer }
 .shareicon { width: 72px; height: 72px; margin: 8px 0; color: #0a7aff }
