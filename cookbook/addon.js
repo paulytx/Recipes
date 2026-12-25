@@ -91,7 +91,7 @@ function helpSheet() { // the tutorial, in the words on the buttons
   const part = (title, steps) => `<h3>${title}</h3><ol class="steps">${steps.map(x => `<li>${x}</li>`).join("")}</ol>`;
   openSheet(`<h2>How to use this</h2>
   ${part("Add a recipe from a picture", ["Tap <b>＋ Add a recipe</b>.", "Tap <b>📷 Take a photo</b>. Lay the recipe flat in good light.<br>Or tap <b>🖼 Choose a saved photo, screenshot, or PDF</b>.", "More than one page? Tap <b>Photograph another page</b>.", "Tap <b>Read this recipe</b> and wait about half a minute.", "Look it over, then tap <b>Save recipe</b>."])}
-  ${part("Add a picture of the dish later", ["<b>Only if your recipe did not have a photo.</b> If it did, the photo is added for you.<br>Open the recipe.", "Tap <b>📷 Add dish photo</b>.", "Take or choose your picture."])}
+  ${part("Add a picture of the dish later", ["<b>Only if your recipe did not have a photo.</b> If it did, the photo is added for you.<br>Open the recipe.", "Tap <b>📷 Add photo</b>.", "Take or choose your picture."])}
   ${part("Your grocery store", ["Tap <b>My Stores</b>.", "Type your store’s name, then tap <b>Add my store</b>.", "Keep your favorite at the top. Drag <b>☰</b> to move it.", "In a recipe, tap <b>🛒</b> next to an ingredient to find it at that store. Signing in is optional."])}
   ${part("Send a recipe to a friend", ["Open the recipe and tap <b>Share</b>.", "If nothing pops up, tap <b>Send link</b>."])}
   ${part("Save a recipe a friend sent you", ["Open their link.", "Tap <b>＋ Add to My Recipe Book</b>.", "The first time, type your first name and tap <b>Add it</b>."])}
@@ -166,7 +166,7 @@ function editor(r, id) {
 }
 function drawEditor(msg = "") {
   const r = draft;
-  openSheet(`<h2>${editing ? "Change recipe" : "Check your recipe"}</h2>
+  openSheet(`<h2>${editing ? "Modify recipe" : "Check your recipe"}</h2>
   <p>${editing ? "Tap anything to change it, then Save." : "Compare it with the original. Tap anything that is wrong, then Save."}</p>
   ${dish ? `<img class="hero" alt="Photo of the dish" src="data:image/jpeg;base64,${dish}">` : ""}
   ${field("Name", "title", r.title)}
@@ -209,14 +209,14 @@ async function saveRecipe(btn) {
   const bad = collect(); if (bad) return drawEditor(bad);
   if (busy) return; busy = true; btn.textContent = "Saving…";
   try { const j = await call(editing ? "recipes/" + editing : "recipes", editing ? "PUT" : "POST", { recipe: draft });
-    if (!editing && dish) await call("recipes/" + j.id + "/photo", "POST", { data: dish }).catch(() => alert("The recipe is saved, but the photo did not save. Open it and tap Add dish photo."));
+    if (!editing && dish) await call("recipes/" + j.id + "/photo", "POST", { data: dish }).catch(() => alert("The recipe is saved, but the photo did not save. Open it and tap Add photo."));
     done(j.id) }
   catch (e) { drawEditor(e.message) } finally { busy = false }
 }
 async function dishPhoto(file, id, label) {
   label.firstChild.textContent = "Saving photo…";
   try { await call("recipes/" + id + "/photo", "POST", { data: await shrink(file, 1200, 1.5) }); location.reload() }
-  catch (e) { label.firstChild.textContent = "📷 Add dish photo"; alert(e.message) }
+  catch (e) { label.firstChild.textContent = "📷 Add photo"; alert(e.message) }
 }
 const STORE_NOTE = "Tapping 🛒 searches for the item at your store, either on the store’s website or with a web search. You may sign in there if you like, but you don’t have to. Pick your local store on that site to see curbside pickup and, where the store offers it, the aisle or row (number or letter) for each item.";
 function storeRow(s) {

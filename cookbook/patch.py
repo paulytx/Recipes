@@ -24,7 +24,7 @@ t=t[:a]+t[b:]
 rep('<p class="credit">Photo: ${esc(r.source)}</p>','')
 rep('${sharedView() ? "" : `<button class="back" data-home>← All recipes</button>`}','${sharedView() ? addBar() : `<button class="back" data-home>← All recipes</button>`}')
 rep('navigator.share({ url: linkFor(r) })','navigator.share({ text: "Exclusively for Pauly’s Recipe Posse: " + r.title + ". Add it to your cookbook with one click.", url: linkFor(r) })')
-rep('<header class="r-head">','${CFG.readOnly ? "" : `<div class="top-acts"><label class="big">📷 ${r.image ? "Change dish photo" : "Add dish photo"}<input type="file" accept="image/*" data-dish="${r.id}" hidden></label><button class="big" data-edit>✏️ Change recipe</button></div>`}\n    <header class="r-head">')
+rep('<header class="r-head">','${CFG.readOnly ? "" : `<div class="top-acts"><label class="big">📷 ${r.image ? "Change photo" : "Add photo"}<input type="file" accept="image/*" data-dish="${r.id}" hidden></label><button class="big" data-edit>✏️ Modify recipe</button></div>`}\n    <header class="r-head">')
 a=t.index('<button class="sharebtn" data-share'); b=t.index('<button class="cookbtn" data-cook="0">')
 t=t[:a]+'${CFG.readOnly ? "" : `'+t[a:b].rstrip()+'`}\n      '+t[b:]
 rep('function sharedView() { return location.hash.startsWith("#s/") }','function sharedView() { return CFG.readOnly }')
@@ -55,8 +55,8 @@ rep('else if (t.hasAttribute("data-closecook")) closeCook();',
     'else if (t.hasAttribute("data-closecook")) closeCook();\n  else if (t.hasAttribute("data-fav")) toggleFav(r, t);')
 rep('let weekMsg = "";',
     'let weekMsg = "";\nconst FAV = "♥ Favorites", NEW = "New";\nasync function toggleFav(r, b) { // saved in the cookbook, so it shows on every device\n  const paint = on => { r.fav = on; b.setAttribute("aria-pressed", on); b.textContent = (on ? "♥" : "♡") + " Favorite" };\n  paint(!r.fav);\n  try { await call("recipes/" + r.id + "/fav", "POST", { on: r.fav }) } catch { paint(!r.fav); alert("That did not save. Please try again.") }\n}')
-rep('${r.image ? `<img class="hero" src="${r.image}" alt="${esc(r.title)}">` : ""}\n    ${CFG.readOnly ? "" : `<div class="top-acts"><label class="big">📷 ${r.image ? "Change dish photo" : "Add dish photo"}<input type="file" accept="image/*" data-dish="${r.id}" hidden></label><button class="big" data-edit>✏️ Change recipe</button></div>`}',
-    '${CFG.readOnly ? "" : `<div class="top-acts pair"><label class="big">📷 ${r.image ? "Change dish photo" : "Add dish photo"}<input type="file" accept="image/*" data-dish="${r.id}" hidden></label><button class="big" data-edit>✏️ Change recipe</button></div>`}\n    ${r.image ? `<img class="hero" src="${r.image}" alt="${esc(r.title)}">` : ""}')
+rep('${r.image ? `<img class="hero" src="${r.image}" alt="${esc(r.title)}">` : ""}\n    ${CFG.readOnly ? "" : `<div class="top-acts"><label class="big">📷 ${r.image ? "Change photo" : "Add photo"}<input type="file" accept="image/*" data-dish="${r.id}" hidden></label><button class="big" data-edit>✏️ Modify recipe</button></div>`}',
+    '${CFG.readOnly ? "" : `<div class="top-acts pair"><label class="big">📷 ${r.image ? "Change photo" : "Add photo"}<input type="file" accept="image/*" data-dish="${r.id}" hidden></label><button class="big" data-edit>✏️ Modify recipe</button></div>`}\n    ${r.image ? `<img class="hero" src="${r.image}" alt="${esc(r.title)}">` : ""}')
 css='''.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px }
 .nothanks { border: 0; background: none; color: var(--muted); text-decoration: underline; font: inherit; padding: 10px; cursor: pointer }
 .shareicon { width: 72px; height: 72px; margin: 8px 0; color: #0a7aff }
