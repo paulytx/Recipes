@@ -37,6 +37,8 @@ rep('.masthead h1 { font-size: clamp(30px, 6vw, 44px) }',
 rep('data-settings>My Stores</button></div>',
     'data-settings>My Stores</button>${CFG.readOnly ? "" : `<button class="big" data-help>❓ How to use this</button>`}</div>')
 rep('\n    ${CFG.readOnly ? "" : `<div class="top-acts"><button class="big" data-help>❓ How to use this</button></div>`}', '')
+rep('.join(" ")).toLowerCase().includes(q)));',
+    '.join(" ")).toLowerCase().includes(q)))\n    .sort((a, b) => cats.indexOf(a.category) - cats.indexOf(b.category) || a.title.localeCompare(b.title));')
 css='''.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px }
 .nothanks { border: 0; background: none; color: var(--muted); text-decoration: underline; font: inherit; padding: 10px; cursor: pointer }
 .shareicon { width: 72px; height: 72px; margin: 8px 0; color: #0a7aff }

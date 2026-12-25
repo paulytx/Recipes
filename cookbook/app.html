@@ -381,7 +381,8 @@ function renderIndex() {
   const cats = ["All", WK, ...new Set(RECIPES.map(r => r.category))];
   const q = query.trim().toLowerCase();
   const list = RECIPES.filter(r => (filter === "All" || (filter === WK ? week.includes(r.id) : r.category === filter)) &&
-    (!q || (r.title + " " + r.description + " " + r.groups.flatMap(g => g.items.map(i => i.name)).join(" ")).toLowerCase().includes(q)));
+    (!q || (r.title + " " + r.description + " " + r.groups.flatMap(g => g.items.map(i => i.name)).join(" ")).toLowerCase().includes(q)))
+    .sort((a, b) => cats.indexOf(a.category) - cats.indexOf(b.category) || a.title.localeCompare(b.title));
   $("#app").innerHTML = `
     <header class="masthead">
       <div class="who"><img src="/img/icon-v4" alt=""><div><span class="label">${RECIPES.length} recipe${RECIPES.length === 1 ? "" : "s"}</span><h1>${esc(CFG.title)}</h1></div></div>
