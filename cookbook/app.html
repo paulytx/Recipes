@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>__TITLE__</title><meta name="apple-mobile-web-app-title" content="__TITLE__"><!--META-->
+<title>__TITLE__</title><meta name="apple-mobile-web-app-title" content="Recipes"><!--META-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -389,7 +389,7 @@ function renderIndex() {
     <div class="chips">${cats.map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${c === filter}">${esc(c)}${c === WK ? ` (${week.length})` : ""}</button>`).join("")}</div>
     <div class="grid">${list.map(r => `
       <button class="card" data-open="${r.id}">
-        ${r.image ? `<img class="ph" src="${r.image}" alt="">` : `<span class="ph-none" aria-hidden="true">${esc(r.title[0])}</span>`}
+        ${r.image ? `<img class="ph" loading="lazy" decoding="async" src="${r.image}" alt="">` : `<span class="ph-none" aria-hidden="true">${esc(r.title[0])}</span>`}
         <span class="cb">
         <span class="label">${esc(r.category)}</span>
         <h2>${esc(r.title)}</h2>
