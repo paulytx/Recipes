@@ -140,7 +140,7 @@ async function api(req,env,slug,p){
 }
 /* one permanent invite link: /join makes a new cookbook from a first name */
 const JOIN=['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pauly’s Recipe Posse</title>',
-'<meta property="og:title" content="Pauly’s Recipe Posse"><meta property="og:description" content="Start your cookbook"><meta property="og:image" content="ORIGIN/img/card-v3"><meta name="twitter:card" content="summary_large_image">',
+'<meta property="og:title" content="Pauly’s Recipe Posse"><meta property="og:description" content="Start your cookbook"><meta property="og:image" content="ORIGIN/img/icon-v4"><meta name="twitter:card" content="summary_large_image">',
 '<style>body{font:20px/1.4 system-ui;margin:0 auto;max-width:460px;padding:20px;background:#f7f7f2;color:#24261f}img{width:100%;border-radius:14px}input,button{box-sizing:border-box;display:block;width:100%;font:inherit;padding:14px;margin-top:10px;border-radius:12px;border:1px solid #bbb;text-align:center}button{background:#4c6a2b;color:#fff;border:0;font-weight:700}</style>',
 '<img style="display:block;width:70%;margin:0 auto" src="/img/icon-v4" alt="Pauly’s Recipe Posse"><h2>Start your cookbook</h2><form id="f"><label>Your first name<input id="n" required maxlength="40" autocomplete="given-name"></label><button>Make my cookbook</button></form><p id="m" role="status"></p>',
 '<script>',
