@@ -162,6 +162,11 @@ export default{async fetch(req,env){
       const r=await db.prepare("SELECT type,data FROM images WHERE key=?").bind(p[1]||"").first();
       return r?new Response(new Uint8Array(r.data),{headers:{...H,"content-type":r.type,"cache-control":"public,max-age=31536000,immutable"}}):json({error:"Not found"},404);
     }
+    /* iPhone also asks for the icon at these fixed addresses */
+    if(/^apple-touch-icon.*\.png$/.test(p[0]||"")){
+      const r=await db.prepare("SELECT type,data FROM images WHERE key='icon-v1'").first();
+      if(r)return new Response(new Uint8Array(r.data),{headers:{"content-type":r.type,"cache-control":"public,max-age=3600"}});
+    }
     if(p[0]==="api"&&p[1]==="admin")return await admin(req,env);
     if(p[0]==="api"&&p[1]==="addto"&&req.method==="POST")return await addByName(req,env);
     if(p[0]==="api"&&p[1]==="b")return await api(req,env,p[2]||"",p.slice(3));
