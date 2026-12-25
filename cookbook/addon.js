@@ -78,7 +78,7 @@ if (!CFG.readOnly) try { localStorage.setItem("myBooks", JSON.stringify([{ slug:
 const onHomeScreen = () => navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 function homeBar() {
   if (onHomeScreen() || store.get("noHome", false)) return "";
-  return `<div class="homebar"><button class="big" data-home>📱 Add to Mobile Home Screen (optional)</button><button class="nothanks" data-nohome>No thanks</button></div>`;
+  return `<div class="homebar"><button class="big" data-a2hs>📱 Add to Mobile Home Screen (optional)</button><button class="nothanks" data-nohome>No thanks</button></div>`;
 }
 const SHARE_ICON = `<svg class="shareicon" viewBox="0 0 24 24" role="img" aria-label="Share symbol: a square with an arrow pointing up"><path d="M8 9H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-2M12 15V3M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function homeSheet() {
@@ -290,7 +290,7 @@ document.addEventListener("click", e => {
   if (d.shop != null) { const s = myStores()[0]; if (s) { shopAt(s.url, d.shop); b.textContent = "✓" } } // straight to the top store
   else if (b.hasAttribute("data-del")) { const r = b.closest(".srow"); if (confirm(`Remove ${r.dataset.name}?`)) { r.remove(); saveStores() } }
   else if (b.hasAttribute("data-addstore")) addStore();
-  else if (b.hasAttribute("data-home")) homeSheet();
+  else if (b.hasAttribute("data-a2hs")) homeSheet();
   else if (b.hasAttribute("data-added")) { closeSheet(); store.set("noHome", true); document.querySelectorAll(".homebar, .howto").forEach(x => x.remove()) }
   else if (b.hasAttribute("data-nohome")) { store.set("noHome", true); b.closest(".homebar").remove() }
   else if (b.hasAttribute("data-add")) { pages = []; addSheet() }

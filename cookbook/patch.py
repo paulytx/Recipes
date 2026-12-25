@@ -15,7 +15,7 @@ rep('"   ·   From Pauly\'s Recipe Book"','"   ·   From " + CFG.title')
 rep('const BOOK_URL = "/*SITE*/";\nfunction linkFor(r) { return BOOK_URL + "r/" + r.id + "/" }','const BOOK_URL = location.origin + "/b/" + CFG.slug;\nfunction linkFor(r) { return location.origin + "/r/" + r.pid }')
 rep('<h1>Pauly\'s Recipe Book</h1></div>','<h1>${esc(CFG.title)}</h1></div>')
 rep('    <div class="chips">','    ${CFG.readOnly ? "" : homeBar()}\n    <div class="top-acts"><button class="big main" data-add>＋ Add a recipe</button><button class="big" data-settings>My Stores</button></div>\n    ${CFG.readOnly ? "" : `<div class="top-acts"><button class="big" data-help>❓ How to use this</button></div>`}\n    <div class="chips">')
-rep('<p class="howto">To add a recipe, send Claude a screenshot or PDF in this project and ask to add it to the recipe book.</p>','${CFG.readOnly || onHomeScreen() || store.get("noHome", false) ? "" : `<p class="howto"><button class="big" data-home>Add to Mobile Home Screen (optional)</button></p>`}')
+rep('<p class="howto">To add a recipe, send Claude a screenshot or PDF in this project and ask to add it to the recipe book.</p>','${CFG.readOnly || onHomeScreen() || store.get("noHome", false) ? "" : `<p class="howto"><button class="big" data-a2hs>Add to Mobile Home Screen (optional)</button></p>`}')
 rep('"No recipes match that search."','(RECIPES.length ? "No recipes match that search." : "Your cookbook is empty. Tap Add a recipe to start.")')
 old='${IOS ? `<button class="heb" type="button" data-heb="${esc(i.name)}" aria-label="Find ${esc(i.name)} at H-E-B" title="Find at H-E-B">🛒</button>` : ""}'
 rep(old,'${CFG.readOnly ? "" : storeBtn(i.name)}',2)
