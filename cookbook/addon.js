@@ -144,8 +144,8 @@ async function cropDish(found) {
     const [l, t, r, b] = found.box.map(x => Math.min(1, Math.max(0, +x))), im = await pageImage(found.page | 0);
     let x = l * im.width, y = t * im.height, w = (r - l) * im.width, h = (b - t) * im.height;
     if (!(w > 80 && h > 80)) return "";
-    if (w / h > 1.5) { x += (w - h * 1.5) / 2; w = h * 1.5 } else { y += (h - w / 1.5) / 2; h = w / 1.5 }
-    const c = document.createElement("canvas"); c.width = Math.round(Math.min(1200, w)); c.height = Math.round(c.width / 1.5);
+    const k = Math.min(1, 1200 / Math.max(w, h)), c = document.createElement("canvas"); // keep the whole photo, in its own shape
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
     c.getContext("2d").drawImage(im, x, y, w, h, 0, 0, c.width, c.height);
     return c.toDataURL("image/jpeg", .82).split(",")[1];
   } catch { return "" }
@@ -247,7 +247,7 @@ async function saveRecipe(btn) {
 }
 async function dishPhoto(file, id, label) {
   label.firstChild.textContent = "Saving photo…";
-  try { await call("recipes/" + id + "/photo", "POST", { data: await shrink(file, 1200, 1.5) }); location.reload() }
+  try { await call("recipes/" + id + "/photo", "POST", { data: await shrink(file, 1200) }); location.reload() }
   catch (e) { label.firstChild.textContent = "📷 Add photo"; alert(e.message) }
 }
 const STORE_NOTE = "Tapping 🛒 searches for the item at your store, either on the store’s website or with a web search. You may sign in there if you like, but you don’t have to. Pick your local store on that site to see curbside pickup and, where the store offers it, the aisle or row (number or letter) for each item.";
