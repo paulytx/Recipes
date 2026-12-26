@@ -67,7 +67,10 @@ rep('await navigator.share({ files: [file], title: r.title }); shareMsg("PDF rea
     'await navigator.share({ files: [file], title: r.title }); closeShare(); return }')
 rep('function sendLink(r) {',
     'function closeShare() { // once sent, put the panel away\n  shareOpen = false; shareMsg("");\n  const p = $("#share-panel"), b = document.querySelector("[data-share]");\n  if (p) p.hidden = true; if (b) b.setAttribute("aria-expanded", false);\n}\nfunction sendLink(r) {')
-css='''.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px }
+css='''.pg { margin: 0 0 16px }
+.pg figcaption { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px }
+.pg img { width: 100%; height: auto; display: block; border: 1px solid var(--sunk); border-radius: 12px }
+.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px }
 .nothanks { border: 0; background: none; color: var(--muted); text-decoration: underline; font: inherit; padding: 10px; cursor: pointer }
 .shareicon { width: 72px; height: 72px; margin: 8px 0; color: #0a7aff }
 .steps { font-size: 18px; display: grid; gap: 16px; padding-left: 22px }

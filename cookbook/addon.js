@@ -28,6 +28,7 @@ function addSheet(msg = "") {
   openSheet(`<h2>Add a recipe</h2>
   <p>${pages.length ? `${pages.length} page${pages.length > 1 ? "s" : ""} ready. Add another page if the recipe continues, or read it now.` : "Take a picture of the recipe. Lay it flat in good light."}</p>
   <p class="err">${esc(msg)}</p>
+  ${pages.map((p, i) => `<figure class="pg"><figcaption><b>Page ${i + 1} of ${pages.length}</b><button type="button" class="big" data-rmpage="${i}">✕ Remove</button></figcaption>${p.type === "application/pdf" ? `<p class="hint">📄 PDF file</p>` : `<img src="data:image/jpeg;base64,${p.data}" alt="Page ${i + 1}">`}</figure>`).join("")}
   ${pages.length ? `<button class="big main" data-read>Read this recipe</button>` : ""}
   ${picker(pages.length ? "📷 Photograph another page" : "📷 Take a photo", 'accept="image/*" capture="environment" data-page', !pages.length)}
   ${picker("🖼 Choose a saved photo, screenshot, or PDF", 'accept="image/*,application/pdf" multiple data-page')}
@@ -326,6 +327,7 @@ document.addEventListener("click", e => {
   else if (b.hasAttribute("data-added")) { closeSheet(); store.set("noHome", true); document.querySelectorAll(".homebar, .howto").forEach(x => x.remove()) }
   else if (b.hasAttribute("data-nohome")) { store.set("noHome", true); b.closest(".homebar").remove() }
   else if (b.hasAttribute("data-add")) { pages = []; addSheet() }
+  else if (b.hasAttribute("data-rmpage")) { pages.splice(+b.dataset.rmpage, 1); addSheet() }
   else if (b.hasAttribute("data-settings")) settingsSheet();
   else if (b.hasAttribute("data-close")) { if (posseAdded) done(""); else closeSheet() }
   else if (b.hasAttribute("data-pyes")) sharePosse(b);
