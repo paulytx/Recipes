@@ -293,9 +293,14 @@ function recipeText(r) {
 const BOOK_URL = location.origin + "/b/" + CFG.slug;
 function linkFor(r) { return location.origin + "/r/" + r.pid }
 function shareMsg(t) { const m = $("#share-msg"); if (m) m.textContent = t }
+function closeShare() { // once sent, put the panel away
+  shareOpen = false; shareMsg("");
+  const p = $("#share-panel"), b = document.querySelector("[data-share]");
+  if (p) p.hidden = true; if (b) b.setAttribute("aria-expanded", false);
+}
 function sendLink(r) {
   if (!navigator.share) return copyLink(r);
-  navigator.share({ text: "Exclusively for Pauly’s Recipe Posse: " + r.title + ". Add it to your cookbook with one click.", url: linkFor(r) }).catch(e => { if (e?.name !== "AbortError") copyLink(r) });
+  navigator.share({ text: "Exclusively for Pauly’s Recipe Posse: " + r.title + ". Add it to your cookbook with one click.", url: linkFor(r) }).then(closeShare).catch(e => { if (e?.name !== "AbortError") copyLink(r) });
 }
 async function copyLink(r) {
   try { await navigator.clipboard.writeText(linkFor(r)); shareMsg("Link copied. Paste it into a text."); }
@@ -364,7 +369,7 @@ async function savePDF(r) {
   try { blob = await buildPDF(r) } catch { shareMsg("The PDF maker didn't load. Check your connection and try again."); return }
   if (!downloadsNS) {
     const file = new File([blob], r.title + ".pdf", { type: "application/pdf" });
-    try { if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: r.title }); shareMsg("PDF ready to send."); return } }
+    try { if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: r.title }); closeShare(); return } }
     catch (e) { if (e?.name === "AbortError") { shareMsg(""); return } }
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);

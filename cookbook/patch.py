@@ -61,6 +61,12 @@ rep('${CFG.readOnly ? "" : homeBar()}',
     '${posseBar()}\n    ${CFG.readOnly ? "" : homeBar()}')
 rep('.hero { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; max-height: 440px; object-fit: cover;',
     '.hero { width: 100%; max-width: 100%; height: auto; max-height: 75vh; object-fit: contain;')
+rep('url: linkFor(r) }).catch(',
+    'url: linkFor(r) }).then(closeShare).catch(')
+rep('await navigator.share({ files: [file], title: r.title }); shareMsg("PDF ready to send."); return }',
+    'await navigator.share({ files: [file], title: r.title }); closeShare(); return }')
+rep('function sendLink(r) {',
+    'function closeShare() { // once sent, put the panel away\n  shareOpen = false; shareMsg("");\n  const p = $("#share-panel"), b = document.querySelector("[data-share]");\n  if (p) p.hidden = true; if (b) b.setAttribute("aria-expanded", false);\n}\nfunction sendLink(r) {')
 css='''.homebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px }
 .nothanks { border: 0; background: none; color: var(--muted); text-decoration: underline; font: inherit; padding: 10px; cursor: pointer }
 .shareicon { width: 72px; height: 72px; margin: 8px 0; color: #0a7aff }
