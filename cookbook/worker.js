@@ -1,4 +1,4 @@
-const CATS=["Breads","Mains","Pasta","Sides","Soups","Desserts","Breakfast","Snacks","Drinks"];
+const CATS=["Breads","Mains","Pasta","Sides","Soups","Desserts","Ice Cream","Breakfast","Snacks","Drinks"];
 const H={"x-robots-tag":"noindex,nofollow","referrer-policy":"no-referrer","x-content-type-options":"nosniff"};
 const json=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{...H,"content-type":"application/json","cache-control":"no-store"}});
 const page=(b,s=200)=>new Response(b,{status:s,headers:{...H,"content-type":"text/html;charset=utf-8","cache-control":"no-store"}});
