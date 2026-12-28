@@ -96,7 +96,8 @@ css='''.pg { margin: 0 0 16px }
 .sheet input, .sheet select, .sheet textarea { font: inherit; font-size: 17px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; width: 100%; min-width: 0 }
 .f { display: grid; gap: 4px; font-weight: 600 }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end }
-.ingrow { display: grid; grid-template-columns: 82px 72px minmax(0, 1fr); gap: 6px }
+.ingrow { display: grid; grid-template-columns: 62px 62px minmax(0, 1fr) 40px; gap: 6px }
+.ingrow .rm { padding: 0; min-width: 0; font-size: 18px; color: var(--warm); background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer }
 .steprow { display: grid; gap: 6px }
 .small { justify-self: start; border: 0; background: none; color: var(--accent); font-weight: 700; padding: 6px 0 }
 .check { display: flex; gap: 12px; align-items: center; font-size: 17px; min-height: 36px }

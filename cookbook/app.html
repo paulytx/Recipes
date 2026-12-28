@@ -183,7 +183,8 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .sheet input, .sheet select, .sheet textarea { font: inherit; font-size: 17px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; width: 100%; min-width: 0 }
 .f { display: grid; gap: 4px; font-weight: 600 }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end }
-.ingrow { display: grid; grid-template-columns: 82px 72px minmax(0, 1fr); gap: 6px }
+.ingrow { display: grid; grid-template-columns: 62px 62px minmax(0, 1fr) 40px; gap: 6px }
+.ingrow .rm { padding: 0; min-width: 0; font-size: 18px; color: var(--warm); background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer }
 .steprow { display: grid; gap: 6px }
 .small { justify-self: start; border: 0; background: none; color: var(--accent); font-weight: 700; padding: 6px 0 }
 .check { display: flex; gap: 12px; align-items: center; font-size: 17px; min-height: 36px }
@@ -799,7 +800,7 @@ async function cropDish(found) {
   } catch { return "" }
 }
 /* review and edit */
-const braces = t => t.replace(/\{(\w+)\}/g, "[$1]"), unbraces = t => t.replace(/\[([A-Za-z]+)\]/g, "{$1}");
+const braces = t => t.replace(/\{(\w+)\}/g, "[$1]"), unbraces = t => t.replace(/\[(\w+)\]/g, "{$1}");
 const fmtQty = q => { if (q == null) return ""; const w = Math.floor(q), f = q - w, m = [[.125,"1/8"],[.25,"1/4"],[1/3,"1/3"],[.5,"1/2"],[2/3,"2/3"],[.75,"3/4"]].find(x => Math.abs(x[0] - f) < .01); return m ? (w ? w + " " : "") + m[1] : String(Math.round(q * 100) / 100) };
 function parseQty(s) {
   s = s.trim().replace(/[½⅓⅔¼¾⅛]/g, c => " " + ({ "½":"1/2","⅓":"1/3","⅔":"2/3","¼":"1/4","¾":"3/4","⅛":"1/8" })[c]).trim();
@@ -808,7 +809,7 @@ function parseQty(s) {
   return t;
 }
 const field = (label, name, value, extra = "") => `<label class="f"><span>${label}</span><input data-f="${name}" value="${esc(value ?? "")}" ${extra}></label>`;
-function ingRow(i, g, k) { return `<div class="ingrow" data-g="${g}" data-i="${k}"><input class="q" aria-label="Amount" placeholder="Amount" value="${esc(fmtQty(i.qty))}"><input class="u" aria-label="Unit" placeholder="Unit" value="${esc(i.unit || "")}"><input class="n" aria-label="Ingredient" placeholder="Ingredient" value="${esc(i.name || "")}"></div>` }
+function ingRow(i, g, k) { return `<div class="ingrow" data-g="${g}" data-i="${k}"><input class="q" aria-label="Amount" placeholder="Amount" value="${esc(fmtQty(i.qty))}"><input class="u" aria-label="Unit" placeholder="Unit" value="${esc(i.unit || "")}"><input class="n" aria-label="Ingredient" placeholder="Ingredient" value="${esc(i.name || "")}"><button type="button" class="rm" data-delrow="${g},${k}" aria-label="Delete ingredient ${esc(i.name || "")}">✕</button></div>` }
 function editor(r, id) {
   draft = JSON.parse(JSON.stringify(r)); editing = id;
   drawEditor();
@@ -990,6 +991,13 @@ document.addEventListener("click", e => {
   else if (b.hasAttribute("data-save")) saveRecipe(b);
   else if (b.hasAttribute("data-savesettings")) saveSettings();
   else if (b.hasAttribute("data-cancel")) { if (!dirty || confirm("Leave without saving?")) closeSheet() }
+  else if (d.delrow != null) { // Cancel still brings it back; nothing is stored until Save
+    collect(); const [g, k] = d.delrow.split(",").map(Number), [gone] = draft.groups[g].items.splice(k, 1);
+    if (gone?.key) { // steps that showed this amount point at the twin line, or just name it
+      const all = draft.groups.flatMap(x => x.items), twin = all.find(x => x.key && (x.name || "").toLowerCase() === (gone.name || "").toLowerCase());
+      if (!all.some(x => x.key === gone.key)) draft.steps.forEach(s => { s.text = s.text.split("{" + gone.key + "}").join(twin ? "{" + twin.key + "}" : gone.short || gone.name || "") });
+    }
+    dirty = true; const y = sheet.scrollTop; drawEditor(); sheet.scrollTop = y }
   else if (d.adding != null) { collect(); draft.groups[d.adding].items.push({ name: "" }); dirty = true; drawEditor() }
   else if (b.hasAttribute("data-addstep")) { collect(); draft.steps.push({ title: "", text: "" }); dirty = true; drawEditor() }
   else if (b.hasAttribute("data-delete")) { if (confirm("Delete this recipe for good?")) call("recipes/" + editing, "DELETE").then(() => done("")).catch(err => alert(err.message)) }
