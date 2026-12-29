@@ -159,13 +159,19 @@ async function api(req,env,slug,p){
 /* one permanent invite link: /join makes a new cookbook from a first name */
 const JOIN=['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pauly’s Recipe Posse</title>',
 '<meta property="og:title" content="Pauly’s Recipe Posse"><meta property="og:description" content="Start your cookbook"><meta property="og:image" content="ORIGIN/img/card-v5"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta name="twitter:card" content="summary_large_image">',
-'<style>body{font:20px/1.4 system-ui;margin:0 auto;max-width:460px;padding:20px;background:#f7f7f2;color:#24261f}img{width:100%;border-radius:14px}input,button{box-sizing:border-box;display:block;width:100%;font:inherit;padding:14px;margin-top:10px;border-radius:12px;border:1px solid #bbb;text-align:center}button{background:#4c6a2b;color:#fff;border:0;font-weight:700}</style>',
-'<img style="display:block;width:70%;margin:0 auto" src="/img/icon-v4" alt="Pauly’s Recipe Posse"><h2>Start your cookbook</h2><form id="f"><label>Your first name<input id="n" required maxlength="40" autocomplete="given-name"></label><button>Make my cookbook</button></form><p id="m" role="status"></p>',
+'<style>body{font:20px/1.4 system-ui;margin:0 auto;max-width:460px;padding:20px;background:#f7f7f2;color:#24261f}img{width:100%;border-radius:14px}input,button{box-sizing:border-box;display:block;width:100%;font:inherit;padding:14px;margin-top:10px;border-radius:12px;border:1px solid #bbb;text-align:center}button{background:#4c6a2b;color:#fff;border:0;font-weight:700}a.go{display:block;margin-top:14px;padding:18px;border-radius:14px;background:#4c6a2b;color:#fff;text-align:center;font-weight:700;text-decoration:none}button.new{background:none;color:#4c6a2b;font-weight:400;text-decoration:underline;margin-top:24px}[hidden]{display:none}</style>',
+'<img style="display:block;width:70%;margin:0 auto" src="/img/icon-v4" alt="Pauly’s Recipe Posse"><div id="mine" hidden><h2>Welcome back</h2></div><div id="new"><h2>Start your cookbook</h2><form id="f"><label>Your first name<input id="n" required maxlength="40" autocomplete="given-name"></label><button>Make my cookbook</button></form><p id="m" role="status"></p></div>',
 '<script>',
+'var L=MINE;try{(JSON.parse(localStorage.getItem("myBooks"))||[]).forEach(function(x){if(/^[a-z0-9-]+$/.test(x.slug)&&!L.some(function(y){return y.slug===x.slug}))L.push(x)})}catch(e){}',
+'if(L.length){var w=document.getElementById("mine"),n=document.getElementById("new");L.slice(0,6).forEach(function(x){var a=document.createElement("a");a.className="go";a.href="/b/"+x.slug;a.textContent="Open "+x.title;w.appendChild(a)});var s=document.createElement("button");s.type="button";s.className="new";s.textContent="I\\u2019m someone new";s.onclick=function(){w.hidden=true;n.hidden=false};w.appendChild(s);w.hidden=false;n.hidden=true}',
 'var busy=false;document.getElementById("f").onsubmit=function(e){e.preventDefault();if(busy)return;busy=true;var m=document.getElementById("m");m.textContent="Making your cookbook…";',
 'fetch("/join",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:document.getElementById("n").value})}).then(function(r){return r.json()}).then(function(j){if(!j.slug)throw new Error(j.error);location.href="/b/"+j.slug}).catch(function(err){busy=false;m.textContent=err.message})}</script>'].join("");
 async function join(req,env,url){
-  if(req.method!=="POST")return page(JOIN.replace("ORIGIN",url.origin));
+  if(req.method!=="POST"){
+    const mine=[];
+    for(const s of myCookie(req).slice(0,6)){const m=await env.DB.prepare("SELECT slug,title FROM books WHERE slug=?").bind(s).first();if(m)mine.push(m)}
+    return page(JOIN.replace("ORIGIN",url.origin).replace("MINE",()=>js(mine)));
+  }
   const b=await req.json().catch(()=>({})),name=S(b.name,40).trim(),db=env.DB;
   if(!name)return json({error:"Type your first name."},400);
   const all=(await db.prepare("SELECT owner FROM books").all()).results;
