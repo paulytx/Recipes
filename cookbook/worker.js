@@ -202,6 +202,17 @@ async function posseFor(db,slug,mine){
     return (await db.prepare(q).bind(slug).all()).results.map(x=>{const r=out(x);delete r.fav;return {from:x.owner,r}}).filter(x=>!have.has(x.r.title));
   }catch(e){console.log(e.stack||e);return []}
 }
+/* front door: a phone that has opened a cookbook before gets it back */
+function myCookie(req){return ((req.headers.get("cookie")||"").match(/(?:^|; )bk=([a-z0-9.-]+)/)?.[1]||"").split(".").filter(Boolean)}
+async function home(req,db,url){
+  const mine=[];
+  for(const s of myCookie(req).slice(0,6)){const b=await db.prepare("SELECT slug,title FROM books WHERE slug=?").bind(s).first();if(b)mine.push(b)}
+  if(mine.length===1)return new Response(null,{status:302,headers:{...H,location:url.origin+"/b/"+mine[0].slug,"cache-control":"no-store"}});
+  const btn=b=>`<a href="/b/${esc(b.slug)}">Open ${esc(b.title)}</a>`;
+  return page(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Cookbook</title>${ICON}<style>body{font-family:system-ui,sans-serif;font-size:20px;line-height:1.4;padding:24px;max-width:480px;margin:auto;background:#f7f7f2;color:#222}a{display:block;margin:14px 0;padding:18px;border-radius:14px;background:#4a6b2f;color:#fff;text-align:center;font-weight:700;text-decoration:none}</style>
+<h2>My Cookbook</h2><div id="b">${mine.map(btn).join("")||"<p>This phone does not remember a cookbook yet.</p><p>Open your text messages, find the cookbook link and tap it.</p><p>Can’t find it? Ask Paul to send it again.</p>"}</div>
+<script>if(!document.querySelector("#b a"))try{const l=(JSON.parse(localStorage.getItem("myBooks"))||[]).filter(x=>/^[a-z0-9-]+$/.test(x.slug));if(l.length===1)location.replace("/b/"+l[0].slug);else if(l.length){const d=document.getElementById("b");d.textContent="";for(const x of l){const a=document.createElement("a");a.href="/b/"+x.slug;a.textContent="Open "+x.title;d.append(a)}}}catch(e){}</script>`);
+}
 export default{async fetch(req,env){
   const url=new URL(req.url),p=url.pathname.split("/").filter(Boolean),db=env.DB;
   if(url.hostname==="recipes.landedcapital.com"&&(req.method==="GET"||req.method==="HEAD"))return Response.redirect("https://mycookbook-recipes.com"+url.pathname+url.search,302);
@@ -226,7 +237,10 @@ export default{async fetch(req,env){
       if(!b)return page("<h2>That cookbook link is not right. Please ask for it to be sent again.</h2>",404);
       const rows=(await db.prepare("SELECT * FROM recipes WHERE book=? ORDER BY n").bind(b.slug).all()).results;
       const meta=ICON+`<meta property="og:type" content="website"><meta property="og:title" content="Pauly’s Recipe Posse"><meta property="og:description" content="Your cookbook is ready"><meta property="og:image" content="${url.origin}/img/card-v3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1574"><meta name="twitter:card" content="summary_large_image">`;
-      return page(render(await asset(db,"app.html"),{meta,title:b.title,recipes:rows.map(out),cfg:{slug:b.slug,title:b.title,owner:b.owner,stores:JSON.parse(b.stores||"[]"),readOnly:false,posse:await posseFor(db,b.slug,rows)}}));
+      const res=page(render(await asset(db,"app.html"),{meta,title:b.title,recipes:rows.map(out),cfg:{slug:b.slug,title:b.title,owner:b.owner,stores:JSON.parse(b.stores||"[]"),readOnly:false,posse:await posseFor(db,b.slug,rows)}}));
+      /* remember this phone, so plain mycookbook-recipes.com finds the way back */
+      res.headers.append("set-cookie","bk="+[b.slug,...myCookie(req).filter(x=>x!==b.slug)].slice(0,6).join(".")+"; Max-Age=34560000; Path=/; Secure; HttpOnly; SameSite=Lax");
+      return res;
     }
     if(p[0]==="r"){
       const row=await db.prepare("SELECT r.*,b.title bt FROM recipes r JOIN books b ON b.slug=r.book WHERE pid=?").bind(p[1]||"").first();
@@ -235,6 +249,7 @@ export default{async fetch(req,env){
       const meta=ICON+`<meta property="og:type" content="article"><meta property="og:title" content="${esc(r.title)}"><meta property="og:description" content="${esc(r.description)}">`+(r.image?`<meta property="og:image" content="${o+r.image}"><meta name="twitter:card" content="summary_large_image">`:"");
       return page(render(await asset(db,"app.html"),{title:r.title,recipes:[r],meta,cfg:{title:row.bt,stores:[{id:"heb"}],readOnly:true,open:r.id}}));
     }
-    return page("<h2 style='font-family:sans-serif;padding:20px'>Open your cookbook with the link that was texted to you.</h2>",p.length?404:200);
+    if(!p.length)return await home(req,db,url);
+    return page("<h2 style='font-family:sans-serif;padding:20px'>Open your cookbook with the link that was texted to you.</h2>",404);
   }catch(e){console.log(e.stack||e);return json({error:"Something went wrong. Please try again."},500)}
 }}
